@@ -540,7 +540,8 @@ const CHB=[
 ];
 // Γ΄ τάξη: sequential circuits, checked step by step (all flip-flops start at Q = 0, the switches at 0)
 const QB='Q̄';
-const clkSeq=(start,steps)=>{ const r=[]; steps.forEach(([iv,out])=>{ r.push([{...iv,CLK:0},null]); r.push([{CLK:1},out]); }); return [[start[0],start[1]],...r]; };
+// positive edge: CLK goes 0 then 1; with CLK = 0 nothing may change (the outputs keep their values), the count moves on ↑
+const clkSeq=(start,steps)=>{ const r=[]; let prev=start[1]; steps.forEach(([iv,out])=>{ r.push([{...iv,CLK:0},prev]); r.push([{CLK:1},out]); prev=out; }); return [[start[0],start[1]],...r]; };
 // negative edge: CLK goes 1 then 0; on ↑ nothing may change, the count moves on ↓
 const clkSeqN=(start,steps)=>{ const r=[]; let prev=start[1]; steps.forEach(([iv,out])=>{ r.push([{...iv,CLK:1},prev]); r.push([{CLK:0},out]); prev=out; }); return [[start[0],start[1]],...r]; };
 const CHC=[
