@@ -1984,7 +1984,7 @@ window.addEventListener('pointerup',ev=>{
     else if(el&&el.dataset&&el.dataset.node) b={id:+el.dataset.node,k:0,dir:'node'};
     if(b){ const n0=wires.length, last=wires[wires.length-1], err=connect({id:d.id,k:d.pin,dir:d.dir},b); if(err){ flash(err); redraw(); return; } sel=null;
       // the corners the mouse drew become waypoints (the wire always runs from the output to the input)
-      const nw=wires[wires.length-1]; if(nw&&nw!==last&&wireStyle==='orth'){
+      const nw=wires[wires.length-1]; if(nw&&nw!==last&&wireStyle==='orth'&&nw.from!==nw.to){ // a flip-flop's own feedback keeps the automatic loop around it
         const bc=byId(b.id), T=b.dir==='out'?pinPos(bc).outs[b.k]:b.dir==='in'?pinPos(bc).ins[b.k]:b.dir==='io'?pinPos(bc).ios[b.k]:{x:bc.x,y:bc.y};
         const c=lCorner(d,T,pinFace(byId(d.id),d.pin,d.dir),pinFace(bc,b.k,b.dir)); if(c) nw.via=[c]; }
       if(nw&&nw!==last) alignWire(nw); }
@@ -2011,7 +2011,8 @@ function alignWire(w){ if(wireStyle!=='orth') return; const A=epA(w), B=epB(w); 
   const {h}=canvasSize(), ny=c.y+sh; if(ny<30||ny>h-30) return;
   c.y=ny; delete w.via; }
 function connect(a,b){ // returns an error message or null
-  if(a.id===b.id) return 'Ένα εξάρτημα δεν μπορεί να συνδεθεί με τον εαυτό του.';
+  // a flip-flop may feed its own input (e.g. Q̄ → D in a ÷2 divider): the clock breaks the loop; a gate may not
+  if(a.id===b.id&&!FFS.includes(byId(a.id).type)) return 'Μια πύλη δεν μπορεί να συνδεθεί με τον εαυτό της· αυτό γίνεται μόνο σε flip-flop.';
   if(a.dir==='out'&&b.dir==='out') return 'Ενώστε μια έξοδο με μια είσοδο (όχι δύο εξόδους μεταξύ τους).';
   if(a.dir==='in'&&b.dir==='in') return 'Ενώστε μια είσοδο με μια έξοδο (όχι δύο εισόδους μεταξύ τους).';
   const hasDrv=id=>wires.some(w=>w.to===id&&!isE(byId(w.from))); // only a logic signal counts as the node's source
