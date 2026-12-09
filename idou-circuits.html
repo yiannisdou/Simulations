@@ -92,6 +92,7 @@ body.dark .ptabs button.on{color:#0d1420}
 .icnum{font-size:26px;font-weight:bold;fill:var(--muted);opacity:.55;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .segbg{fill:#1b1f27;stroke:none;pointer-events:none}
 .sg7{stroke-width:7;stroke-linecap:round;pointer-events:none}
+.sg7dp{stroke:none;pointer-events:none} .sg7dp.on{fill:#ff3b2f;filter:drop-shadow(0 0 4px #ff3b2f)} .sg7dp.off{fill:#3a2a2a}
 .sg7.on{stroke:#ff3b2f;filter:drop-shadow(0 0 4px #ff3b2f)} .sg7.off{stroke:#3a2a2a} .sg7.unk{stroke:#3a2a2a;stroke-dasharray:3 4}
 .btncap{stroke:var(--stroke);stroke-width:2;cursor:pointer}
 .btncap.v0{fill:var(--panel)} .btncap.v1{fill:var(--one)}
@@ -245,6 +246,7 @@ table.tt td.okc{color:var(--ok);font-weight:bold} table.tt td.badc{color:var(--b
 .tde{stroke:var(--accent);stroke-width:1;stroke-dasharray:3 3;opacity:.7}
 .tdu{stroke:var(--muted);stroke-width:2;stroke-dasharray:4 3}
 .tdnote{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.3}
+.ptag{font-size:11px;font-weight:bold;fill:var(--accent);pointer-events:none}
 #exprs{font-size:17px;line-height:2.1;border-top:1px solid var(--line);padding-top:6px;min-height:28px;max-height:34%;overflow:auto;flex:0 1 auto}
 #exprs:has(.fxin){max-height:none;flex:0 0 auto;overflow:visible}
 #exprs div{margin:2px 0;overflow-wrap:anywhere}
@@ -375,7 +377,7 @@ h1 .h1sub{font-weight:normal;font-size:.72em;color:var(--muted)}
       <div id="tdArea" style="display:none">
         <h2>Χρονικό διάγραμμα <span class="sp"></span><button id="tdClear" title="Νέο διάγραμμα από την τρέχουσα κατάσταση">⟲ Νέο</button></h2>
         <div id="tdBox"></div>
-        <div class="tdnote">Κάθε στήλη είναι μία αλλαγή στο κύκλωμα (μέτωπο του ρολογιού, διακόπτης, μπουτόν). Οι γραμμές του ρολογιού δείχνουν πού χτυπά το ενεργό μέτωπο.</div>
+        <div class="tdnote">Για να δείτε κι άλλο σήμα, επιλέξτε έναν αγωγό και πατήστε «📈 ναι». Κάθε στήλη είναι μία αλλαγή στο κύκλωμα (μέτωπο του ρολογιού, διακόπτης, μπουτόν). Οι γραμμές του ρολογιού δείχνουν πού χτυπά το ενεργό μέτωπο.</div>
       </div>
       <h2 id="ttH" title="Κλικ σε μια γραμμή ρυθμίζει τους διακόπτες σε αυτόν τον συνδυασμό">Πίνακας αληθείας <span style="font-weight:normal;font-size:13px;color:var(--muted)">· κλικ σε γραμμή</span></h2>
       <div class="ttbox" id="ttBox"><table class="tt" id="tt"></table></div>
@@ -466,15 +468,17 @@ function boxIns(c){ const b={SRL:['S','R'],SRLN:['S','R'],SRFF:['S','CLK','R'],D
   return FFS.includes(c.type)&&c.pc?['PRE',...b,'CLR']:b; }
 const boxYs=n=>n===2?[-20,20]:Array.from({length:n},(_,i)=>(i-(n-1)/2)*20);
 // ---- digital integrated circuits: boxes with pin names (the supply is implied); counters count on the falling edge of CP
-const ICS=['C93','C90','D4511','D7447','SEG7'], CNT=['C93','C90'];
+const ICS=['C93','C90','D4511','D7447','D9368','SEG7'], CNT=['C93','C90'];
 const ICDEF={
   C93:{name:'74HC93',title:'Δυαδικός απαριθμητής 4 bit (μετρά 0–15)',ins:['CP','MR1','MR2'],outs:['Q0','Q1','Q2','Q3'],opt:{MR1:0,MR2:0},mod:16},
   C90:{name:'74HC90',title:'Απαριθμητής BCD (δεκαδικός, μετρά 0–9)',ins:['CP','MR1','MR2','MS1','MS2'],outs:['Q0','Q1','Q2','Q3'],opt:{MR1:0,MR2:0,MS1:0,MS2:0},mod:10},
   D4511:{name:'74HC4511',title:'Αποκωδικοποιητής BCD σε 7 τμήματα, για ενδείκτη κοινής καθόδου (έξοδοι ενεργές με 1)',ins:['A','B','C','D','LT','BL'],low:['LT','BL'],outs:['a','b','c','d','e','f','g'],opt:{LT:1,BL:1}},
   D7447:{name:'74LS47',title:'Αποκωδικοποιητής BCD σε 7 τμήματα, για ενδείκτη κοινής ανόδου (έξοδοι ενεργές με 0)',ins:['A','B','C','D','LT','BI'],low:['LT','BI'],outs:['a','b','c','d','e','f','g'],lowOut:true,opt:{LT:1,BI:1}},
-  SEG7:{name:'Ενδείκτης 7 τμημάτων',ins:['a','b','c','d','e','f','g'],outs:[]}};
+  D9368:{name:'DM9368',title:'Αποκωδικοποιητής δεκαεξαδικού (HEX) σε 7 τμήματα, για ενδείκτη κοινής καθόδου: δείχνει 0–9 και A, b, C, d, E, F',ins:['A','B','C','D','LT','BL'],low:['LT','BL'],outs:['a','b','c','d','e','f','g'],opt:{LT:1,BL:1}},
+  SEG7:{name:'Ενδείκτης 7 τμημάτων',ins:['a','b','c','d','e','f','g','dp'],outs:[],opt:{dp:null}}}; // dp: the decimal point (unconnected = off)
 // segments a–g lit for the codes 0–15 (bit 0 = a … bit 6 = g); the 4511 blanks 10–15, the 7447 shows its own symbols
 const SEGS4511=[0x3F,0x06,0x5B,0x4F,0x66,0x6D,0x7D,0x07,0x7F,0x6F,0,0,0,0,0,0];
+const SEGSHEX=[0x3F,0x06,0x5B,0x4F,0x66,0x6D,0x7D,0x07,0x7F,0x6F,0x77,0x7C,0x39,0x5E,0x79,0x71];
 const SEGS7447=[0x3F,0x06,0x5B,0x4F,0x66,0x6D,0x7C,0x07,0x7F,0x67,0x58,0x4C,0x62,0x69,0x78,0];
 const icW=c=>c.type==='SEG7'?50:40, icPX=c=>icW(c)+20; // half width of the body; pins 20 px further out
 const icYs=n=>Array.from({length:n},(_,i)=>(i-(n-1)/2)*20);
@@ -755,6 +759,7 @@ function load(json){
       if(!MULTI.includes(c.type)||!(c.n===3||c.n===4)) delete c.n; });
     const ids=new Set(comps.map(c=>c.id));
     wires=d.wires.filter(w=>w&&ids.has(w.from)&&ids.has(w.to)&&typeof w.pin==='number'); wires.forEach(w=>{ if(!(Number.isInteger(w.fp)&&w.fp>=1&&w.fp<nOut(comps.find(c=>c.id===w.from)))) delete w.fp;
+      if(w.probe!==true) delete w.probe;
       if(Array.isArray(w.via)) w.via=w.via.filter(q=>q&&isFinite(q.x)&&isFinite(q.y)).map(q=>({x:+q.x,y:+q.y})).slice(0,40); if(!hasVia(w)) delete w.via; });
     nextId=Math.max(0,...comps.map(c=>c.id),...wires.map(w=>w.id||0))+1; wires.forEach(w=>{ if(!w.id) w.id=nextId++; });
     title=typeof d.title==='string'?d.title.slice(0,60):''; $('titleIn').value=title;
@@ -1003,7 +1008,7 @@ function simulate(inVals){
       if(lt===0) return D.outs.map(()=>D.lowOut?0:1); // lamp test: every segment on
       if(bl===0) return D.outs.map(()=>D.lowOut?1:0); // blanking
       if(a.some(v=>!bin(v))||!bin(lt)||!bin(bl)) return D.outs.map(()=>null);
-      const n=a[0]+2*a[1]+4*a[2]+8*a[3], m=(c.type==='D7447'?SEGS7447:SEGS4511)[n];
+      const n=a[0]+2*a[1]+4*a[2]+8*a[3], m=(c.type==='D7447'?SEGS7447:c.type==='D9368'?SEGSHEX:SEGS4511)[n];
       return D.outs.map((_,k)=>{ const on=(m>>k)&1; return D.lowOut?1-on:on; }); }
     if(MEM.includes(c.type)){ const S=st[c.id], ins=boxIns(c);
       if(c.type==='SRL'||c.type==='SRLN'){ const a=inp(c,0), b=inp(c,1); if(!bin(a)||!bin(b)) return [null,null];
@@ -1403,6 +1408,9 @@ function redraw(){
   Object.keys(nets).forEach(f=>{ const ws=nets[f], L=look(f);
     ws.forEach(w=>wh+=`<path class="halo" d="${RT.R[w.id].d}"/>`);
     ws.forEach(w=>wh+=`<path class="wire ${L.cls}${sel&&sel.type==='wire'&&sel.id===w.id?' selw':''}" d="${RT.R[w.id].d}"${L.st.replace(/;fill:[^"]*/,'')}/>`); });
+  // probes: a small tag beside the start of the probed wire
+  const tagged=new Set(); wires.forEach(w=>{ if(!w.probe||!RT.R[w.id]) return; const k=nk(w); if(tagged.has(k)) return; tagged.add(k); const P=RT.R[w.id].pts, a=P[0], b=P[1]||P[0];
+    const x=a.x+Math.sign(b.x-a.x||1)*14, y=a.y-9; wh+=`<text class="ptag" x="${x}" y="${y}">📈 ${probeName(w)}</text>`; });
   RT.dots.forEach(p=>{ const L=look(p.src); wh+=`<circle class="jdot ${L.cls}" cx="${p.x}" cy="${p.y}" r="4.5"${L.st}/>`; });
   // one invisible "handle" per straight piece: vertical pieces move left/right, horizontal ones up/down
   // vertical handles are drawn last, so that even a very short vertical piece can be grabbed
@@ -1493,16 +1501,18 @@ function redraw(){
     : sc&&(sc.type==='SRL'||sc.type==='SRLN') ? `${MEMTITLE[sc.type]}: ${sc.type==='SRL'?'S = 1 → Q = 1, R = 1 → Q = 0, S = R = 0 → αμετάβλητη':'S = 0 → Q = 1, R = 0 → Q = 0, S = R = 1 → αμετάβλητη'}.`
     : sc&&sc.type==='C93' ? '74HC93: μετρά 0–15 στο αρνητικό μέτωπο (1 → 0) του CP. MR1 = MR2 = 1 → μηδενισμός αμέσως (π.χ. για απαριθμητή mod 6, ενώστε Q1 και Q2 στα MR1, MR2). Ασύνδετα MR = 0.'
     : sc&&sc.type==='C90' ? '74HC90: μετρά 0–9 (BCD) στο αρνητικό μέτωπο του CP. MR1 = MR2 = 1 → 0, MS1 = MS2 = 1 → 9. Για 00–99: το Q3 των μονάδων στο CP των δεκάδων.'
-    : sc&&(sc.type==='D4511'||sc.type==='D7447') ? `${ICDEF[sc.type].name}: είσοδοι D C B A σε BCD (A = LSB) → τμήματα a–g. ${sc.type==='D4511'?'Για ενδείκτη κοινής καθόδου. LT̄ = 0: όλα αναμμένα, BL̄ = 0: σβηστά. 10–15: σβηστός.':'Για ενδείκτη κοινής ανόδου (έξοδοι ενεργές με 0). LT̄ = 0: όλα αναμμένα, BI̅ = 0: σβηστά.'} Ασύνδετα LT̄, ${sc.type==='D4511'?'BL̄':'BI̅'} = 1.`
-    : sc&&sc.type==='SEG7' ? `Ενδείκτης 7 τμημάτων ${sc.kind==='ca'?'κοινής ανόδου: ένα τμήμα ανάβει με 0 (ταιριάζει με 74LS47)':'κοινής καθόδου: ένα τμήμα ανάβει με 1 (ταιριάζει με 74HC4511)'}. Τα τμήματα a–g: a πάνω, μετά δεξιόστροφα, g στη μέση.`
+    : sc&&sc.type==='D9368' ? 'DM9368: είσοδοι D C B A (A = LSB) → τμήματα a–g, για ενδείκτη κοινής καθόδου. Δείχνει όλους τους αριθμούς 0–15: 0–9 και A, b, C, d, E, F (δεκαεξαδικό). LT̄ = 0: όλα αναμμένα, BL̄ = 0: σβηστά.'
+    : sc&&(sc.type==='D4511'||sc.type==='D7447') ? `${ICDEF[sc.type].name}: είσοδοι D C B A σε BCD (A = LSB) → τμήματα a–g. ${sc.type==='D4511'?'Για ενδείκτη κοινής καθόδου. LT̄ = 0: όλα αναμμένα, BL̄ = 0: σβηστά. 10–15 (όχι BCD): ο ενδείκτης σβήνει· για 0–F χρησιμοποιήστε τον DM9368.':'Για ενδείκτη κοινής ανόδου (έξοδοι ενεργές με 0). LT̄ = 0: όλα αναμμένα, BI̅ = 0: σβηστά.'} Ασύνδετα LT̄, ${sc.type==='D4511'?'BL̄':'BI̅'} = 1.`
+    : sc&&sc.type==='SEG7' ? `Ενδείκτης 7 τμημάτων ${sc.kind==='ca'?'κοινής ανόδου: ένα τμήμα ανάβει με 0 (ταιριάζει με 74LS47)':'κοινής καθόδου: ένα τμήμα ανάβει με 1 (ταιριάζει με 74HC4511)'}. Τα τμήματα a–g: a πάνω, μετά δεξιόστροφα, g στη μέση· dp = δεκαδική τελεία (ασύνδετη = σβηστή). Η τροφοδοσία (κοινός ακροδέκτης) εννοείται.`
     : sc&&sc.type==='CLK' ? 'Ρολόι: ▶ για συνεχείς παλμούς, ή σταματημένο και «1 παλμός» για έναν παλμό κάθε φορά.'
     : sc&&sc.type==='BTN' ? 'Μπουτόν: δίνει 1 όσο το κρατάτε πατημένο (π.χ. για χειροκίνητο παλμό ρολογιού).'
     : sc&&isE(sc) ? eHint(sc,sim)
     : sc&&sc.type==='NODE'
     ? `Επιλεγμένος κόμβος (${nodeDeg(sc.id)} από ${MAXNODE} αγωγοί): σύρετέ τον για να τον μετακινήσετε. Για νέο καλώδιο, κάντε κλικ σε κενό σημείο και μετά τραβήξτε από τον κόμβο.`
+    : sel&&sel.type==='wire'&&mode==='free' ? 'Επιλεγμένος αγωγός: με «📈 ναι» η κυματομορφή του εμφανίζεται στο χρονικό διάγραμμα (ή στον παλμογράφο). Delete = διαγραφή.'
     : EMB&&!EMB.edit ? 'Κλικ στους διακόπτες και στα μπουτόν: αλλάζουν οι είσοδοι του κυκλώματος.'
     : 'Κλικ = επιλογή · Delete = διαγραφή · κλικ στον διακόπτη = 0/1 · σύρετε ένα τμήμα αγωγού (↔ κάθετο, ↕ οριζόντιο) για να το μετακινήσετε';
-  lastV=V; if(mode==='free'&&isSeq()) tdRecord(V,sim); else tdSamples=[]; tankDraw(); carDraw(); recCheck();
+  lastV=V; lastSim=sim; if(mode==='free'&&isSeq()) tdRecord(V,sim); else tdSamples=[]; tankDraw(); carDraw(); recCheck();
   renderTable(); autosave(); renderProps(); syncHint();
   if(!drag&&document.activeElement?.id!=='nameIn') commit();
   $('undoBtn').disabled=hpos<=0; $('redoBtn').disabled=hpos>=hist.length-1;
@@ -1512,7 +1522,8 @@ function redraw(){
 // a 7-segment digit, centre (0,0): segment k lit when on[k]
 function segDigit(on,sc){ const P={a:[[-14,-30],[14,-30]],b:[[17,-27],[17,-3]],c:[[17,3],[17,27]],d:[[-14,30],[14,30]],e:[[-17,3],[-17,27]],f:[[-17,-27],[-17,-3]],g:[[-14,0],[14,0]]};
   return 'abcdefg'.split('').map((n,k)=>{ const [[x1,y1],[x2,y2]]=P[n], v=on[k];
-    return `<line class="sg7 ${v===1?'on':v===0?'off':'unk'}" x1="${x1*sc}" y1="${y1*sc}" x2="${x2*sc}" y2="${y2*sc}"/>`; }).join(''); }
+    return `<line class="sg7 ${v===1?'on':v===0?'off':'unk'}" x1="${x1*sc}" y1="${y1*sc}" x2="${x2*sc}" y2="${y2*sc}"/>`; }).join('')
+    +(on.length>7?`<circle class="sg7dp ${on[7]===1?'on':'off'}" cx="${24*sc}" cy="${31*sc}" r="${3.2*sc}"/>`:''); }
 function icBody(c,V){ const D=ICDEF[c.type], W=icW(c), H=icH(c), px=icPX(c), id=c.id;
   let h=`<rect class="hitbox" x="${-W-6}" y="${-H-6}" width="${2*W+12}" height="${2*H+12}" data-comp="${id}"/><rect class="gbody" x="${-W}" y="${-H}" width="${2*W}" height="${2*H}" rx="4" data-comp="${id}"/>`;
   const low=n=>D.low&&D.low.includes(n), ovl=t=>`<tspan style="text-decoration:overline">${t}</tspan>`;
@@ -1526,7 +1537,7 @@ function icBody(c,V){ const D=ICDEF[c.type], W=icW(c), H=icH(c), px=icPX(c), id=
     h+=`<line class="lead" x1="${W}" y1="${y}" x2="${px}" y2="${y}"/><text class="pinlbl" x="${W-5}" y="${y}" style="text-anchor:end">${D.lowOut?ovl(n):n}</text>`; });
   if(CNT.includes(c.type)) h+=`<text class="icnum" x="0" y="0">${Number.isInteger(c.q)?c.q:0}</text>`;
   if(c.type==='SEG7'){ const ins=D.ins.map((_,k)=>{ const w=wires.find(x=>x.to===id&&x.pin===k), v=w?V[nk(w)]:null; return v===0||v===1?(c.kind==='ca'?1-v:v):null; });
-    h+=`<rect class="segbg" x="${-W+16}" y="${-H+6}" width="${2*W-22}" height="${2*H-12}" rx="5"/><g transform="translate(${8},0)">${segDigit(ins,1.6)}</g>`; }
+    h+=`<rect class="segbg" x="${-W+16}" y="${-H+6}" width="${2*W-22}" height="${2*H-12}" rx="5"/><g transform="translate(${3},0)">${segDigit(ins,1.6)}</g>`; }
   h+=`<text class="glabel" x="0" y="${H+15}">${c.type==='SEG7'?(c.kind==='ca'?'Κοινής ανόδου':'Κοινής καθόδου'):D.name}</text>`;
   h+=`<rect class="selbox" x="${-px}" y="${-H-8}" width="${2*px}" height="${2*H+32}" rx="6"/>`;
   return h; }
@@ -1629,6 +1640,10 @@ function redo(){ if(hpos<hist.length-1){ hpos++; restore(hist[hpos]); redraw(); 
 let propsKey='';
 function renderProps(){
   const P=$('props'), c=sel&&sel.type==='comp'?byId(sel.id):null;
+  const sw=sel&&sel.type==='wire'?wires.find(w=>w.id===sel.id):null;
+  if(sw&&mode==='free'){ const on=!!sw.probe, k='w'+sw.id+':'+on; if(propsKey===k) return; propsKey=k; P.className='show';
+    P.innerHTML=`<b>📈 Στο χρονικό διάγραμμα:</b><button data-pr="1" class="${on?'on':''}" title="Η κυματομορφή αυτού του αγωγού (${probeName(sw)}) εμφανίζεται στο χρονικό διάγραμμα ή στον παλμογράφο">ναι</button><button data-pr="0" class="${on?'':'on'}">όχι</button><span class="note">${probeName(sw)}</span>`;
+    P.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>{ const k0=probeKey(sw); wires.forEach(w=>{ if(probeKey(w)===k0){ if(b.dataset.pr==='1'&&w===sw) w.probe=true; else delete w.probe; } }); tdSamples=[]; propsKey=''; redraw(); }); return; }
   if(c&&FFS.includes(c.type)){ const k='ff'+c.id+':'+!!c.neg+':'+!!c.pc; if(propsKey===k) return; propsKey=k; P.className='show';
     P.innerHTML=`<b>Μέτωπο:</b><button data-neg="0" class="${c.neg?'':'on'}" title="Θετικό μέτωπο (0 → 1)">↑ θετικό</button><button data-neg="1" class="${c.neg?'on':''}" title="Αρνητικό μέτωπο (1 → 0)">↓ αρνητικό</button>
       <b style="margin-left:6px">PRE/CLR:</b><button data-pc="0" class="${c.pc?'':'on'}">όχι</button><button data-pc="1" class="${c.pc?'on':''}" title="Ασύγχρονη θέση (PRE) και μηδενισμός (CLR), ενεργά με 0">ναι</button>`;
@@ -1724,11 +1739,13 @@ function trChans(){ const ch=[]; let i=0;
   comps.filter(c=>c.type==='T555').forEach((c,j,a)=>ch.push({k:'o'+c.id,lbl:a.length>1?'555·'+(j+1):'555',an:false,c}));
   comps.filter(c=>c.type==='DAC').forEach(c=>ch.push({k:'d'+c.id,lbl:'DAC',an:true,c}));
   outputsSorted().forEach(c=>ch.push({k:'l'+c.id,lbl:c.label,an:false,c}));
-  return ch.slice(0,6); }
+  probes().forEach(p=>ch.push({k:p.id,lbl:p.label,an:p.id.startsWith('pE'),w:p.w}));
+  return ch.slice(0,8); }
 function trSample(N,ER,force){ const w=trWin(); if(!force&&TR.t-TR.lastS<w/500) return; TR.lastS=TR.t; const v={};
   comps.forEach(c=>{ if(c.type==='CAP') v['c'+c.id]=vTerm(N,ER,c,0)-vTerm(N,ER,c,1); else if(c.type==='T555') v['o'+c.id]=c.q===1?1:0;
     else if(c.type==='DAC') v['d'+c.id]=Number.isInteger(c.code)?c.code/16*VDD:null;
     else if(c.type==='OUT') v['l'+c.id]=prevV[c.id]??null; else if(c.type==='ELED') v['l'+c.id]=ER&&ER.I[c.id]>0.001?1:0; });
+  wires.forEach(w=>{ if(!w.probe) return; const r=N.wnet[w.id]; if(r!==undefined) v['pE'+r]=ER?ER.volt[r]??0:0; else v['p'+nk(w)]=prevV[nk(w)]??null; });
   TR.data.push({t:TR.t,v}); while(TR.data.length>2&&TR.data[1].t<TR.t-w*1.05) TR.data.shift(); }
 // advance the circuit by T seconds; the step adapts so that no capacitor changes by more than 30 mV in one step
 function trStep(T){ const N=eNets(), swOn=c=>c.val?1:0, caps=comps.filter(c=>c.type==='CAP');
@@ -1787,10 +1804,19 @@ function showMsg(cls,t){ const m=$('msg'), b=$('statusBar');
 
 // ---------------- truth table & expressions ----------------
 // ---------------- timing diagram (shown instead of the truth table when the circuit has memory) ----------------
-let tdSamples=[]; const TDMAX=20;
-function tdSignals(){ return [...comps.filter(c=>c.type==='CLK').sort((a,b)=>a.label.localeCompare(b.label)),...inputsSorted(),...outputsSorted()]; }
+let tdSamples=[], lastSim=null; const TDMAX=20;
+// a probe: a wire marked «📈» is shown on the timing diagram (one row per signal, even if several wires carry it)
+function probeKey(w){ const N=lastSim&&lastSim.E.N; return N&&N.wnet[w.id]?'pE'+N.wnet[w.id]:'p'+nk(w); }
+function probeName(w){ let c=byId(w.from), fp=w.fp||0, k=0; while(c&&c.type==='NODE'&&k++<50){ const d=wires.find(x=>x.to===c.id); if(!d) break; c=byId(d.from); fp=d.fp||0; }
+  if(!c) return '?'; if(c.type==='IN'||c.type==='BTN'||c.type==='CLK'||c.type==='SW') return c.label;
+  if(ICS.includes(c.type)) return ICDEF[c.type].outs[fp]||'?'; if(MEM.includes(c.type)) return fp?'Q̄':'Q';
+  if(EBOX.includes(c.type)) return ETN[c.type][fp]; if(isE(c)) return ENAME[c.type]; return c.type; }
+function probes(){ const L=[], seen=new Set(); wires.forEach(w=>{ if(!w.probe) return; const k=probeKey(w); if(seen.has(k)) return; seen.add(k); L.push({id:k,label:probeName(w),type:'PROBE',w}); });
+  const cnt={}; L.forEach(p=>cnt[p.label]=(cnt[p.label]||0)+1); const n={}; L.forEach(p=>{ if(cnt[p.label]>1) p.label+=(n[p.label]=(n[p.label]||0)+1); }); return L; }
+function probeVal(p,V,sim){ const N=sim.E.N, ER=sim.E.R; if(N&&N.wnet[p.w.id]) return eLogic(ER,N.wnet[p.w.id]); return V[nk(p.w)]??null; }
+function tdSignals(){ return [...comps.filter(c=>c.type==='CLK').sort((a,b)=>a.label.localeCompare(b.label)),...inputsSorted(),...outputsSorted(),...probes()]; }
 function tdRecord(V,sim){
-  const sg=tdSignals(), smp={}; sg.forEach(c=>{ smp[c.id]=SRC.includes(c.type)||c.type==='SW'?(c.val?1:0):c.type==='ELED'?(sim.E.lit[c.id]??null):(V[c.id]??null); });
+  const sg=tdSignals(), smp={}; sg.forEach(c=>{ smp[c.id]=c.type==='PROBE'?probeVal(c,V,sim):SRC.includes(c.type)||c.type==='SW'?(c.val?1:0):c.type==='ELED'?(sim.E.lit[c.id]??null):(V[c.id]??null); });
   const last=tdSamples[tdSamples.length-1];
   if(last&&sg.every(c=>last[c.id]===smp[c.id])&&Object.keys(last).length===sg.length) return;
   tdSamples.push(smp); if(tdSamples.length>TDMAX) tdSamples.shift();
@@ -2069,7 +2095,7 @@ function iconSVG(t){
   if(t==='NODE') return `<svg viewBox="-48 -26 96 52"><line class="lead" x1="-30" y1="0" x2="30" y2="0"/><line class="lead" x1="0" y1="0" x2="0" y2="22"/><line class="lead" x1="0" y1="0" x2="0" y2="-22"/><circle class="nodedot v1" r="6"/></svg>`;
   if(t==='OUT') return `<svg viewBox="-56 -26 96 52"><line class="lead" x1="-45" y1="0" x2="-17" y2="0"/><circle class="led v1" cx="0" cy="0" r="16" style="filter:none"/></svg>`;
   if(ICS.includes(t)){ if(t==='SEG7') return `<svg viewBox="-30 -40 60 80"><rect class="segbg" x="-26" y="-38" width="52" height="76" rx="5"/>${segDigit([1,1,1,0,0,1,1],0.95)}</svg>`;
-    return `<svg viewBox="-54 -28 108 56"><rect class="gbody" x="-30" y="-25" width="60" height="50" rx="3"/>${[-15,0,15].map(y=>`<line class="lead" x1="-44" y1="${y}" x2="-30" y2="${y}"/><line class="lead" x1="30" y1="${y}" x2="44" y2="${y}"/>`).join('')}<text class="picon" x="0" y="1" style="font-size:${t[0]==='C'?17:15}px">${{C93:'0–15',C90:'0–9',D4511:'4511',D7447:'7447'}[t]}</text></svg>`; }
+    return `<svg viewBox="-54 -28 108 56"><rect class="gbody" x="-30" y="-25" width="60" height="50" rx="3"/>${[-15,0,15].map(y=>`<line class="lead" x1="-44" y1="${y}" x2="-30" y2="${y}"/><line class="lead" x1="30" y1="${y}" x2="44" y2="${y}"/>`).join('')}<text class="picon" x="0" y="1" style="font-size:${t[0]==='C'?17:15}px">${{C93:'0–15',C90:'0–9',D4511:'4511',D7447:'7447',D9368:'HEX'}[t]}</text></svg>`; }
   if(MEM.includes(t)){ const L={SRL:'SR',SRLN:'SR',SRFF:'SR',DFF:'D',JKFF:'JK',TFF:'T'}[t], ff=FFS.includes(t);
     return `<svg viewBox="-54 -28 108 56"><line class="lead" x1="-40" y1="-12" x2="-22" y2="-12"/><line class="lead" x1="-40" y1="12" x2="-22" y2="12"/>
       <line class="lead" x1="22" y1="-12" x2="40" y2="-12"/><line class="lead" x1="22" y1="12" x2="40" y2="12"/>
@@ -2089,8 +2115,9 @@ function buildPalette(){
     else if(palTab==='ic'){ const pi=(t,n,ti)=>`<div class="pi" data-type="${t}" title="${ti}">${iconSVG(t)}<span>${n}</span></div>`;
       h+=`<div class="pirow">${pi('C93','74HC93',ICDEF.C93.title)}${pi('C90','74HC90',ICDEF.C90.title)}</div>`;
       h+=`<div class="pirow">${pi('D4511','4511',ICDEF.D4511.title)}${pi('D7447','7447',ICDEF.D7447.title)}</div>`;
-      h+=`<div class="pirow">${pi('SEG7','7 τμ.','Ενδείκτης 7 τμημάτων (κοινής καθόδου ή ανόδου)')}${pi('T555','555','Χρονιστής 555: ασταθής ή μονοσταθής πολυδονητής')}</div>`;
-      h+=`<div class="pirow">${pi('ADC','ADC','Μετατροπέας αναλογικού σε ψηφιακό, 4 bit (0–5 V)')}${pi('DAC','DAC','Μετατροπέας ψηφιακού σε αναλογικό, 4 bit (0–5 V)')}</div>`; }
+      h+=`<div class="pirow">${pi('D9368','9368',ICDEF.D9368.title)}${pi('SEG7','7 τμ.','Ενδείκτης 7 τμημάτων (κοινής καθόδου ή ανόδου), με δεκαδική τελεία')}</div>`;
+      h+=`<div class="pirow">${pi('ADC','ADC','Μετατροπέας αναλογικού σε ψηφιακό, 4 bit (0–5 V)')}${pi('DAC','DAC','Μετατροπέας ψηφιακού σε αναλογικό, 4 bit (0–5 V)')}</div>`;
+      h+=pi('T555','555','Χρονιστής 555: ασταθής ή μονοσταθής πολυδονητής'); }
     else { MEM.forEach(t=>h+=`<div class="pi mem" data-type="${t}" title="${MEMTITLE[t]}">${iconSVG(t)}<span>${MEMNAME[t]}</span></div>`);
       h+=`<div class="pirow"><div class="pi" data-type="BTN" title="Μπουτόν: 1 όσο το πατάτε">${iconSVG('BTN')}<span>Μπουτόν</span></div><div class="pi" data-type="CLK" title="Ρολόι: παλμοί με ρυθμιζόμενη συχνότητα">${iconSVG('CLK')}<span>Ρολόι</span></div></div>`; }
     h+=`<div class="pi" data-type="NODE" title="Σημείο σύνδεσης έως 4 αγωγών">${iconSVG('NODE')}<span>Κόμβος</span></div>`;
