@@ -39,11 +39,12 @@ body.dark button.primary{color:#0d1420}
 body.dark .seg button.on{color:#0d1420}
 #chSel{min-width:290px;font-weight:bold}
 .spacer{flex:1}
-main{flex:1;min-height:0;display:grid;grid-template-columns:118px minmax(300px,1fr) 0 var(--sideW,330px);column-gap:5px;row-gap:10px}
-#palette{margin-right:5px}
-#splitter{position:relative;width:10px;margin-left:-5px;cursor:col-resize;z-index:3;border-radius:4px;align-self:stretch}
-#splitter:hover,#splitter.on{background:var(--accent-soft)}
-#splitter::after{content:'';position:absolute;left:3px;top:50%;width:4px;height:36px;margin-top:-18px;border-left:2px dotted var(--muted);opacity:.6}
+main{flex:1;min-height:0;display:grid;grid-template-columns:118px minmax(300px,1fr) 12px var(--sideW,330px);column-gap:0;row-gap:10px}
+#palette{margin-right:10px}
+#splitter{cursor:col-resize;display:flex;align-items:center;justify-content:center;touch-action:none;border-radius:6px;align-self:stretch}
+#splitter::before{content:'';width:4px;height:44px;border-radius:2px;background:var(--line)}
+#splitter:hover::before,#splitter.on::before{background:var(--accent)}
+body.resizing,body.resizing *{cursor:col-resize!important;user-select:none!important}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:0}
 /* palette */
 #palette{padding:6px;display:flex;flex-direction:column;gap:5px;overflow:auto}
@@ -134,6 +135,7 @@ body.dark #props button.on{color:#0d1420}
 #props .note{color:var(--muted);font-size:12px}
 .wirehit{fill:none;stroke:transparent;stroke-width:14;cursor:pointer}
 .tempwire{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-dasharray:7 5}
+.band{fill:var(--accent-soft);fill-opacity:.45;stroke:var(--accent);stroke-width:1.2;stroke-dasharray:5 3;pointer-events:none}
 .swbox{fill:var(--chip);stroke:var(--stroke);stroke-width:2;cursor:pointer}
 .swval{font-size:24px;font-weight:bold;text-anchor:middle;dominant-baseline:central;cursor:pointer}
 .swval.v1{fill:var(--one)} .swval.v0{fill:var(--zero)}
@@ -155,6 +157,18 @@ body.dark #props button.on{color:#0d1420}
 .swhit:hover~.swlev{stroke:var(--accent)}
 #props .cdot{display:inline-block;width:11px;height:11px;border-radius:50%;border:1px solid var(--stroke);margin-right:3px;vertical-align:-1px}
 #props input.ohm{width:62px}
+.vslider{display:flex;flex-direction:column;gap:7px;width:270px;padding:2px 2px 3px}
+.vsh{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:bold}
+.vpill{display:inline-flex;align-items:center;gap:3px;background:var(--accent-soft);color:var(--accent);border-radius:13px;padding:1px 10px 1px 4px;font-weight:bold;font-size:15px}
+#props .vpill input{width:46px;border:none;background:transparent;color:var(--accent);font-weight:bold;text-align:right;padding:0 2px;font-size:15px}
+#props .vpill input:focus{outline:1px solid var(--accent);border-radius:6px}
+.vsr{display:flex;align-items:center;gap:9px}
+#props .rbtn{width:26px;height:26px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;font-size:18px;line-height:1;font-weight:bold;border:1.6px solid var(--accent);color:var(--accent);background:transparent;flex:0 0 auto}
+#props .rbtn:hover{background:var(--accent-soft)}
+#props input.vr{-webkit-appearance:none;appearance:none;flex:1;width:auto;height:6px;border-radius:3px;padding:0;border:none;outline:none;background:linear-gradient(to right,var(--accent) 0 var(--p,0%),var(--line) var(--p,0%) 100%)}
+#props input.vr::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--accent);border:3px solid var(--panel);box-shadow:0 0 0 2px var(--accent);cursor:pointer}
+#props input.vr::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:var(--accent);border:3px solid var(--panel);box-shadow:0 0 0 2px var(--accent);cursor:pointer}
+#props input.vr::-moz-range-track{background:transparent}
 .ledq{font-size:16px;font-weight:bold;fill:var(--muted);text-anchor:middle;dominant-baseline:central}
 .fixedmark{fill:var(--muted);font-size:10px;text-anchor:middle}
 /* right side */
@@ -275,12 +289,12 @@ body.emission #embTop #result{flex:0 0 34%;overflow:auto;margin:0}
 body.emission #embTop .toolbar{display:grid!important;grid-template-columns:auto auto;gap:5px;align-content:start;margin:0;padding:0;border:none;background:none;box-shadow:none}
 body.emission #embTop .toolbar .spacer{display:none}
 body.embed .wrap{padding:6px;height:100vh;box-sizing:border-box}
-body.embed main{grid-template-columns:minmax(200px,1fr) 0 var(--sideW,300px)}
+body.embed main{grid-template-columns:minmax(200px,1fr) 12px var(--sideW,300px)}
 body.embed.noside main{grid-template-columns:1fr} body.embed.noside #side,body.embed.noside #splitter{display:none}
 body.embed:not(.noside) #splitter{display:block!important}
 body.embed .wrap{height:100vh!important} body.embed main{grid-template-rows:minmax(0,1fr)!important} body.embed #side{grid-column:auto!important}
 
-body.embed.edit main{grid-template-columns:118px minmax(200px,1fr) 0 var(--sideW,300px)} body.embed.edit.noside main{grid-template-columns:118px 1fr}
+body.embed.edit main{grid-template-columns:118px minmax(200px,1fr) 12px var(--sideW,300px)} body.embed.edit.noside main{grid-template-columns:118px 1fr}
 body.embed:not(.edit) #palette{display:none}
 body.embed.edit .toolbar{display:flex!important} body.embed.edit .toolbar > *:not(#undoBtn):not(#redoBtn):not(#delBtn):not(#clearBtn):not(.spacer){display:none!important}
 body.embed #embTheme{display:block;position:absolute;right:8px;top:8px;z-index:5;padding:3px 8px;font-size:15px}
@@ -349,7 +363,7 @@ h1 .h1sub{font-weight:normal;font-size:.72em;color:var(--muted)}
       <svg id="cv" xmlns="http://www.w3.org/2000/svg">
         <defs><pattern id="gridp" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1.2" style="fill:var(--grid)"/></pattern></defs>
         <rect id="bgRect" width="100%" height="100%" fill="url(#gridp)"/>
-        <g id="tankG"></g><g id="carG"></g><g id="wiresG"></g><g id="compsG"></g><path id="temp" class="tempwire" d="" style="display:none;pointer-events:none"/>
+        <g id="tankG"></g><g id="carG"></g><g id="wiresG"></g><g id="compsG"></g><path id="temp" class="tempwire" d="" style="display:none;pointer-events:none"/><rect id="band" class="band" style="display:none"/>
       </svg>
       <div id="embTitle"></div>
       <input id="titleIn" maxlength="60" spellcheck="false" placeholder="✎ Τίτλος κυκλώματος" title="Ο τίτλος γίνεται όνομα αρχείου και μπαίνει στην εικόνα">
@@ -357,7 +371,7 @@ h1 .h1sub{font-weight:normal;font-size:.72em;color:var(--muted)}
      </div>
      <div id="statusBar">
       <div id="msg"></div>
-      <div id="hintTip">Κλικ = επιλογή · Delete = διαγραφή · κλικ στον διακόπτη = 0/1 · σύρετε ένα τμήμα αγωγού (↔ κάθετο, ↕ οριζόντιο) για να το μετακινήσετε</div>
+      <div id="hintTip">Κλικ = επιλογή · Shift+κλικ ή ορθογώνιο = πολλαπλή επιλογή · Ctrl+C/Ctrl+V = αντιγραφή/επικόλληση · Delete = διαγραφή · R = περιστροφή · κλικ στον διακόπτη = 0/1 · σύρετε ένα τμήμα αγωγού για να το μετακινήσετε</div>
      </div>
     </div>
     <div id="splitter" title="Σύρετε για να μεγαλώσει ή να μικρύνει ο χώρος σχεδίασης (διπλό κλικ: αρχικό μέγεθος)"></div>
@@ -389,7 +403,8 @@ h1 .h1sub{font-weight:normal;font-size:.72em;color:var(--muted)}
     <summary>Πώς λειτουργεί</summary>
     <div id="helpShade"></div>
     <div id="helpBody"><h3><span>Πώς λειτουργεί</span><button id="helpClose" title="Κλείσιμο (Esc)">✕</button></h3>
-    <p><b>Σχεδίαση.</b> Σύρετε μια πύλη από την αριστερή στήλη πάνω στον πίνακα (ή κάντε απλό κλικ πάνω της). Για να ενώσετε δύο ακροδέκτες, πατήστε σε έναν ακροδέκτη (κυκλάκι) και τραβήξτε μέχρι τον άλλο. Μια έξοδος μπορεί να οδηγεί πολλές εισόδους (στις διακλαδώσεις μπαίνει τελεία), αλλά κάθε είσοδος δέχεται ένα μόνο καλώδιο. Το κάθετο τμήμα ενός αγωγού μετακινείται αν το σύρετε δεξιά ή αριστερά. Αν σύρετε ένα οριζόντιο τμήμα πάνω ή κάτω, ο αγωγός κάνει «σκαλοπάτι» και το τμήμα πηγαίνει στο νέο ύψος· αν το ξαναφέρετε στο ύψος του ακροδέκτη, ο αγωγός ισιώνει. Αν δύο αγωγοί διαφορετικών σημάτων έπεφταν ο ένας πάνω στον άλλο, ο ένας μετακινείται αυτόματα δίπλα (10 px), ώστε να μη φαίνονται ενωμένοι. Ένας νέος αγωγός έχει μία γωνία (σχήμα Γ): αν ξεκινήσετε να σέρνετε οριζόντια, πηγαίνει πρώτα οριζόντια και μετά κάθετα· αν ξεκινήσετε κάθετα, το αντίθετο. Για να αλλάξετε, γυρίστε το ποντίκι στο σημείο εκκίνησης και ξεκινήστε ξανά. Κάθε ευθύγραμμο τμήμα ενός αγωγού μετακινείται αν το σύρετε. Όπως στα σχηματικά: όπου υπάρχει τελεία οι αγωγοί ενώνονται, ενώ όπου δύο αγωγοί απλώς διασταυρώνονται (χωρίς τελεία) δεν συνδέονται. Με το κουμπί «Αγωγοί» αλλάζετε σε καμπύλους αγωγούς. Μετακινείτε ένα εξάρτημα σέρνοντάς το· το επιλέγετε με κλικ και το διαγράφετε με το Delete ή με το 🗑.</p>
+    <p><b>Σχεδίαση.</b> Σύρετε μια πύλη από την αριστερή στήλη πάνω στον πίνακα (ή κάντε απλό κλικ πάνω της). Για να ενώσετε δύο ακροδέκτες, πατήστε σε έναν ακροδέκτη (κυκλάκι) και τραβήξτε μέχρι τον άλλο. Μια έξοδος μπορεί να οδηγεί πολλές εισόδους (στις διακλαδώσεις μπαίνει τελεία), αλλά κάθε είσοδος δέχεται ένα μόνο καλώδιο. Το κάθετο τμήμα ενός αγωγού μετακινείται αν το σύρετε δεξιά ή αριστερά. Αν σύρετε ένα οριζόντιο τμήμα πάνω ή κάτω, ο αγωγός κάνει «σκαλοπάτι» και το τμήμα πηγαίνει στο νέο ύψος· αν το ξαναφέρετε στο ύψος του ακροδέκτη, ο αγωγός ισιώνει. Αν δύο αγωγοί διαφορετικών σημάτων έπεφταν ο ένας πάνω στον άλλο, ο ένας μετακινείται αυτόματα δίπλα (10 px), ώστε να μη φαίνονται ενωμένοι. Ένας νέος αγωγός έχει μία γωνία (σχήμα Γ): αν ξεκινήσετε να σέρνετε οριζόντια, πηγαίνει πρώτα οριζόντια και μετά κάθετα· αν ξεκινήσετε κάθετα, το αντίθετο. Για να αλλάξετε, γυρίστε το ποντίκι στο σημείο εκκίνησης και ξεκινήστε ξανά. Όταν οι δύο ακροδέκτες κοιτάζουν προς την ίδια μεριά (παράλληλη σύνδεση), ο αγωγός βγαίνει λίγο πέρα από τον πιο απομακρυσμένο ακροδέκτη και επιστρέφει με δύο ορθές γωνίες: σχήμα Π όταν κοιτάζουν πάνω, U όταν κοιτάζουν κάτω (αντίστοιχα δεξιά ή αριστερά). Κάθε ευθύγραμμο τμήμα ενός αγωγού μετακινείται αν το σύρετε. Όπως στα σχηματικά: όπου υπάρχει τελεία οι αγωγοί ενώνονται, ενώ όπου δύο αγωγοί απλώς διασταυρώνονται (χωρίς τελεία) δεν συνδέονται. Με το κουμπί «Αγωγοί» αλλάζετε σε καμπύλους αγωγούς. Μετακινείτε ένα εξάρτημα σέρνοντάς το· το επιλέγετε με κλικ και το διαγράφετε με το Delete ή με το 🗑.</p>
+    <p><b>Πολλαπλή επιλογή, αντιγραφή.</b> Σύρετε ένα ορθογώνιο σε κενό σημείο για να επιλέξετε όσα στοιχεία περικλείει, ή κάντε Shift+κλικ (ή Ctrl+κλικ) σε στοιχεία. Τα επιλεγμένα μετακινούνται μαζί. Ctrl+C αντιγραφή, Ctrl+V επικόλληση (μαζί με τα καλώδια ανάμεσά τους· τα αντίγραφα παίρνουν τα επόμενα ελεύθερα ονόματα), Ctrl+X αποκοπή, Ctrl+A επιλογή όλων, Delete διαγραφή, Esc ακύρωση της επιλογής. Όλα αναιρούνται με Ctrl+Z.</p>
     <p><b>Κόμβοι.</b> Ο κόμβος είναι ένα σημείο σύνδεσης όπου ενώνονται έως 4 αγωγοί: ένας που τον τροφοδοτεί και έως τρεις που φεύγουν από αυτόν. Αν αφήσετε έναν κόμβο πάνω σε υπάρχον καλώδιο (από την παλέτα ή μετακινώντας έναν ασύνδετο κόμβο), το καλώδιο χωρίζεται στα δύο. Από έναν κόμβο ξεκινάτε καλώδιο τραβώντας τον· για να τον μετακινήσετε, κάντε πρώτα κλικ πάνω του (επιλογή) και μετά σύρετέ τον. Αν διαγράψετε έναν κόμβο, οι αγωγοί που έφευγαν από αυτόν συνδέονται απευθείας με την πηγή του.</p>
     <p><b>Πύλες πολλών εισόδων και ονόματα.</b> Όταν επιλέξετε μια πύλη AND, OR, NAND ή NOR, κάτω αριστερά εμφανίζεται η επιλογή «Είσοδοι: 2 · 3 · 4» (στις αποστολές οι πύλες έχουν 2 εισόδους, εκτός αν η αποστολή λέει αλλιώς). Όταν επιλέξετε έναν διακόπτη ή ένα LED, μπορείτε να του δώσετε δικό σας όνομα (έως 8 γράμματα ή ψηφία), π.χ. «Πόρτα» ή «Συναγερμός».</p>
     <p><b>Αναίρεση και εικόνα.</b> Με τα ↶ ↷ (ή Ctrl+Z / Ctrl+Y) αναιρείτε ή επαναλαμβάνετε τις αλλαγές στο κύκλωμα, ακόμη και τον καθαρισμό. Με το 🖼 κατεβάζετε εικόνα PNG με το κύκλωμα, τον πίνακα αληθείας και τις εκφράσεις, πάντα σε φωτεινό θέμα, για να μπει σε φύλλο εργασίας ή να εκτυπωθεί. Στο πεδίο «Τίτλος κυκλώματος» (πάνω αριστερά στον πίνακα) γράφετε τίτλο, π.χ. «Άσκηση 3 – Παπαδόπουλος»· ο τίτλος γίνεται όνομα του αρχείου (.json και .png) και τυπώνεται πάνω στην εικόνα.</p>
@@ -690,6 +705,7 @@ function addCustom(raw){ const c=normMission(raw); if(!c) return -1; let k=CHU.f
 // ---------------- state ----------------
 let mode='free', chIdx=0;
 let comps=[], wires=[], nextId=1, sel=null; // sel: {type:'comp'|'wire', id}
+let msel=new Set(), clip=null, pasteN=0; // several selected parts (ids); the copied parts
 const byId=id=>comps.find(c=>c.id===id);
 function doneSet(){ try{ return new Set(JSON.parse(store.get('gateBuilderDone')||'[]')); }catch(e){ return new Set(); } }
 function markDone(id){ const s=doneSet(); s.add(id); store.set('gateBuilderDone',JSON.stringify([...s])); }
@@ -752,7 +768,7 @@ function load(json){
         if(EBOX.includes(c.type)){ c.r=0; c.q=c.q===1?1:0; delete c.code; } }
       if(c.type==='IN'||c.type==='OUT'||c.type==='BTN'||c.type==='CLK'||c.type==='SW'||c.type==='ELED'){ if(!LABEL_RE.test(c.label)) c.label=cleanLabel(c.label); c.key=c.key?cleanLabel(c.key):c.label; }
       if(c.type==='BTN') c.val=0;
-      if(c.type==='CLK'){ c.val=c.val?1:0; c.run=!!c.run; if(![0.5,1,2].includes(c.hz)) c.hz=1; delete c.next; }
+      if(c.type==='CLK'){ c.val=c.val?1:0; c.run=!!c.run; c.hz=isFinite(c.hz)&&c.hz>=0.1&&c.hz<=10?Math.round(c.hz*10)/10:1; delete c.next; }
       if(MEM.includes(c.type)){ c.q=c.q===1?1:0; c.pc=!!c.pc&&FFS.includes(c.type); c.neg=!!c.neg&&FFS.includes(c.type); }
       if(CNT.includes(c.type)){ c.q=Number.isInteger(c.q)&&c.q>=0&&c.q<ICDEF[c.type].mod?c.q:0; }
       if(c.type==='SEG7'&&c.kind!=='ca') delete c.kind;
@@ -780,6 +796,7 @@ function enterMode(){
   }
   tdSamples=[]; prevV={}; loadAns(); loadEX();
   tankInit();
+  msel.clear(); if(typeof applySideW==='function') applySideW();
   buildPalette(); renderChCard(); fitToolbar(); fitZoom(); propsKey=''; redraw(); resetHistory();
 }
 
@@ -1190,9 +1207,13 @@ function tracePreview(d,m){ const S=d.start; if(!d.tdir) return [S,m];
   return tidyPts([S,d.tdir==='h'?{x:m.x,y:S.y}:{x:S.x,y:m.y},m]); }
 // the corner of the L; next to a pin that faces sideways a short 20 px piece keeps the wire entering/leaving the pin
 // horizontally, so it never runs over the other pins of the gate
-function lCorner(d,T,dS,dT){ const S=d.start; if(!d.tdir) return null;
-  if(d.tdir==='h'){ if(S.y===T.y) return null; return {x:dT[0]?T.x+dT[0]*20:T.x,y:S.y}; }
-  if(S.x===T.x) return null; return {x:dS[0]?S.x+dS[0]*20:S.x,y:T.y}; }
+// two pins that face the same way (parallel connection): a Π or U with two right angles, 20 px past the farther pin; otherwise one corner (an L)
+function lCorner(d,T,dS,dT){ const S=d.start;
+  if(dS[1]&&dS[1]===dT[1]&&S.x!==T.x){ const Y=dS[1]<0?Math.min(S.y,T.y)-20:Math.max(S.y,T.y)+20; return [{x:S.x,y:Y},{x:T.x,y:Y}]; }
+  if(dS[0]&&dS[0]===dT[0]&&S.y!==T.y){ const X=dS[0]>0?Math.max(S.x,T.x)+20:Math.min(S.x,T.x)-20; return [{x:X,y:S.y},{x:X,y:T.y}]; }
+  if(!d.tdir) return [];
+  if(d.tdir==='h'){ if(S.y===T.y) return []; return [{x:dT[0]?T.x+dT[0]*20:T.x,y:S.y}]; }
+  if(S.x===T.x) return []; return [{x:dS[0]?S.x+dS[0]*20:S.x,y:T.y}]; }
 const pinFace=(c,k,dir)=>dir==='node'?[0,0]:dir==='io'?(t=>[t.dx,t.dy])(eterms(c)[k]):dir==='out'?[1,0]:(MEM.includes(c.type)&&boxPC(c)&&(k===0||k===boxIns(c).length-1))?[0,k===0?-1:1]:[-1,0];
 const hasVia=w=>Array.isArray(w.via)&&w.via.length>0;
 const inDir=(c,k)=>c.type==='NODE'?null:(MEM.includes(c.type)&&boxPC(c)&&(k===0||k===boxIns(c).length-1))?'v':'h';
@@ -1393,6 +1414,8 @@ function distToRoute(p,pts){ let best=1e9;
 let best_q=null;
 function wirePath(a,b){ const dx=Math.max(30,Math.abs(b.x-a.x)/2); return `M${a.x},${a.y} C${a.x+dx},${a.y} ${b.x-dx},${b.y} ${b.x},${b.y}`; }
 function redraw(){
+  if(sel&&(sel.type==='wire'?!wires.some(w=>w.id===sel.id):!byId(sel.id))){ sel=null; propsKey=''; }
+  for(const id of [...msel]) if(!byId(id)) msel.delete(id);
   const sim=simulate(null), V=sim.val;
   // wires
   let wh=''; const RT=computeRoutes(); lastRoutes=RT.R;
@@ -1425,7 +1448,7 @@ function redraw(){
   // components
   let ch='';
   comps.forEach(c=>{
-    const isSel=sel&&sel.type==='comp'&&sel.id===c.id; const pp=pinPos(c);
+    const isSel=(sel&&sel.type==='comp'&&sel.id===c.id)||msel.has(c.id); const pp=pinPos(c);
     let body='';
     if(c.type==='NODE'){ const v=V[c.id], L=EN&&EN.elec.has(EN.f('n'+c.id))?look('E'+EN.f('n'+c.id)):{cls:v===1?'v1':v===0?'v0':'vn',st:''};
       ch+=`<g transform="translate(${c.x},${c.y})" class="${isSel?'sel':''}"><circle class="nodedot ${L.cls}" r="6"${L.st.replace(/stroke:[^;]*;/,'')}/><circle class="selring" r="12"/><circle class="nodehit" r="12" data-node="${c.id}"/></g>`;
@@ -1494,7 +1517,7 @@ function redraw(){
   else if(F.emid) showMsg('warn','Η τάση σε μια είσοδο πύλης είναι ενδιάμεση (μεταξύ 0,8 V και 2 V): δεν είναι ούτε 0 ούτε 1. Ελέγξτε τις αντιστάσεις.');
   else if(floating && (wires.length || comps.some(c=>ALLGATES.includes(c.type)||MEM.includes(c.type)))) showMsg('warn','Κάποια είσοδος πύλης, στοιχείου μνήμης ή LED δεν έχει συνδεθεί: η τιμή του είναι απροσδιόριστη (διακεκομμένο καλώδιο).');
   else showMsg(null);
-  $('delBtn').disabled=!sel || (sel.type==='comp' && byId(sel.id)?.fixed);
+  $('delBtn').disabled=msel.size?[...msel].every(id=>byId(id)?.fixed):(!sel || (sel.type==='comp' && byId(sel.id)?.fixed));
   const sc=sel&&sel.type==='comp'?byId(sel.id):null;
   $('hintTip').textContent = sc&&FFS.includes(sc.type)
     ? `${MEMTITLE[sc.type]}: αλλάζει κατάσταση μόνο στο ${sc.neg?'αρνητικό (1 → 0)':'θετικό (0 → 1)'} μέτωπο του CLK.${sc.pc?' PRE = 0 → Q = 1, CLR = 0 → Q = 0, αμέσως.':''}`
@@ -1511,7 +1534,8 @@ function redraw(){
     ? `Επιλεγμένος κόμβος (${nodeDeg(sc.id)} από ${MAXNODE} αγωγοί): σύρετέ τον για να τον μετακινήσετε. Για νέο καλώδιο, κάντε κλικ σε κενό σημείο και μετά τραβήξτε από τον κόμβο.`
     : sel&&sel.type==='wire'&&mode==='free' ? 'Επιλεγμένος αγωγός: με «📈 ναι» η κυματομορφή του εμφανίζεται στο χρονικό διάγραμμα (ή στον παλμογράφο). Delete = διαγραφή.'
     : EMB&&!EMB.edit ? 'Κλικ στους διακόπτες και στα μπουτόν: αλλάζουν οι είσοδοι του κυκλώματος.'
-    : 'Κλικ = επιλογή · Delete = διαγραφή · κλικ στον διακόπτη = 0/1 · σύρετε ένα τμήμα αγωγού (↔ κάθετο, ↕ οριζόντιο) για να το μετακινήσετε';
+    : msel.size>1 ? `Επιλεγμένα ${msel.size} στοιχεία: σύρετέ τα μαζί · Ctrl+C αντιγραφή · Ctrl+V επικόλληση · Ctrl+X αποκοπή · Delete διαγραφή · Esc ακύρωση`
+    : 'Κλικ = επιλογή · Shift+κλικ ή ορθογώνιο = πολλαπλή επιλογή · Ctrl+C/Ctrl+V = αντιγραφή/επικόλληση · Delete = διαγραφή · R = περιστροφή · κλικ στον διακόπτη = 0/1 · σύρετε ένα τμήμα αγωγού για να το μετακινήσετε';
   lastV=V; lastSim=sim; if(mode==='free'&&isSeq()) tdRecord(V,sim); else tdSamples=[]; tankDraw(); carDraw(); recCheck();
   renderTable(); autosave(); renderProps(); syncHint();
   if(!drag&&document.activeElement?.id!=='nameIn') commit();
@@ -1632,12 +1656,23 @@ function commit(){ const s=stateStr(); if(hist[hpos]===s) return; hist=hist.slic
   if(hist.length>100) hist.shift(); hpos=hist.length-1; }
 function resetHistory(){ hist=[stateStr()]; hpos=0; $('undoBtn').disabled=true; $('redoBtn').disabled=true; }
 function restore(s){ const d=JSON.parse(s), keep={}; comps.forEach(c=>{ keep[c.id]={val:c.val,q:c.q,pclk:c.pclk,bad:c.bad,burnt:c.burnt,vc:c.vc}; });
-  comps=d.c.map(c=>{ const k=keep[c.id]||{}; const r={...c}; ['val','q','pclk','bad','burnt','vc'].forEach(f=>{ if(k[f]!==undefined) r[f]=k[f]; }); if((SRC.includes(c.type)||c.type==='SW')&&r.val===undefined) r.val=0; return r; }); wires=d.w; nextId=d.n; sel=null; propsKey=''; }
+  comps=d.c.map(c=>{ const k=keep[c.id]||{}; const r={...c}; ['val','q','pclk','bad','burnt','vc'].forEach(f=>{ if(k[f]!==undefined) r[f]=k[f]; }); if((SRC.includes(c.type)||c.type==='SW')&&r.val===undefined) r.val=0; return r; }); wires=d.w; nextId=d.n; sel=null; msel.clear(); propsKey=''; }
 function undo(){ if(hpos>0){ hpos--; restore(hist[hpos]); redraw(); } }
 function redo(){ if(hpos<hist.length-1){ hpos++; restore(hist[hpos]); redraw(); } }
 
 // ---------------- properties box (inputs of a gate, name of a switch/LED) ----------------
 let propsKey='';
+function vSlider(P,o){ // o: {label,unit,min,max,step,get,set,fmt,dec}
+  const pc=v=>((v-o.min)/(o.max-o.min)*100).toFixed(1)+'%', f=v=>o.fmt?o.fmt(v):String(v).replace('.',',');
+  const box=document.createElement('div'); box.className='vslider';
+  box.innerHTML=`<div class="vsh"><span>${o.label}</span><span class="vpill"><input value="${f(o.get())}" title="Γράψτε τιμή και Enter">${o.unit}</span></div>
+    <div class="vsr"><button class="rbtn" data-d="-1" title="−">−</button><input type="range" class="vr" min="${o.min}" max="${o.max}" step="${o.step}" value="${o.get()}" style="--p:${pc(o.get())}"><button class="rbtn" data-d="1" title="+">+</button></div>`;
+  P.appendChild(box); const I=box.querySelector('.vpill input'), RG=box.querySelector('.vr');
+  const put=(v,fromInput)=>{ v=Math.round(Math.min(Math.max(v,o.min),o.max)/o.step)*o.step; v=+v.toFixed(o.dec??2); o.set(v); RG.value=v; RG.style.setProperty('--p',pc(v)); if(!fromInput) I.value=f(v); };
+  RG.oninput=()=>put(+RG.value); box.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>put(o.get()+(+b.dataset.d)*o.step));
+  I.onkeydown=ev=>{ if(ev.key==='Enter'){ const v=parseFloat(I.value.replace(',','.')); if(isFinite(v)) put(v); I.blur(); } if(ev.key==='Escape'){ I.value=f(o.get()); I.blur(); } };
+  I.onblur=()=>{ I.value=f(o.get()); };
+  return {sync:()=>{ if(document.activeElement!==I) I.value=f(o.get()); RG.value=o.get(); RG.style.setProperty('--p',pc(o.get())); }}; }
 function renderProps(){
   const P=$('props'), c=sel&&sel.type==='comp'?byId(sel.id):null;
   const sw=sel&&sel.type==='wire'?wires.find(w=>w.id===sel.id):null;
@@ -1651,12 +1686,11 @@ function renderProps(){
     P.querySelectorAll('[data-pc]').forEach(b=>b.onclick=()=>setPC(c,b.dataset.pc==='1')); return; }
   if(c&&(c.type==='SRL'||c.type==='SRLN')){ const k='lt'+c.id; if(propsKey===k) return; propsKey=k; P.className='show';
     P.innerHTML=`<span class="note" style="font-size:13px">${MEMTITLE[c.type]}</span>`; return; }
-  if(c&&c.type==='CLK'){ const k='ck'+c.id+':'+c.run+':'+c.hz; if(propsKey===k) return; propsKey=k; P.className='show';
-    P.innerHTML=`<button data-run class="${c.run?'on':''}">${c.run?'⏸ Παύση':'▶ Εκκίνηση'}</button>
-      <b style="margin-left:4px">Συχνότητα:</b>${[0.5,1,2].map(z=>`<button data-hz="${z}" class="${(c.hz||1)===z?'on':''}">${String(z).replace('.',',')}</button>`).join('')}<span class="note">Hz</span>
-      <button data-pulse ${c.run?'disabled':''} title="Ένας παλμός (0 → 1 → 0) όταν το ρολόι είναι σταματημένο">⎍ 1 παλμός</button>`;
+  if(c&&c.type==='CLK'){ const k='ck'+c.id+':'+c.run; if(propsKey===k){ if(P._vs) P._vs.sync(); return; } propsKey=k; P.className='show';
+    P.innerHTML=''; P._vs=vSlider(P,{label:`Συχνότητα ${c.label}`,unit:'Hz',min:0.1,max:10,step:0.1,dec:1,get:()=>c.hz||1,set:v=>{ c.hz=v; c.next=Date.now()+500/v; redraw(); }});
+    P.insertAdjacentHTML('beforeend',`<button data-run class="${c.run?'on':''}">${c.run?'⏸ Παύση':'▶ Εκκίνηση'}</button>
+      <button data-pulse ${c.run?'disabled':''} title="Ένας παλμός (0 → 1 → 0) όταν το ρολόι είναι σταματημένο">⎍ 1 παλμός</button>`);
     P.querySelector('[data-run]').onclick=()=>{ c.run=!c.run; c.next=Date.now()+500/(c.hz||1); redraw(); };
-    P.querySelectorAll('[data-hz]').forEach(b=>b.onclick=()=>{ c.hz=+b.dataset.hz; c.next=Date.now()+500/c.hz; redraw(); });
     P.querySelector('[data-pulse]').onclick=()=>{ if(c.run) return; c.val=1; redraw(); setTimeout(()=>{ c.val=0; redraw(); },350); };
     return; }
   if(c&&c.type==='SEG7'){ const k='sg'+c.id+':'+c.kind; if(propsKey===k) return; propsKey=k; P.className='show';
@@ -1690,9 +1724,9 @@ function renderProps(){
     P.querySelector('[data-dis]').onclick=()=>{ c.vc=0; redraw(); }; P.querySelector('[data-rot]').onclick=()=>rotateSel();
     const O=$('capIn'), ap=()=>{ const v=parseF(O.value); if(isFinite(v)&&v>=1e-12&&v<=1){ c.f=v; propsKey=''; redraw(); } else O.classList.add('bad'); };
     O.onkeydown=ev=>{ if(ev.key==='Enter') ap(); if(ev.key==='Escape'){ propsKey=''; renderProps(); } }; O.onchange=ap; O.oninput=()=>O.classList.remove('bad'); return; }
-  if(c&&c.type==='POT'){ const k='pt'+c.id+':'+c.ohm; if(propsKey===k){ const S=$('potIn'); if(S&&document.activeElement!==S) S.value=Math.round((c.pos??0.5)*100); return; } propsKey=k; P.className='show';
-    P.innerHTML=`<b>Θέση:</b><input id="potIn" type="range" min="0" max="100" value="${Math.round((c.pos??0.5)*100)}" style="width:110px">${[1e3,1e4,1e5].map(v=>`<button data-po="${v}" class="${c.ohm===v?'on':''}">${eng(v,'Ω')}</button>`).join('')}<button data-rot title="Περιστροφή κατά 90° (πλήκτρο R)">↻</button>`;
-    $('potIn').oninput=ev=>{ c.pos=(+ev.target.value)/100; redraw(); };
+  if(c&&c.type==='POT'){ const k='pt'+c.id+':'+c.ohm; if(propsKey===k){ if(P._vs) P._vs.sync(); return; } propsKey=k; P.className='show';
+    P.innerHTML=''; P._vs=vSlider(P,{label:'Θέση της λήψης',unit:'%',min:0,max:100,step:1,dec:0,get:()=>Math.round((c.pos??0.5)*100),set:v=>{ c.pos=v/100; redraw(); }});
+    P.insertAdjacentHTML('beforeend',`${[1e3,1e4,1e5].map(v=>`<button data-po="${v}" class="${c.ohm===v?'on':''}">${eng(v,'Ω')}</button>`).join('')}<button data-rot title="Περιστροφή κατά 90° (πλήκτρο R)">↻</button>`);
     P.querySelectorAll('[data-po]').forEach(b=>b.onclick=()=>{ c.ohm=+b.dataset.po; redraw(); }); P.querySelector('[data-rot]').onclick=()=>rotateSel(); return; }
   if(c&&isE(c)){ const k='e'+c.id+':'+c.ohm+':'+c.color+':'+!!c.burnt+':'+c.label+':'+!!c.mom; if(propsKey===k) return; propsKey=k; P.className='show';
     const rb='<button data-rot title="Περιστροφή κατά 90° (πλήκτρο R)">↻</button>';
@@ -2196,20 +2230,28 @@ cv.addEventListener('pointerdown',ev=>{
     const pq=pinPos(byId(+id)), sp=dir==='out'?pq.outs[+k]:dir==='io'?pq.ios[+k]:pq.ins[+k];
     drag={kind:'wire',id:+id,pin:+k,dir,start:{x:sp.x,y:sp.y},sx:p.x,sy:p.y,corners:[],tdirs:[],tdir:null};
     cv.setPointerCapture(ev.pointerId); return; }
-  if(t.dataset.node){ const c=byId(+t.dataset.node); ev.preventDefault(); cv.setPointerCapture(ev.pointerId);
+  if(t.dataset.node&&msel.size>1&&msel.has(+t.dataset.node)){ ev.preventDefault(); cv.setPointerCapture(ev.pointerId); startMMove(p); return; }
+  if(t.dataset.node){ const c=byId(+t.dataset.node); ev.preventDefault(); cv.setPointerCapture(ev.pointerId); msel.clear();
     if(sel&&sel.type==='comp'&&sel.id===c.id){ drag={kind:'move',id:c.id,dx:p.x-c.x,dy:p.y-c.y,sx:p.x,sy:p.y,moved:false,node:true}; return; }
     drag={kind:'wire',id:c.id,pin:0,dir:'node',start:{x:c.x,y:c.y},sx:p.x,sy:p.y,moved:false,corners:[],tdirs:[],tdir:null}; return; }
   if(t.dataset.toggle){ drag={kind:'toggle',id:+t.dataset.toggle}; return; }
   if(t.dataset.press){ const c=byId(+t.dataset.press); ev.preventDefault(); c.val=1; drag={kind:'press',id:c.id}; cv.setPointerCapture(ev.pointerId); redraw(); return; }
-  if(t.dataset.comp){ const c=byId(+t.dataset.comp); sel={type:'comp',id:c.id};
+  if(t.dataset.comp&&(ev.shiftKey||ev.ctrlKey||ev.metaKey)){ const c=byId(+t.dataset.comp); // Shift/Ctrl + click: add to or take out of the selection
+    if(sel&&sel.type==='comp') msel.add(sel.id); sel=null; propsKey=''; if(msel.has(c.id)) msel.delete(c.id); else msel.add(c.id);
+    if(msel.size===1){ sel={type:'comp',id:[...msel][0]}; msel.clear(); } redraw(); return; }
+  if(t.dataset.comp&&msel.size>1&&msel.has(+t.dataset.comp)){ cv.setPointerCapture(ev.pointerId); startMMove(p); return; }
+  if(t.dataset.comp){ const c=byId(+t.dataset.comp); sel={type:'comp',id:c.id}; msel.clear();
     drag={kind:'move',id:c.id,dx:p.x-c.x,dy:p.y-c.y,sx:p.x,sy:p.y,moved:false}; cv.setPointerCapture(ev.pointerId); redraw(); return; }
-  if(t.dataset.wire){ const wid=+t.dataset.wire; sel={type:'wire',id:wid}; const r=lastRoutes[wid];
+  if(t.dataset.wire){ const wid=+t.dataset.wire; sel={type:'wire',id:wid}; msel.clear(); const r=lastRoutes[wid];
     const g=r&&r.segs&&t.dataset.seg!==undefined?r.segs[+t.dataset.seg]:null;
     if(g){ drag={...g,kind:{h:'hseg',xb:'xbseg',hsrc:'hsrcseg',xa:'xaseg',bx:'bxseg'}[g.k]||g.k,wid,px:p.x,py:p.y,moved:false}; cv.setPointerCapture(ev.pointerId); }
     else if(r&&r.segs&&t.dataset.seg!==undefined){ drag={kind:'seg',wid,i:+t.dataset.seg,px:p.x,py:p.y,moved:false}; cv.setPointerCapture(ev.pointerId); }
     redraw(); return; }
-  sel=null; redraw();
+  // empty space: a rectangle selects the parts whose centre lies inside it (Shift/Ctrl: added to the selection)
+  if(!(ev.shiftKey||ev.ctrlKey||ev.metaKey)) msel.clear(); else if(sel&&sel.type==='comp') msel.add(sel.id);
+  sel=null; propsKey=''; drag={kind:'box',x0:p.x,y0:p.y,keep:new Set(msel)}; cv.setPointerCapture(ev.pointerId); redraw();
 });
+function startMMove(p){ sel=null; propsKey=''; drag={kind:'mmove',px:p.x,py:p.y,ox:0,oy:0,moved:false,start:[...msel].map(id=>{ const q=byId(id); return {id,x:q.x,y:q.y}; })}; }
 window.addEventListener('pointermove',ev=>{
   if(!drag) return;
   if(drag.kind==='new'){ moveGhost(ev); if(Math.hypot(ev.clientX-drag.sx,ev.clientY-drag.sy)>4) drag.moved=true; return; }
@@ -2221,6 +2263,16 @@ window.addEventListener('pointermove',ev=>{
         const d=x.to===c.id?A.y-B.y:B.y-A.y; if(d&&Math.abs(d)<=10&&(!best||Math.abs(d)<Math.abs(best))) best=d; });
       if(best&&c.y+best>=mh&&c.y+best<=h-mh) c.y+=best; } // a step of one grid square snaps to a straight wire
     redraw(); }
+  if(drag.kind==='box'){ const x1=Math.min(drag.x0,p.x), y1=Math.min(drag.y0,p.y), x2=Math.max(drag.x0,p.x), y2=Math.max(drag.y0,p.y), B=$('band');
+    if(x2-x1<4&&y2-y1<4) return; B.style.display=''; B.setAttribute('x',x1); B.setAttribute('y',y1); B.setAttribute('width',x2-x1); B.setAttribute('height',y2-y1);
+    msel=new Set(drag.keep); comps.forEach(c=>{ if(c.x>=x1&&c.x<=x2&&c.y>=y1&&c.y<=y2) msel.add(c.id); }); redraw(); return; }
+  if(drag.kind==='mmove'){ const {w,h}=canvasSize(), dx=snap(p.x-drag.px), dy=snap(p.y-drag.py); if(dx===drag.ox&&dy===drag.oy) return;
+    const xs=drag.start.map(q=>q.x), ys=drag.start.map(q=>q.y), mx=Math.min(Math.max(dx,40-Math.min(...xs)),w-40-Math.max(...xs)), my=Math.min(Math.max(dy,30-Math.min(...ys)),h-30-Math.max(...ys));
+    const ddx=mx-drag.ox, ddy=my-drag.oy; if(!ddx&&!ddy) return; drag.ox=mx; drag.oy=my; drag.moved=true;
+    drag.start.forEach(q=>{ const c=byId(q.id); if(c){ c.x=q.x+mx; c.y=q.y+my; } });
+    // wires inside the group keep their corners (they move along); wires to parts outside are routed again
+    wires.forEach(x=>{ const ia=msel.has(x.from), ib=msel.has(x.to); if(!x.via||(!ia&&!ib)) return; if(ia&&ib) x.via.forEach(v=>{ v.x+=ddx; v.y+=ddy; }); else delete x.via; });
+    redraw(); return; }
   if(drag.kind==='bend'){ if(Math.abs(p.x-drag.px)>3) drag.moved=true;
     if(drag.moved){ const w=wires.find(x=>x.id===drag.wid); if(w){ w.mxo=Math.min(Math.max(snap(p.x),drag.lo),drag.hi)-drag.sx; redraw(); } } }
   if(drag.kind==='hseg'){ if(Math.abs(p.y-drag.py)>3) drag.moved=true;
@@ -2253,6 +2305,8 @@ window.addEventListener('pointerup',ev=>{
     if(ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom) { const q=pt(ev); placeNew(d.type,q.x,q.y); }
     else if(!d.moved){ const s=freeSpot(); placeNew(d.type,s.x,s.y); }
     return; }
+  if(d.kind==='box'){ $('band').style.display='none'; if(msel.size===1){ sel={type:'comp',id:[...msel][0]}; msel.clear(); propsKey=''; } redraw(); return; }
+  if(d.kind==='mmove'){ redraw(); return; }
   if(d.kind==='toggle'){ const c=byId(d.id); if(c){ c.val=c.val?0:1; redraw(); } return; }
   if(d.kind==='press'){ const c=byId(d.id); if(c){ c.val=0; redraw(); } return; }
   if(d.kind==='move'&&d.node&&d.moved){ // an unconnected node moved onto a wire also splits it
@@ -2273,8 +2327,9 @@ window.addEventListener('pointerup',ev=>{
       // the corners the mouse drew become waypoints (the wire always runs from the output to the input)
       const nw=wires[wires.length-1]; if(nw&&nw!==last&&wireStyle==='orth'&&nw.from!==nw.to){ // a flip-flop's own feedback keeps the automatic loop around it
         const bc=byId(b.id), T=b.dir==='out'?pinPos(bc).outs[b.k]:b.dir==='in'?pinPos(bc).ins[b.k]:b.dir==='io'?pinPos(bc).ios[b.k]:{x:bc.x,y:bc.y};
-        const c=lCorner(d,T,pinFace(byId(d.id),d.pin,d.dir),pinFace(bc,b.k,b.dir)); if(c) nw.via=[c]; }
-      if(nw&&nw!==last) alignWire(nw); }
+        const cs=lCorner(d,T,pinFace(byId(d.id),d.pin,d.dir),pinFace(bc,b.k,b.dir)), A=epA(nw);
+        if(cs.length){ const fwd=!A||Math.hypot(A.x-d.start.x,A.y-d.start.y)<2; nw.via=fwd?cs:cs.slice().reverse(); nw.pi=cs.length===2; } } // the waypoints run from the output to the input
+      if(nw&&nw!==last&&!nw.pi) alignWire(nw); if(nw) delete nw.pi; }
     redraw(); }
 });
 // turn the drawn route into waypoints and pick the two waypoints at the ends of the dragged piece;
@@ -2322,6 +2377,9 @@ function connect(a,b){ // returns an error message or null
   return null;
 }
 function deleteSel(){
+  if(msel.size){ const fx=[...msel].filter(id=>byId(id)?.fixed), del=new Set([...msel].filter(id=>!byId(id)?.fixed));
+    comps=comps.filter(c=>!del.has(c.id)); wires=wires.filter(w=>!del.has(w.from)&&!del.has(w.to)); msel.clear(); sel=null; propsKey='';
+    if(fx.length) flash('Οι είσοδοι και οι έξοδοι της αποστολής δεν διαγράφονται.'); redraw(); return; }
   if(!sel) return;
   if(sel.type==='wire') wires=wires.filter(w=>w.id!==sel.id);
   else { const c=byId(sel.id); if(!c) return; if(c.fixed){ flash('Οι είσοδοι και οι έξοδοι της αποστολής δεν διαγράφονται.'); return; }
@@ -2332,16 +2390,46 @@ function deleteSel(){
     comps=comps.filter(x=>x.id!==c.id); wires=wires.filter(w=>w.from!==c.id&&w.to!==c.id); }
   sel=null; redraw();
 }
+const selIds=()=>msel.size?[...msel]:sel&&sel.type==='comp'&&byId(sel.id)?[sel.id]:[];
+function note(t){ showMsg('warn',t); flashUntil=Date.now()+2600; clearTimeout(flashT); flashT=setTimeout(()=>redraw(),2700); }
+// copy: the selected parts and the wires between them (also kept in the browser, so pasting works in another tab)
+function copySel(){ const ids=new Set(selIds().filter(id=>!byId(id).fixed));
+  if(!ids.size){ flash('Επιλέξτε πρώτα στοιχεία (κλικ, Shift+κλικ ή σύρσιμο ορθογωνίου σε κενό σημείο).'); return false; }
+  clip={c:comps.filter(c=>ids.has(c.id)).map(c=>JSON.parse(JSON.stringify(c))),w:wires.filter(w=>ids.has(w.from)&&ids.has(w.to)).map(w=>JSON.parse(JSON.stringify(w)))};
+  pasteN=0; store.set('gateBuilderClip',JSON.stringify(clip)); note(`Αντιγράφηκαν ${clip.c.length} στοιχεία. Ctrl+V για επικόλληση.`); return true; }
+function pasteClip(){ let C=clip; if(!C){ try{ C=JSON.parse(store.get('gateBuilderClip')||'null'); }catch(e){} } if(!C||!Array.isArray(C.c)||!C.c.length) return;
+  let list=C.c.filter(c=>c&&typeof c.type==='string');
+  if(mode==='ch'){ const al=CH[chIdx].parts||CH[chIdx].gates; list=list.filter(c=>c.type==='NODE'||al.includes(c.type)); // only the parts of the mission
+    const mx=CH[chIdx].max, g=list.filter(c=>ALLGATES.includes(c.type)).length; if(mx&&comps.filter(c=>ALLGATES.includes(c.type)).length+g>mx){ flash(`Σε αυτή την αποστολή επιτρέπονται το πολύ ${mx} πύλες.`); return; } }
+  if(!list.length){ flash('Αυτά τα στοιχεία δεν επιτρέπονται εδώ.'); return; }
+  if(comps.length+list.length>60){ flash('Πάρα πολλά εξαρτήματα.'); return; }
+  pasteN++; const {w,h}=canvasSize(); let dx=40*pasteN, dy=40*pasteN; const xs=list.map(c=>c.x), ys=list.map(c=>c.y);
+  if(Math.max(...xs)+dx>w-40) dx=snap(w-40-Math.max(...xs)); if(Math.max(...ys)+dy>h-30) dy=snap(h-30-Math.max(...ys));
+  dx=Math.max(dx,40-Math.min(...xs)); dy=Math.max(dy,30-Math.min(...ys));
+  const map={}, skipped=[]; msel.clear(); sel=null; propsKey='';
+  list.forEach(c0=>{ const c=JSON.parse(JSON.stringify(c0)); delete c.fixed; delete c.burnt; delete c.bad; delete c.next;
+    if(['IN','OUT','BTN','SW','ELED'].includes(c.type)){ const L=nextLabel(c.type); if(!L){ skipped.push(c.type); return; } c.label=L; c.key=L; }
+    if(c.type==='CLK'){ const L=clkLabel(); if(!L){ skipped.push(c.type); return; } c.label=L; }
+    c.id=nextId++; c.x=snap(c.x+dx); c.y=snap(c.y+dy); map[c0.id]=c.id; comps.push(c); msel.add(c.id); });
+  C.w.forEach(w0=>{ if(!(w0.from in map)||!(w0.to in map)) return; const nw=JSON.parse(JSON.stringify(w0)); nw.id=nextId++; nw.from=map[w0.from]; nw.to=map[w0.to];
+    if(Array.isArray(nw.via)) nw.via.forEach(v=>{ v.x+=dx; v.y+=dy; }); wires.push(nw); });
+  if(msel.size===1){ sel={type:'comp',id:[...msel][0]}; msel.clear(); }
+  if(skipped.length) flash('Κάποιοι διακόπτες, LED ή ρολόγια δεν επικολλήθηκαν: έχει φτάσει το όριο (4 είσοδοι, 4 LED, 2 ρολόγια).');
+  redraw(); }
 document.addEventListener('keydown',ev=>{
   if(ev.target.tagName==='INPUT'||ev.target.tagName==='SELECT'||ev.target.tagName==='TEXTAREA'||ev.target.isContentEditable) return;
   if(EMB&&!EMB.edit) return;
   if(ev.key==='Delete'||ev.key==='Backspace'){ ev.preventDefault(); deleteSel(); }
   if((ev.key==='r'||ev.key==='R'||ev.key==='ρ'||ev.key==='Ρ')&&!ev.ctrlKey&&!ev.metaKey&&!ev.altKey){ rotateSel(); return; }
   if(ev.key==='Escape'&&document.body.classList.contains('mk')){ mkClose(); return; }
-  if(ev.key==='Escape'){ const D=document.querySelector('details'); if(D.open){ D.open=false; return; } sel=null; redraw(); }
-  if((ev.ctrlKey||ev.metaKey)&&!ev.altKey){ const k=ev.key.toLowerCase();
+  if(ev.key==='Escape'){ const D=document.querySelector('details'); if(D.open){ D.open=false; return; } sel=null; msel.clear(); propsKey=''; redraw(); }
+  if((ev.ctrlKey||ev.metaKey)&&!ev.altKey){ const k=ev.key.toLowerCase(); // also with the Greek keyboard (ψ ω χ α)
     if(k==='z'&&!ev.shiftKey){ ev.preventDefault(); undo(); }
-    else if(k==='y'||(k==='z'&&ev.shiftKey)){ ev.preventDefault(); redo(); } }
+    else if(k==='y'||(k==='z'&&ev.shiftKey)){ ev.preventDefault(); redo(); }
+    else if(k==='c'||k==='ψ'){ ev.preventDefault(); copySel(); }
+    else if(k==='v'||k==='ω'){ ev.preventDefault(); pasteClip(); }
+    else if(k==='x'||k==='χ'){ ev.preventDefault(); if(copySel()) deleteSel(); }
+    else if(k==='a'||k==='α'){ ev.preventDefault(); sel=null; propsKey=''; msel=new Set(comps.map(c=>c.id)); if(msel.size===1){ sel={type:'comp',id:[...msel][0]}; msel.clear(); } redraw(); } }
 });
 $('undoBtn').onclick=undo; $('redoBtn').onclick=redo;
 $('tdClear').onclick=()=>{ tdSamples=[]; redraw(); };
@@ -2367,7 +2455,7 @@ const STYLE_PROPS=['fill','stroke','stroke-width','stroke-dasharray','stroke-lin
 function circuitSVG(){ // a self-contained copy of the drawing, cropped to the circuit
   const src=$('cv'), clone=src.cloneNode(true), A=src.querySelectorAll('*'), B=clone.querySelectorAll('*');
   A.forEach((el,i)=>{ const cs=getComputedStyle(el); B[i].setAttribute('style',STYLE_PROPS.map(p=>`${p}:${cs.getPropertyValue(p)}`).join(';')); });
-  clone.querySelectorAll('.pinhit,.hitbox,.wirehit,.nodehit,.selbox,.selring,#temp,#bgRect,defs').forEach(e=>e.remove());
+  clone.querySelectorAll('.pinhit,.hitbox,.wirehit,.nodehit,.selbox,.selring,#temp,#band,#bgRect,defs').forEach(e=>e.remove());
   let bb=null; [$('wiresG'),$('compsG'),$('tankG'),$('carG')].forEach(g=>{ const b=g.getBBox(); if(!b.width&&!b.height) return;
     bb=bb?{x1:Math.min(bb.x1,b.x),y1:Math.min(bb.y1,b.y),x2:Math.max(bb.x2,b.x+b.width),y2:Math.max(bb.y2,b.y+b.height)}:{x1:b.x,y1:b.y,x2:b.x+b.width,y2:b.y+b.height}; });
   if(!bb) return null; const pad=24, x=bb.x1-pad, y=bb.y1-pad, w=bb.x2-bb.x1+2*pad, h=bb.y2-bb.y1+2*pad;
@@ -2387,7 +2475,7 @@ function drawRich(ctx,node,x,y,fs){ // draws the HTML of an expression (with ove
   ctx.font=saveF; ctx.fillStyle=saveC; return x;
 }
 $('pngBtn').onclick=()=>{
-  const wasDark=document.body.classList.contains('dark'), keepSel=sel; sel=null;
+  const wasDark=document.body.classList.contains('dark'), keepSel=sel, keepM=new Set(msel); sel=null; msel.clear();
   if(wasDark) document.body.classList.remove('dark'); redraw();
   const seq=mode==='free'&&isSeq();
   const chSeq=mode==='ch'&&!!CH[chIdx].seq;
@@ -2396,7 +2484,7 @@ $('pngBtn').onclick=()=>{
     const cl=el.cloneNode(true), A=el.querySelectorAll('*'), B=cl.querySelectorAll('*');
     A.forEach((e,i)=>{ const cs=getComputedStyle(e); B[i].setAttribute('style',STYLE_PROPS.map(p=>`${p}:${cs.getPropertyValue(p)}`).join(';')); });
     cl.setAttribute('width',vb.width); cl.setAttribute('height',vb.height); TD={svg:new XMLSerializer().serializeToString(cl),w:vb.width,h:vb.height}; }
-  if(wasDark) document.body.classList.add('dark'); sel=keepSel; redraw();
+  if(wasDark) document.body.classList.add('dark'); sel=keepSel; msel=keepM; redraw();
   if(!C){ flash('Ο πίνακας είναι άδειος· δεν υπάρχει κύκλωμα για εικόνα.'); return; }
   const img=new Image(), tdImg=new Image();
   const go=()=>{
@@ -2734,15 +2822,18 @@ $('helpShade').onclick=()=>{ document.querySelector('details').open=false; };
 
 window.addEventListener('resize',fitToolbar);
 // the border between the drawing area and the side panel can be dragged
-(()=>{ const sp=$('splitter'), M=document.querySelector('main'), setW=w=>{ const r=M.getBoundingClientRect(), mx=Math.max(260,r.width*0.6);
+// (the width is kept separately for free design and for the missions; double click = back to the default)
+(()=>{ const sp=$('splitter'), M=document.querySelector('main'), key=()=>mode==='free'?'gateBuilderSideW':'gateBuilderSideWM';
+  const pal=()=>EMB&&!EMB.edit?0:118, setW=w=>{ const r=M.getBoundingClientRect(), mx=Math.max(EMB?200:260,r.width-pal()-12-320);
     w=Math.round(Math.max(EMB?200:260,Math.min(mx,w))); document.documentElement.style.setProperty('--sideW',w+'px'); return w; };
-  const saved=+store.get('gateBuilderSideW'); if(saved) setW(saved);
-  sp.onpointerdown=ev=>{ ev.preventDefault(); sp.setPointerCapture(ev.pointerId); sp.classList.add('on');
-    const mv=e=>{ const r=M.getBoundingClientRect(); setW(r.right-e.clientX-5); };
-    const up=e=>{ sp.classList.remove('on'); sp.releasePointerCapture(ev.pointerId); sp.removeEventListener('pointermove',mv); sp.removeEventListener('pointerup',up);
-      store.set('gateBuilderSideW',parseInt(getComputedStyle(document.documentElement).getPropertyValue('--sideW'))||330); };
-    sp.addEventListener('pointermove',mv); sp.addEventListener('pointerup',up); };
-  sp.ondblclick=()=>{ document.documentElement.style.removeProperty('--sideW'); store.set('gateBuilderSideW',''); }; })();
+  window.applySideW=()=>{ const w=+store.get(key()); if(w>0) setW(w); else document.documentElement.style.removeProperty('--sideW'); };
+  applySideW(); let t=0;
+  sp.onpointerdown=ev=>{ ev.preventDefault(); sp.setPointerCapture(ev.pointerId); sp.classList.add('on'); document.body.classList.add('resizing');
+    const mv=e=>{ const r=M.getBoundingClientRect(); setW(r.right-e.clientX-6); const n=Date.now(); if(n-t>60){ t=n; redraw(); } };
+    const up=e=>{ sp.classList.remove('on'); document.body.classList.remove('resizing'); sp.releasePointerCapture(ev.pointerId); sp.removeEventListener('pointermove',mv); sp.removeEventListener('pointerup',up); sp.removeEventListener('pointercancel',up);
+      store.set(key(),parseInt(getComputedStyle(document.documentElement).getPropertyValue('--sideW'))||330); fitToolbar(); redraw(); };
+    sp.addEventListener('pointermove',mv); sp.addEventListener('pointerup',up); sp.addEventListener('pointercancel',up); };
+  sp.ondblclick=()=>{ document.documentElement.style.removeProperty('--sideW'); store.set(key(),''); redraw(); }; })();
 // ---------------- teacher: managing the mission lists ----------------
 let ADM={g:'B',rows:null,msg:''};
 function admRowsFrom(cfg){ const R={B:[],C:[]}; applyCfg(cfg); // the current effective lists, then the hidden built-ins
