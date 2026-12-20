@@ -97,41 +97,40 @@
   body.dark svg [fill="#fde3dc"]{fill:#4a2a24}
   body.dark svg [fill="#eef1f5"]{fill:#243045}
 
+  /* «Πώς λειτουργεί» ως αναδυόμενο πλαίσιο */
+  .howBox{position:fixed;inset:12px;z-index:20;display:none;align-items:center;justify-content:center;background:rgba(13,18,25,.45)}
+  .howBox.open{display:flex}
+  .howBox .card{max-width:820px;width:100%;max-height:100%;overflow:auto;margin:0;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .howBox h2{margin:0 0 10px;padding-right:40px}
+  .howBox p{line-height:1.5;margin:0 0 10px;font-size:1.05rem}
+  #btnHowClose{position:absolute;right:10px;top:10px;padding:2px 10px}
+  .hbtns{display:flex;gap:8px;flex-wrap:wrap}
+
   @media (min-width:880px){
-    .wrap{max-width:1880px;padding:10px 18px 12px}
-    h1{font-size:1.4rem}
-    .back{margin:0 0 4px;font-size:.95rem}
-    .sub{margin:0 0 8px;font-size:.95rem}
-    .layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(360px,1fr);gap:14px;align-items:stretch;margin-bottom:12px}
-    .card{padding:12px 14px;margin-bottom:12px}
-    #circuitCard svg{max-height:calc(100vh - 300px)}
-    body.hasExtra #circuitCard svg{max-height:calc(100vh - 352px)}
-    body.only #circuitCard svg{max-height:calc(100vh - 262px)}
-    body.only.hasExtra #circuitCard svg{max-height:calc(100vh - 304px)}
-    body.hasFlow #circuitCard svg{max-height:calc(100vh - 346px)}
-    body.only.hasFlow #circuitCard svg{max-height:calc(100vh - 298px)}
-    body.dense .colR canvas{min-height:80px}
-    .colL, .colR{display:flex;flex-direction:column;min-width:0}
-    .colL > .card{flex:1;margin-bottom:0;display:flex;flex-direction:column;justify-content:space-between}
-    .colR > .card:last-child{flex:1;margin-bottom:0;display:flex;flex-direction:column}
-    .colR canvas{flex:1 1 0;height:0;min-height:110px}
+    html,body{height:100%}
+    .wrap{max-width:1880px;padding:8px 14px 10px;height:100vh;display:flex;flex-direction:column}
+    h1{font-size:1.35rem}
+    .back{margin:0 0 2px;font-size:.95rem}
+    .head{align-items:center}
+    .sub{margin:2px 0 8px;font-size:.95rem;min-height:0}
+    .layout{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(360px,1fr);gap:12px;align-items:stretch}
+    .card{padding:10px 14px;margin-bottom:10px}
+    .colL, .colR{display:flex;flex-direction:column;min-width:0;min-height:0}
+    .colL > .card{flex:1 1 auto;min-height:0;margin-bottom:0;display:flex;flex-direction:column}
+    #circuitCard svg{flex:1 1 0;min-height:0;height:auto;width:100%}
+    .colR > .card:first-child{flex:0 0 auto}
+    .colR > .card:last-child{flex:1 1 auto;min-height:0;margin-bottom:0;display:flex;flex-direction:column}
+    .colR canvas{flex:1 1 0;height:0;min-height:120px}
     .controls{margin-top:4px}
     .status{margin-top:4px}
-    th,td{padding:4px}
-    .colR h2{margin-bottom:6px}
-    .colR .note{font-size:.93rem}
+    th,td{padding:3px 4px}
+    .colR h2{margin-bottom:4px}
   }
   @media (min-width:880px) and (max-height:760px){
-    .colR canvas{min-height:92px}
-    body.dense .colR canvas{min-height:70px}
     th,td{padding:2px 4px}
     table{font-size:.95rem}
     .eq{font-size:1.08rem;margin-bottom:4px}
-  }
-  @media (min-width:880px) and (max-height:650px){
-    .card{margin-bottom:8px;padding:8px 12px}
-    table{font-size:.88rem}
-    th,td{padding:1px 3px}
+    .colR h2{font-size:1.05rem}
   }
   body.dense table{font-size:.88rem}
   body.dense th, body.dense td{padding:1px 3px}
@@ -143,7 +142,10 @@
   <a id="backLink" class="back" href="index.html">← Όλες οι προσομοιώσεις</a>
   <div class="head">
     <h1 id="title">Πολυπλέκτες – Αποπολυπλέκτες</h1>
-    <button type="button" id="btnTheme" aria-pressed="false">🌙 Σκούρο θέμα</button>
+    <div class="hbtns">
+      <button type="button" id="btnHow" aria-haspopup="dialog">ℹ️ Πώς λειτουργεί</button>
+      <button type="button" id="btnTheme" aria-pressed="false">🌙 Σκούρο θέμα</button>
+    </div>
   </div>
   <p class="sub" id="sub"></p>
 
@@ -180,10 +182,13 @@
     </div>
   </div>
 
-  <details class="card how">
-    <summary>Πώς λειτουργεί</summary>
-    <div id="how"></div>
-  </details>
+  <div class="howBox" id="howBox" role="dialog" aria-modal="true" aria-labelledby="howTitle">
+    <div class="card">
+      <button type="button" id="btnHowClose" aria-label="Κλείσιμο">✕</button>
+      <h2 id="howTitle">Πώς λειτουργεί</h2>
+      <div id="how"></div>
+    </div>
+  </div>
 </div>
 <script>
 /* Κεφ. 4 Πολυπλέκτες – Αποπολυπλέκτες: ορισμός κυκλωμάτων */
@@ -567,21 +572,22 @@ try { new ResizeObserver(resize).observe(cv); } catch(e){}
 function drawTiming(){
   var w = cv.clientWidth, h = cv.clientHeight;
   var tNow = paused ? pausedAt : now(), t0 = tNow - WINDOW;
-  var left = 46, right = 10, top = 6, bottom = 22, pw = w - left - right;
+  var left = 52, right = 10, top = 6, bottom = 24, pw = w - left - right;
   var S = M.signals, rowH = (h - top - bottom) / S.length;
   function X(t){ return left + (t - t0) / WINDOW * pw; }
   ctx.clearRect(0, 0, w, h);
   var P = dark ? {grid:'#253246', sep:'#2c3a4f', txt:'#9aa6b8', inC:'#5b9bff'} : {grid:'#e6eaf0', sep:'#d5dbe5', txt:'#5b6475', inC:'#2f6fd6'};
   ctx.strokeStyle = P.grid; ctx.lineWidth = 1; ctx.fillStyle = P.txt; ctx.textAlign = 'center';
-  ctx.font = '12px Calibri, "Segoe UI", Arial, sans-serif';
+  ctx.font = '13px Calibri, "Segoe UI", Arial, sans-serif';
   for (var s = 0; s <= 10; s++){
     var x = left + s/10*pw;
     ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, h - bottom); ctx.stroke();
     ctx.fillText((s - 10) + ' s', x, h - 7);
   }
   while (events.length > 1 && events[1].t <= t0) events.shift();
-  var fs = Math.max(10, Math.min(16, rowH*0.62));
+  var fs = Math.max(12, Math.min(18, rowH*0.7));
   S.forEach(function(sg, i){
+    if (i % 2){ ctx.fillStyle = dark ? 'rgba(255,255,255,.035)' : 'rgba(29,36,51,.035)'; ctx.fillRect(0, top + i*rowH, w, rowH); }
     var yHi = top + i*rowH + rowH*0.2, yLo = top + i*rowH + rowH*0.8;
     var col = sg[2] === 'out' ? RED : P.inC;
     ctx.textAlign = 'left'; ctx.fillStyle = col;
@@ -595,7 +601,7 @@ function drawTiming(){
     }
     if (i > 0){ ctx.strokeStyle = P.sep; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(left, top + i*rowH); ctx.lineTo(w - right, top + i*rowH); ctx.stroke(); }
     if (!events.length) return;
-    ctx.strokeStyle = col; ctx.lineWidth = rowH > 22 ? 2.5 : 2; ctx.beginPath();
+    ctx.strokeStyle = col; ctx.lineWidth = rowH > 22 ? 3 : 2.5; ctx.beginPath();
     var first = events[0], v = first.v[sg[0]];
     ctx.moveTo(X(Math.max(first.t, t0)), v ? yHi : yLo);
     for (var k = 1; k < events.length; k++){
@@ -629,6 +635,11 @@ $('btnPause').addEventListener('click', function(){
   else { this.textContent = '⏸ Παύση'; this.classList.remove('on'); }
 });
 $('btnClear').addEventListener('click', function(){ events = []; record(); });
+function howOpen(o){ $('howBox').classList.toggle('open', o); if (o) $('btnHowClose').focus(); }
+$('btnHow').addEventListener('click', function(){ howOpen(true); });
+$('btnHowClose').addEventListener('click', function(){ howOpen(false); });
+$('howBox').addEventListener('click', function(e){ if (e.target === this) howOpen(false); });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') howOpen(false); });
 $('showFlow').addEventListener('change', function(){ $('circuitCard').classList.toggle('noflow', !this.checked); });
 
 /* ---------- επιλογή κυκλώματος ---------- */
