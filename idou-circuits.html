@@ -337,6 +337,23 @@ body.embed #helpBtn,body.embed #fsBtn{display:none!important}
   details>summary{display:none} details{padding:0!important;border:none!important;background:none!important}
   #helpBtn{display:inline-block} #statusBar{flex-basis:32px}
 }
+#tourBox{display:none;position:fixed;z-index:60;width:330px;overflow:auto;background:var(--panel);color:var(--text);border:2px solid var(--accent);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:15px;line-height:1.4}
+#tourBox .th{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--accent);color:#fff}
+#tourBox .th b{font-size:15px}#tourBox .ts{flex:1;font-size:13px;opacity:.9}
+#tourBox .th button{background:transparent;border:0;color:#fff;font:inherit;font-size:15px;cursor:pointer;padding:0 4px;min-width:0;box-shadow:none}
+#tourBox.min{width:auto}#tourBox.min .tb{display:none}
+#tourBox .tb{padding:9px 12px 11px}
+#tourBox .tt{font-weight:bold;font-size:17px;margin-bottom:5px}#tourBox .tok{color:#2e9d4a}
+#tourBox .tx p{margin:0 0 6px}#tourBox .tx ul{margin:0 0 6px;padding-left:20px}#tourBox .tx li{margin:2px 0}
+#tourBox .tstat{margin:6px 0 8px;padding:6px 8px;border-radius:8px;background:rgba(240,160,40,.14);font-size:14px}
+#tourBox .tstat.ok{background:rgba(46,157,74,.15);color:inherit}
+#tourBox .tbtn{display:flex;gap:6px;align-items:center}
+#tourBox .tbtn button{font:inherit;font-size:14px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer}
+#tourBox .tbtn button.pri{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:bold}
+#tourBox .tbtn button:disabled{opacity:.45;cursor:default}
+#tourBox .tbtn button.lnk{border:0;background:transparent;text-decoration:underline;color:var(--muted);padding:5px 4px}
+#tourBox kbd{border:1px solid var(--line);border-radius:4px;padding:0 4px;font-family:inherit;font-weight:bold}
+@media (max-height:700px){#tourBox{font-size:14px;width:300px}#tourBox .tt{font-size:15.5px}}
 </style>
 </head>
 <body>
@@ -351,10 +368,12 @@ body.embed #helpBtn,body.embed #fsBtn{display:none!important}
   </header>
   <div class="toolbar">
     <div class="seg"><button id="mFree" class="on" title="Ελεύθερη σχεδίαση">✏️<span class="txt"> Ελεύθερη σχεδίαση</span></button><button id="mChB" title="Αποστολές της Β΄ τάξης: λογικές πύλες και συνδυαστικά κυκλώματα">🎯<span class="txt"> Αποστολές</span> Β΄</button><button id="mChC" title="Αποστολές της Γ΄ τάξης: μανταλωτές, flip-flop, καταχωρητές, απαριθμητές">🎯<span class="txt"> Αποστολές</span> Γ΄</button><button id="mChU" title="Αποστολές που έφτιαξε ο εκπαιδευτικός" style="display:none">🎓<span class="txt"> Εκπαιδευτικού</span></button></div>
+    <button id="tourBtn" title="Γνωριμία με το εργαλείο: σύντομη καθοδηγούμενη ξενάγηση για αρχάριους">🧭<span class="txt"> Γνωριμία</span></button>
     <select id="chSel" style="display:none"></select>
     <span class="spacer"></span>
     <button id="undoBtn" class="ico" title="Αναίρεση (Ctrl+Z)">↶</button><button id="redoBtn" class="ico" title="Επανάληψη (Ctrl+Y)">↷</button>
     <button id="wireBtn" title="Μορφή των αγωγών: ορθογώνιοι ή καμπύλοι"></button>
+    <button id="rotBtn" title="Περιστροφή του επιλεγμένου εξαρτήματος κατά 90° (πλήκτρο R)">↻<span class="txt"> Περιστροφή</span></button>
     <button id="delBtn" title="Διαγραφή επιλεγμένου (Delete)">🗑<span class="txt"> Διαγραφή</span></button>
     <button id="clearBtn" title="Σβήσιμο όλου του κυκλώματος">⟲<span class="txt"> Καθαρισμός</span></button>
     <button id="admBtn" title="Διαχείριση των λιστών αποστολών Β΄ και Γ΄ (missions.json)" style="display:none">⚙<span class="txt"> Αποστολές</span></button>
@@ -418,11 +437,13 @@ body.embed #helpBtn,body.embed #fsBtn{display:none!important}
     <div id="helpBody"><h3><span>Πώς λειτουργεί</span><button id="helpClose" title="Κλείσιμο (Esc)">✕</button></h3>
     <p><b>Σχεδίαση.</b> Σύρετε μια πύλη από την αριστερή στήλη πάνω στον πίνακα (ή κάντε απλό κλικ πάνω της). Για να ενώσετε δύο ακροδέκτες, πατήστε σε έναν ακροδέκτη (κυκλάκι) και τραβήξτε μέχρι τον άλλο. Μια έξοδος μπορεί να οδηγεί πολλές εισόδους (στις διακλαδώσεις μπαίνει τελεία), αλλά κάθε είσοδος δέχεται ένα μόνο καλώδιο. Το κάθετο τμήμα ενός αγωγού μετακινείται αν το σύρετε δεξιά ή αριστερά. Αν σύρετε ένα οριζόντιο τμήμα πάνω ή κάτω, ο αγωγός κάνει «σκαλοπάτι» και το τμήμα πηγαίνει στο νέο ύψος· αν το ξαναφέρετε στο ύψος του ακροδέκτη, ο αγωγός ισιώνει. Αν δύο αγωγοί διαφορετικών σημάτων έπεφταν ο ένας πάνω στον άλλο, ο ένας μετακινείται αυτόματα δίπλα (10 px), ώστε να μη φαίνονται ενωμένοι. Ένας νέος αγωγός έχει μία γωνία (σχήμα Γ): αν ξεκινήσετε να σέρνετε οριζόντια, πηγαίνει πρώτα οριζόντια και μετά κάθετα· αν ξεκινήσετε κάθετα, το αντίθετο. Για να αλλάξετε, γυρίστε το ποντίκι στο σημείο εκκίνησης και ξεκινήστε ξανά. Όταν οι δύο ακροδέκτες κοιτάζουν προς την ίδια μεριά (παράλληλη σύνδεση), ο αγωγός βγαίνει λίγο πέρα από τον πιο απομακρυσμένο ακροδέκτη και επιστρέφει με δύο ορθές γωνίες: σχήμα Π όταν κοιτάζουν πάνω, U όταν κοιτάζουν κάτω (αντίστοιχα δεξιά ή αριστερά). Κάθε ευθύγραμμο τμήμα ενός αγωγού μετακινείται αν το σύρετε. Όπως στα σχηματικά: όπου υπάρχει τελεία οι αγωγοί ενώνονται, ενώ όπου δύο αγωγοί απλώς διασταυρώνονται (χωρίς τελεία) δεν συνδέονται. Με το κουμπί «Αγωγοί» αλλάζετε σε καμπύλους αγωγούς. Μετακινείτε ένα εξάρτημα σέρνοντάς το· το επιλέγετε με κλικ και το διαγράφετε με το Delete ή με το 🗑.</p>
     <p><b>Πολλαπλή επιλογή, αντιγραφή.</b> Σύρετε ένα ορθογώνιο σε κενό σημείο για να επιλέξετε όσα στοιχεία περικλείει, ή κάντε Shift+κλικ (ή Ctrl+κλικ) σε στοιχεία. Τα επιλεγμένα μετακινούνται μαζί. Ctrl+C αντιγραφή, Ctrl+V επικόλληση (μαζί με τα καλώδια ανάμεσά τους· τα αντίγραφα παίρνουν τα επόμενα ελεύθερα ονόματα), Ctrl+X αποκοπή, Ctrl+A επιλογή όλων, Delete διαγραφή, Esc ακύρωση της επιλογής. Όλα αναιρούνται με Ctrl+Z.</p>
+    <p><b>Γνωριμία (🧭).</b> Το κουμπί 🧭 ξεκινά μια σύντομη καθοδηγούμενη ξενάγηση για αρχάριους: βήμα βήμα φτιάχνετε ένα κύκλωμα και γνωρίζετε τις βασικές λειτουργίες. Το κύκλωμα που είχατε επανέρχεται στο τέλος. Για να ανοίγει απευθείας, προσθέστε <code>?tour</code> στη διεύθυνση.</p>
+    <p><b>Περιστροφή.</b> Κάθε εξάρτημα (πύλες, διακόπτες, LED, ολοκληρωμένα, flip-flop, ηλεκτρικά στοιχεία) στρίβει κατά 90° δεξιόστροφα: επιλέξτε το και πατήστε <b>R</b> ή το κουμπί <b>↻ Περιστροφή</b>. Τα ονόματα και οι τιμές μένουν όρθια· οι αγωγοί του εξαρτήματος ξαναχαράζονται αυτόματα.</p>
     <p><b>Κόμβοι.</b> Ο κόμβος είναι ένα σημείο σύνδεσης όπου ενώνονται έως 4 αγωγοί: ένας που τον τροφοδοτεί και έως τρεις που φεύγουν από αυτόν. Αν αφήσετε έναν κόμβο πάνω σε υπάρχον καλώδιο (από την παλέτα ή μετακινώντας έναν ασύνδετο κόμβο), το καλώδιο χωρίζεται στα δύο. Από έναν κόμβο ξεκινάτε καλώδιο τραβώντας τον· για να τον μετακινήσετε, κάντε πρώτα κλικ πάνω του (επιλογή) και μετά σύρετέ τον. Αν διαγράψετε έναν κόμβο, οι αγωγοί που έφευγαν από αυτόν συνδέονται απευθείας με την πηγή του.</p>
     <p><b>Πύλες πολλών εισόδων και ονόματα.</b> Όταν επιλέξετε μια πύλη AND, OR, NAND ή NOR, κάτω αριστερά εμφανίζεται η επιλογή «Είσοδοι: 2 · 3 · 4» (στις αποστολές οι πύλες έχουν 2 εισόδους, εκτός αν η αποστολή λέει αλλιώς). Όταν επιλέξετε έναν διακόπτη ή ένα LED, μπορείτε να του δώσετε δικό σας όνομα (έως 8 γράμματα ή ψηφία), π.χ. «Πόρτα» ή «Συναγερμός».</p>
     <p><b>Αναίρεση και εικόνα.</b> Με τα ↶ ↷ (ή Ctrl+Z / Ctrl+Y) αναιρείτε ή επαναλαμβάνετε τις αλλαγές στο κύκλωμα, ακόμη και τον καθαρισμό. Με το 🖼 κατεβάζετε εικόνα PNG με το κύκλωμα, τον πίνακα αληθείας και τις εκφράσεις, πάντα σε φωτεινό θέμα, για να μπει σε φύλλο εργασίας ή να εκτυπωθεί. Στο πεδίο «Τίτλος κυκλώματος» (πάνω αριστερά στον πίνακα) γράφετε τίτλο, π.χ. «Άσκηση 3 – Παπαδόπουλος»· ο τίτλος γίνεται όνομα του αρχείου (.json και .png) και τυπώνεται πάνω στην εικόνα.</p>
     <p><b>Μνήμη (ακολουθιακά κυκλώματα).</b> Στην καρτέλα «Μνήμη» της παλέτας υπάρχουν μανταλωτές SR (με πύλες NOR, ενεργοποίηση με 1, και με πύλες NAND, ενεργοποίηση με 0), flip-flop SR, D, JK και T, ρολόι και μπουτόν. Επιλέγοντας ένα flip-flop ορίζετε αν διεγείρεται στο θετικό (↑) ή στο αρνητικό (↓) μέτωπο του παλμού (το αρνητικό σημειώνεται με κυκλάκι στην είσοδο CLK) και αν έχει εισόδους PRE και CLR (ενεργές με 0). Το ρολόι δίνει συνεχείς παλμούς (0,5, 1 ή 2 Hz) ή, όταν είναι σταματημένο, έναν παλμό κάθε φορά. Μπορείτε επίσης να φτιάξετε μόνοι σας έναν μανταλωτή με δύο πύλες NOR ή NAND, γυρίζοντας την έξοδο της καθεμιάς στην είσοδο της άλλης. Όταν το κύκλωμα έχει μνήμη, στη δεξιά στήλη εμφανίζεται χρονικό διάγραμμα αντί για πίνακα αληθείας.</p>
-    <p><b>Ηλεκτρικά στοιχεία (⚡).</b> Στην καρτέλα ⚡ της παλέτας υπάρχουν τροφοδοσία +5 V, γείωση, διακόπτης, αντίσταση και LED σε πέντε χρώματα, για να στήσετε το κύκλωμα όπως στο Tinkercad ή στο breadboard. Τα στοιχεία αυτά δεν έχουν «είσοδο» και «έξοδο»: ενώνετε οποιονδήποτε ακροδέκτη τους με οποιονδήποτε άλλο, και με το πλήκτρο R (ή το ↻) τα περιστρέφετε. Ο διακόπτης ανοίγει και κλείνει με κλικ στον μοχλό· συνήθως συνδέεται στα +5 V, με αντίσταση pull-down 10 kΩ προς τη γείωση, ώστε η είσοδος της πύλης να είναι 0 όταν είναι ανοιχτός. Η έξοδος μιας πύλης οδηγεί ένα LED μέσα από αντίσταση 220 Ω προς τη γείωση· η άνοδος του LED είναι στην πλευρά του τριγώνου. Στα ηλεκτρικά καλώδια το χρώμα δείχνει την τάση (γκρι 0 V έως κόκκινο 5 V)· μια είσοδος πύλης διαβάζει 1 πάνω από 2 V και 0 κάτω από 0,8 V. Αν μια είσοδος μείνει «στον αέρα», αν ένα LED μπει χωρίς αντίσταση, αν γίνει βραχυκύκλωμα ή υπερφορτωθεί μια έξοδος, εμφανίζεται μήνυμα· ένα LED με πάνω από 60 mA καίγεται και το αλλάζετε με «Νέο LED». Οι ηλεκτρικοί διακόπτες και τα LED μπαίνουν κανονικά στον πίνακα αληθείας.</p>
+    <p><b>Ηλεκτρικά στοιχεία (⚡).</b> Στην καρτέλα ⚡ της παλέτας υπάρχουν τροφοδοσία +5 V, γείωση, διακόπτης, αντίσταση, LED σε πέντε χρώματα, πυκνωτής, ποτενσιόμετρο, <b>βολτόμετρο</b> (μετρά τάση, συνδέεται παράλληλα, + αριστερά) και <b>αμπερόμετρο</b> (μετρά ρεύμα, συνδέεται σε σειρά), για να στήσετε το κύκλωμα όπως στο Tinkercad ή στο breadboard. Τα στοιχεία αυτά δεν έχουν «είσοδο» και «έξοδο»: ενώνετε οποιονδήποτε ακροδέκτη τους με οποιονδήποτε άλλο, και με το πλήκτρο R (ή το ↻) τα περιστρέφετε. Ο διακόπτης ανοίγει και κλείνει με κλικ στον μοχλό· συνήθως συνδέεται στα +5 V, με αντίσταση pull-down 10 kΩ προς τη γείωση, ώστε η είσοδος της πύλης να είναι 0 όταν είναι ανοιχτός. Η έξοδος μιας πύλης οδηγεί ένα LED μέσα από αντίσταση 220 Ω προς τη γείωση· η άνοδος του LED είναι στην πλευρά του τριγώνου. Στα ηλεκτρικά καλώδια το χρώμα δείχνει την τάση (γκρι 0 V έως κόκκινο 5 V)· μια είσοδος πύλης διαβάζει 1 πάνω από 2 V και 0 κάτω από 0,8 V. Αν μια είσοδος μείνει «στον αέρα», αν ένα LED μπει χωρίς αντίσταση, αν γίνει βραχυκύκλωμα ή υπερφορτωθεί μια έξοδος, εμφανίζεται μήνυμα· ένα LED με πάνω από 60 mA καίγεται και το αλλάζετε με «Νέο LED». Οι ηλεκτρικοί διακόπτες και τα LED μπαίνουν κανονικά στον πίνακα αληθείας.</p>
     <p><b>Ολοκληρωμένα κυκλώματα (ΟΚ).</b> Στην καρτέλα «ΟΚ» υπάρχουν κουτιά με τα ονόματα των ακροδεκτών (η τροφοδοσία εννοείται): ο <b>74HC93</b> (δυαδικός απαριθμητής 0–15) και ο <b>74HC90</b> (απαριθμητής BCD 0–9) μετρούν στο αρνητικό μέτωπο του CP· με MR1 = MR2 = 1 μηδενίζονται αμέσως, οπότε ενώνοντας κατάλληλες εξόδους στα MR φτιάχνετε απαριθμητή mod N. Οι αποκωδικοποιητές <b>74HC4511</b> (για ενδείκτη κοινής καθόδου) και <b>74LS47</b> (κοινής ανόδου, έξοδοι ενεργές με 0) οδηγούν τον <b>ενδείκτη 7 τμημάτων</b>. Ο <b>74HC151</b> είναι πολυπλέκτης 8 σε 1 (οι C B A επιλέγουν ποια από τις D0–D7 περνά στην Y), ο <b>74HC138</b> αποκωδικοποιητής 3 σε 8 ή αποπολυπλέκτης 1 σε 8 (έξοδοι ενεργές με 0), ο <b>74LS42</b> αποκωδικοποιητής BCD σε δεκαδικό, και οι <b>74LS147</b> (δεκαδικό σε BCD) και <b>74LS148</b> (8 σε 3) κωδικοποιητές προτεραιότητας· στα τρία τελευταία οι είσοδοι ή οι έξοδοι είναι ενεργές με 0. Υπάρχουν και <b>απλά κουτιά</b> πολυπλέκτη, αποπολυπλέκτη, αποκωδικοποιητή και κωδικοποιητή, μόνο με εισόδους, γραμμές επιλογής και εξόδους, όλα ενεργά με 1· το μέγεθός τους (π.χ. 2, 4 ή 8 είσοδοι) αλλάζει στη γραμμή ιδιοτήτων όταν επιλέξετε το κουτί. Ο <b>ADC</b> 4 bit μετατρέπει μια τάση 0–5 V (π.χ. από ποτενσιόμετρο) σε αριθμό 0–15 και ο <b>DAC</b> 4 bit κάνει το αντίστροφο (Vout = N · 5 V / 16). Ο <b>555</b> με αντιστάσεις και πυκνωτή (καρτέλα ⚡) γίνεται ασταθής πολυδονητής (f ≈ 1,44 / ((RA + 2RB)·C)) ή μονοσταθής (t ≈ 1,1·R·C, με μπουτόν στο TRIG).</p>
     <p><b>Χρόνος και παλμογράφος.</b> Όταν το κύκλωμα έχει πυκνωτή ή 555, ο χρόνος κυλά πραγματικά και δεξιά εμφανίζεται ο παλμογράφος: η τάση κάθε πυκνωτή (με τις γραμμές ⅓ και ⅔ Vcc των συγκριτών του 555), η έξοδος του 555 και τα LED. Με ×0,01 έως ×10 αλλάζει η ταχύτητα του χρόνου, με ⏸ σταματά και με ⟲ οι πυκνωτές αδειάζουν. Κάτω από τον παλμογράφο φαίνονται η περίοδος, η συχνότητα και οι χρόνοι t<sub>H</sub>, t<sub>L</sub> που μετρήθηκαν, για να τους συγκρίνετε με τους τύπους.</p>
     <p><b>Λογικές καταστάσεις.</b> Κλικ σε έναν διακόπτη αλλάζει την είσοδο από 0 σε 1. Τα καλώδια με λογικό 1 φαίνονται κόκκινα και με 0 γκρι· τα διακεκομμένα καλώδια σημαίνουν ότι η τιμή είναι απροσδιόριστη, επειδή κάποια είσοδος πύλης έμεινε ασύνδετη. Το LED ανάβει όταν η έξοδος είναι 1.</p>
@@ -464,15 +485,15 @@ const NAMES={NOT:'NOT',AND:'AND',OR:'OR',NAND:'NAND',NOR:'NOR',XOR:'XOR',XNOR:'X
 const MEM=['SRL','SRLN','SRFF','DFF','JKFF','TFF'], FFS=['SRFF','DFF','JKFF','TFF'], SRC=['IN','BTN','CLK'];
 const MEMNAME={SRL:'SR NOR',SRLN:'SR NAND',SRFF:'SR FF',DFF:'D FF',JKFF:'JK FF',TFF:'T FF'};
 // ---------------- electrical parts (realistic, as on a breadboard): +5 V, ground, switch, resistor, coloured LED ----------------
-const ELEC=['VCC','GND','SW','RES','ELED','CAP','POT','T555','ADC','DAC'], isE=c=>!!c&&ELEC.includes(c.type);
-const EBOX=['T555','ADC','DAC']; // electrical boxes with fixed pins (they do not rotate)
+const ELEC=['VCC','GND','SW','RES','ELED','CAP','POT','VM','AM','T555','ADC','DAC'], isE=c=>!!c&&ELEC.includes(c.type);
+const EBOX=['T555','ADC','DAC']; // electrical boxes (drawn by eBoxBody; they rotate as a whole)
 const ENAME={VCC:'+5 V',GND:'Γείωση',SW:'Διακόπτης',RES:'Αντίσταση',ELED:'LED',CAP:'Πυκνωτής',POT:'Ποτενσιόμετρο',T555:'555',ADC:'ADC',DAC:'DAC'};
 // pin names of the electrical boxes (in terminal order) and the pin numbers of the 555
 const ETN={T555:['DIS','THR','TRIG','OUT','CV','RST'],ADC:['Vin','D0','D1','D2','D3'],DAC:['D0','D1','D2','D3','Vout']};
 const P555={DIS:7,THR:6,TRIG:2,OUT:3,CV:5,RST:4};
 const LEDC={red:{n:'κόκκινο',c:'#e53935',off:'#f4c7c4',vf:1.9},yellow:{n:'κίτρινο',c:'#fdd835',off:'#f6eec0',vf:2.0},green:{n:'πράσινο',c:'#43a047',off:'#cfe8cf',vf:2.1},
   blue:{n:'μπλε',c:'#1e88e5',off:'#c7dcf2',vf:3.0},white:{n:'λευκό',c:'#f4f8ff',g:'#8fbaff',off:'#e4e7ec',vf:3.0}};
-const ETL={VCC:[[0,20]],GND:[[0,-20]],SW:[[-40,0],[40,0]],RES:[[-40,0],[40,0]],ELED:[[-40,0],[40,0]],CAP:[[-40,0],[40,0]],POT:[[-40,0],[40,0],[0,30]],
+const ETL={VCC:[[0,20]],GND:[[0,-20]],SW:[[-40,0],[40,0]],VM:[[-40,0],[40,0]],AM:[[-40,0],[40,0]],RES:[[-40,0],[40,0]],ELED:[[-40,0],[40,0]],CAP:[[-40,0],[40,0]],POT:[[-40,0],[40,0],[0,30]],
   T555:[[-60,-20,-1,0],[-60,0,-1,0],[-60,20,-1,0],[60,-20,1,0],[60,20,1,0],[0,-60,0,-1]],
   ADC:[[-60,0,-1,0],[60,30,1,0],[60,10,1,0],[60,-10,1,0],[60,-30,1,0]], DAC:[[-60,30,-1,0],[-60,10,-1,0],[-60,-10,-1,0],[-60,-30,-1,0],[60,0,1,0]]};
 const rot=(x,y,r)=>{ for(let i=0;i<(r||0);i++){ const t=x; x=-y; y=t; } return [x,y]; }; // 90° clockwise each step
@@ -483,6 +504,7 @@ function engF(v){ if(!isFinite(v)||v<=0) return '—'; const P=[[1e-3,'mF'],[1e-
 function parseF(x){ x=String(x).trim().replace(/F$/i,'').replace(/\s+/g,'').replace(',','.'); const m=x.match(/^(\d*\.?\d+)([pnuµm]?)$/); if(!m) return NaN;
   return parseFloat(m[1])*({p:1e-12,n:1e-9,u:1e-6,'µ':1e-6,m:1e-3}[m[2]]||1e-6); } // a bare number means µF
 const fmtV=v=>(isFinite(v)?v:0).toFixed(2).replace('.',',')+' V';
+const fmtA=i=>{ i=isFinite(i)?i:0; return Math.abs(i)<1e-7?'0 mA':(i<0?'−':'')+eng(Math.abs(i),'A'); };
 function eng(v,unit){ if(v===null||v===undefined||!isFinite(v)) return '—'; const a=Math.abs(v); if(a<1e-12) return '0 '+unit;
   const P=[[1e6,'M'],[1e3,'k'],[1,''],[1e-3,'m']]; const p=P.find(q=>a>=q[0]*0.9995)||P[P.length-1]; let n=v/p[0];
   let t=Math.abs(n)>=100?n.toFixed(0):Math.abs(n)>=10?n.toFixed(1):n.toFixed(2); if(t.includes('.')) t=t.replace(/\.?0+$/,'');
@@ -584,7 +606,12 @@ function gateShape(t,n){ // local coordinates, centre (0,0); pins at x=±50
 }
 const nIn=c=>SRC.includes(c.type)||isE(c)?0:MEM.includes(c.type)?boxIns(c).length:ICS.includes(c.type)?ICDEF[c.type].ins.length:(c.type==='NOT'||c.type==='OUT'||c.type==='NODE')?1:gateN(c);
 function pinPos(c){ const r=pinPos0(c); r.outs=r.outs||(r.out?[r.out]:[]); r.out=r.outs[0]||null; r.ios=r.ios||[]; return r; }
-function pinPos0(c){
+const canRot=c=>!!c&&c.type!=='NODE'; // every part rotates by 90° (key R or the ↻ button)
+const isRot=c=>!!c&&!isE(c)&&c.type!=='NODE'&&(c.r||0)%4!==0;
+function pinPos0(c){ const r=pinPos00(c); if(!isRot(c)) return r;
+  const f=p=>{ if(!p) return p; const [x,y]=rot(p.x-c.x,p.y-c.y,c.r); return {x:c.x+x,y:c.y+y}; };
+  return {ins:r.ins.map(f),outs:r.outs?r.outs.map(f):undefined,out:f(r.out)}; }
+function pinPos00(c){
   if(isE(c)) return {ins:[],outs:[],ios:eterms(c)};
   if(MEM.includes(c.type)){ const oy=boxOutY(c), left=boxYs(boxLeft(c).length).map(y=>({x:c.x-50,y:c.y+y}));
     return {ins:boxPC(c)?[{x:c.x,y:c.y-PCY},...left,{x:c.x,y:c.y+PCY}]:left,outs:[{x:c.x+50,y:c.y-oy},{x:c.x+50,y:c.y+oy}]}; }
@@ -820,7 +847,8 @@ function load(json){
         if(c.type==='SW'&&!c.mom) delete c.mom; if(c.type==='SW'&&c.mom) c.val=0;
         if(c.type==='CAP'){ if(!(isFinite(c.f)&&c.f>=1e-12&&c.f<=1)) c.f=1e-5; c.vc=isFinite(c.vc)?Math.max(-50,Math.min(50,+c.vc)):0; }
         if(c.type==='POT'){ if(!(isFinite(c.ohm)&&c.ohm>=10&&c.ohm<=1e7)) c.ohm=1e4; c.pos=isFinite(c.pos)?Math.max(0,Math.min(1,+c.pos)):0.5; }
-        if(EBOX.includes(c.type)){ c.r=0; c.q=c.q===1?1:0; delete c.code; } }
+        if(EBOX.includes(c.type)){ c.q=c.q===1?1:0; delete c.code; } }
+      else if(c.type!=='NODE'){ if([1,2,3].includes(c.r)) c.r=+c.r; else delete c.r; }
       if(c.type==='IN'||c.type==='OUT'||c.type==='BTN'||c.type==='CLK'||c.type==='SW'||c.type==='ELED'){ if(!LABEL_RE.test(c.label)) c.label=cleanLabel(c.label); c.key=c.key?cleanLabel(c.key):c.label; }
       if(c.type==='BTN') c.val=0;
       if(c.type==='CLK'){ c.val=c.val?1:0; c.run=!!c.run; c.hz=isFinite(c.hz)&&c.hz>=0.1&&c.hz<=10?Math.round(c.hz*10)/10:1; delete c.next; }
@@ -980,7 +1008,7 @@ function eNets(){ const P={}; const f=a=>{ if(P[a]===undefined) P[a]=a; while(P[
   const oKeys=keys.filter(k=>k[0]==='o'&&elec.has(f(k))), iKeys=keys.filter(k=>k[0]==='i'&&elec.has(f(k)));
   const vk=k=>{ const [id,fp]=k.slice(1).split('.'); return +fp?id+'.'+fp:id; }; // 'o12.1' → V key '12.1'
   return {f,elec,wnet,gnd,vcc,oKeys,iKeys,vk,short:gnd!==null&&gnd===vcc}; }
-const VDD=5, RS=0.05, ROUT=50, RSW=0.01, GMIN=1e-9, NVT=0.05, IBURN=0.06;
+const VDD=5, RS=0.05, ROUT=50, RSW=0.01, RVM=1e7, RAM=0.01, GMIN=1e-9, NVT=0.05, IBURN=0.06;
 const ledIs=c=>0.02/Math.exp((LEDC[c.color]||LEDC.red).vf/NVT); // 20 mA at the nominal forward voltage
 function solveLinear(A,b){ const n=b.length; for(let i=0;i<n;i++){ let p=i; for(let r=i+1;r<n;r++) if(Math.abs(A[r][i])>Math.abs(A[p][i])) p=r;
     if(Math.abs(A[p][i])<1e-30) return null; [A[i],A[p]]=[A[p],A[i]]; [b[i],b[p]]=[b[p],b[i]];
@@ -1003,6 +1031,7 @@ function eSolve(N,V,swOn,h){
     els.forEach(c=>{ if(c.type==='VCC'){ const a=tn(c,0); G(a,-1,1/RS); I(-1,a,VDD/RS); }
       else if(c.type==='RES') G(tn(c,0),tn(c,1),1/Math.max(c.ohm,1));
       else if(c.type==='SW'&&swOn(c)) G(tn(c,0),tn(c,1),1/RSW);
+      else if(c.type==='VM') G(tn(c,0),tn(c,1),1/RVM); else if(c.type==='AM') G(tn(c,0),tn(c,1),1/RAM);
       else if(c.type==='CAP'){ const g=h?c.f/h:GCAPS, vc=c.vc||0; G(tn(c,0),tn(c,1),g); I(tn(c,1),tn(c,0),g*vc); }
       else if(c.type==='POT'){ const p=Math.max(0,Math.min(1,c.pos??0.5)); G(tn(c,0),tn(c,2),1/Math.max(c.ohm*(1-p),1)); G(tn(c,2),tn(c,1),1/Math.max(c.ohm*p,1)); } // pos = 1: the wiper at the first end
       else if(c.type==='T555'){ const o=tn(c,3), cv=tn(c,4); G(o,-1,1/R555O); I(-1,o,(c.q===1?VDD:0)/R555O);
@@ -1022,12 +1051,13 @@ function eSolve(N,V,swOn,h){
   const volt={}; N.elec.forEach(r=>{ volt[r]=r===N.gnd?0:X[idx[r]]; });
   const vAt=key=>volt[N.f(key)]??0, I={};
   els.forEach(c=>{ if(c.type==='ELED') I[c.id]=c.burnt?0:ledIs(c)*(Math.exp(Math.min((vAt('t'+c.id+'.0')-vAt('t'+c.id+'.1'))/NVT,80))-1);
-    if(c.type==='VCC') I[c.id]=(VDD-vAt('t'+c.id+'.0'))/RS; });
+    if(c.type==='VCC') I[c.id]=(VDD-vAt('t'+c.id+'.0'))/RS;
+    if(c.type==='AM') I[c.id]=(vAt('t'+c.id+'.0')-vAt('t'+c.id+'.1'))/RAM; });
   const iout={}; drv.forEach(k=>{ iout[k]=(V[N.vk(k)]*VDD-vAt(k))/ROUT; });
   // a net is "defined" when a source reaches it through resistors or closed switches (an LED that is off does not count)
   const def=new Set(), adj={}; const link=(a,b)=>{ (adj[a]=adj[a]||[]).push(b); (adj[b]=adj[b]||[]).push(a); };
   const tf=(c,k)=>N.f('t'+c.id+'.'+k), roots=[];
-  els.forEach(c=>{ if(c.type==='RES'||c.type==='CAP'||(c.type==='SW'&&swOn(c))) link(tf(c,0),tf(c,1));
+  els.forEach(c=>{ if(c.type==='RES'||c.type==='CAP'||c.type==='AM'||(c.type==='SW'&&swOn(c))) link(tf(c,0),tf(c,1));
     if(c.type==='POT'){ link(tf(c,0),tf(c,2)); link(tf(c,2),tf(c,1)); }
     if(c.type==='T555'){ roots.push(tf(c,3),tf(c,4)); if(c.q!==1) roots.push(tf(c,0)); }
     if(c.type==='ADC'&&Number.isInteger(c.code)) [1,2,3,4].forEach(k=>roots.push(tf(c,k)));
@@ -1275,20 +1305,23 @@ function lCorner(d,T,dS,dT){ const S=d.start;
   if(!d.tdir) return [];
   if(d.tdir==='h'){ if(S.y===T.y) return []; return [{x:dT[0]?T.x+dT[0]*20:T.x,y:S.y}]; }
   if(S.x===T.x) return []; return [{x:dS[0]?S.x+dS[0]*20:S.x,y:T.y}]; }
-const pinFace=(c,k,dir)=>dir==='node'?[0,0]:dir==='io'?(t=>[t.dx,t.dy])(eterms(c)[k]):dir==='out'?[1,0]:(MEM.includes(c.type)&&boxPC(c)&&(k===0||k===boxIns(c).length-1))?[0,k===0?-1:1]:[-1,0];
+const pinFace0=(c,k,dir)=>dir==='node'?[0,0]:dir==='io'?(t=>[t.dx,t.dy])(eterms(c)[k]):dir==='out'?[1,0]:(MEM.includes(c.type)&&boxPC(c)&&(k===0||k===boxIns(c).length-1))?[0,k===0?-1:1]:(ICS.includes(c.type)&&icBot(ICDEF[c.type]).includes(ICDEF[c.type].ins[k]))?[0,1]:[-1,0];
+const pinFace=(c,k,dir)=>{ const f=pinFace0(c,k,dir); return isRot(c)&&dir!=='io'?rot(f[0],f[1],c.r):f; };
 const hasVia=w=>Array.isArray(w.via)&&w.via.length>0;
-const inDir=(c,k)=>c.type==='NODE'?null:(ICS.includes(c.type)&&icBot(ICDEF[c.type]).includes(ICDEF[c.type].ins[k]))?'v':(MEM.includes(c.type)&&boxPC(c)&&(k===0||k===boxIns(c).length-1))?'v':'h';
-const outDir=c=>c.type==='NODE'?null:'h';
+const inDir=(c,k)=>c.type==='NODE'?null:isRot(c)?(pinFace(c,k,'in')[0]?'h':'v'):(ICS.includes(c.type)&&icBot(ICDEF[c.type]).includes(ICDEF[c.type].ins[k]))?'v':(MEM.includes(c.type)&&boxPC(c)&&(k===0||k===boxIns(c).length-1))?'v':'h';
+const outDir=c=>c.type==='NODE'?null:isRot(c)?(pinFace(c,0,'out')[0]?'h':'v'):'h';
 function orthTemp(a,b){ const mx=a.x+(b.x-a.x)/2; return `M${a.x},${a.y} H${mx} V${b.y} H${b.x}`; }
 const hasMy=w=>typeof w.myo==='number'&&Math.abs(w.myo)>=8;
 const isEW=w=>isE(byId(w.from))||isE(byId(w.to));
 function epA(w){ const c=byId(w.from); if(isE(c)) return eterms(c)[w.fp||0]; if(c.type==='NODE') return {x:c.x,y:c.y,dx:0,dy:0};
-  const o=pinPos(c).outs[w.fp||0]; return {x:o.x,y:o.y,dx:1,dy:0}; }
+  const o=pinPos(c).outs[w.fp||0], f=pinFace(c,w.fp||0,'out'); return {x:o.x,y:o.y,dx:f[0],dy:f[1]}; }
 function epB(w){ const c=byId(w.to); if(isE(c)) return eterms(c)[w.pin]; if(c.type==='NODE') return {x:c.x,y:c.y,dx:0,dy:0};
   const t=pinPos(c).ins[w.pin], f=pinFace(c,w.pin,'in'); return {x:t.x,y:t.y,dx:f[0],dy:f[1]}; }
 const tdirOf=T=>T.dx?'h':T.dy?'v':null;
 function eRoute(w){ const A=epA(w), B=epB(w); if(!A||!B) return null;
-  if(wireStyle==='curve') return {d:wirePath(A,B),pts:bezierPts(A,B)};
+  if(wireStyle==='curve'){ if(!(isRot(byId(w.from))||isRot(byId(w.to)))) return {d:wirePath(A,B),pts:bezierPts(A,B)};
+    const k=Math.min(90,Math.max(30,Math.hypot(B.x-A.x,B.y-A.y)/2.5)), ad=A.dx||A.dy?[A.dx,A.dy]:[Math.sign(B.x-A.x),0], bd=B.dx||B.dy?[B.dx,B.dy]:[Math.sign(A.x-B.x),0];
+    return {d:`M${A.x},${A.y} C${A.x+ad[0]*k},${A.y+ad[1]*k} ${B.x+bd[0]*k},${B.y+bd[1]*k} ${B.x},${B.y}`,pts:bezierPts(A,B)}; }
   const fin=pts=>{ const q=tidyPts(pts); return {pts:q,d:pd(q),segs:q.slice(1).map(()=>null)}; };
   if(hasVia(w)) return fin(orthoPath([A,...w.via,B],tdirOf(A),tdirOf(B)));
   let da=[A.dx,A.dy], db=[B.dx,B.dy];
@@ -1306,7 +1339,12 @@ function eRoute(w){ const A=epA(w), B=epB(w); if(!A||!B) return null;
   const hvh=mx=>[A,p1,{x:mx,y:p1.y},{x:mx,y:p2.y},p2,B], vhv=my=>[A,p1,{x:p1.x,y:my},{x:p2.x,y:my},p2,B];
   if((hor(da)||none(da))&&(hor(db)||none(db))) return fin(okH(mx0)?hvh(mx0):vhv(Math.abs(p1.y-p2.y)>=40?my0:Math.min(A.y,B.y)-40));
   if(ver(da)&&ver(db)) return fin(okV(my0)?vhv(my0):hvh(Math.abs(p1.x-p2.x)>=40?mx0:Math.max(A.x,B.x)+40));
-  return fin([A,p1,{x:hor(da)?p2.x:p1.x,y:hor(da)?p1.y:p2.y},p2,B]); }
+  const c1={x:hor(da)?p2.x:p1.x,y:hor(da)?p1.y:p2.y};
+  const ok1=hor(da)?(c1.x-p1.x)*da[0]>=0&&(c1.y-p2.y)*db[1]>=0:(c1.y-p1.y)*da[1]>=0&&(c1.x-p2.x)*db[0]>=0;
+  if(ok1) return fin([A,p1,c1,p2,B]);
+  // the single corner would cross a part: go round it (a pin of a rotated part may face away)
+  if(ver(da)){ const my=da[1]>0?Math.max(p1.y,B.y+50):Math.min(p1.y,B.y-50); return fin(vhv(snap(my))); }
+  const mx=da[0]>0?Math.max(p1.x,B.x+50):Math.min(p1.x,B.x-50); return fin(hvh(snap(mx))); }
 function computeRoutes(){
   const R={}, dots=[], groups={}, usedV=[];
   const EN=comps.some(isE)?eNets():null, netOf=w=>EN&&EN.wnet[w.id]?'E'+EN.wnet[w.id]:nk(w);
@@ -1320,7 +1358,7 @@ function computeRoutes(){
     else { const yb=Math.max(t.y+20,s.y>t.y?s.y:t.y+20), xm=s.x<t.x-30?snap((s.x+t.x)/2):s.x+20;
       pts=s.y===yb?[s,{x:t.x,y:yb},t]:[s,{x:xm,y:s.y},{x:xm,y:yb},{x:t.x,y:yb},t]; }
     return {pts,d:'M'+pts.map(q=>q.x+','+q.y).join(' L'),segs:pts.slice(1).map(()=>null)}; };
-  wires.forEach(w=>{ if(!byId(w.from)||!byId(w.to)) return; if(wireStyle==='orth'&&!hasVia(w)&&inDir(byId(w.to),w.pin)==='v'&&ICS.includes(byId(w.to).type)){ const r=botRoute(w); R[w.id]=r; vsegs(r.pts); return; } if(isEW(w)){ const r=eRoute(w); if(r){ R[w.id]=r; if(r.segs) vsegs(r.pts); } return; } (groups[nk(w)]=groups[nk(w)]||[]).push(w); });
+  wires.forEach(w=>{ if(!byId(w.from)||!byId(w.to)) return; if(isRot(byId(w.from))||isRot(byId(w.to))){ const r=eRoute(w); if(r){ R[w.id]=r; if(r.segs) vsegs(r.pts); } return; } if(wireStyle==='orth'&&!hasVia(w)&&inDir(byId(w.to),w.pin)==='v'&&ICS.includes(byId(w.to).type)){ const r=botRoute(w); R[w.id]=r; vsegs(r.pts); return; } if(isEW(w)){ const r=eRoute(w); if(r){ R[w.id]=r; if(r.segs) vsegs(r.pts); } return; } (groups[nk(w)]=groups[nk(w)]||[]).push(w); });
   const gx=k=>{ const [id,f]=k.split('.'); return pinPos(byId(+id)).outs[+f||0].x; };
   const order=Object.keys(groups).sort((a,b)=>gx(a)-gx(b)||parseFloat(a)-parseFloat(b));
   for(const fid of order){
@@ -1563,6 +1601,10 @@ function redraw(){
         <text class="glabel" x="0" y="${H+17}">${c.type}</text><rect class="selbox" x="-50" y="${-H-7}" width="100" height="${2*H+30}" rx="6"/>`;
       body=body.replace(/class="gbody"/g,`class="gbody" data-comp="${c.id}"`).replace(/class="gline"/g,`class="gline" data-comp="${c.id}"`);
     }
+    if(isRot(c)){ let gl='';
+      if(c.r%2){ const sb=body.match(/class="selbox" x="[-\d.]+" y="([-\d.]+)" width="[\d.]+" height="([\d.]+)"/), m=body.match(/<text class="glabel"[^>]*>([^<]*)<\/text>/);
+        if(sb&&m){ body=body.replace(m[0],''); const hh=Math.max(-(+sb[1]),+sb[2]+(+sb[1])-22); gl=`<text class="glabel" x="${(c.r===1?1:-1)*(hh+6)}" y="4" style="text-anchor:${c.r===1?'start':'end'}">${m[1]}</text>`; } }
+      body=`<g transform="rotate(${90*c.r})">${unrotT(body,c.r)}</g>${gl}`; }
     // pins (absolute → local)
     let pins='';
     pp.ins.forEach((p,k)=>{ pins+=`<circle class="pinhit" cx="${p.x-c.x}" cy="${p.y-c.y}" r="12" data-pin="${c.id}:${k}:in"/><circle class="pin" cx="${p.x-c.x}" cy="${p.y-c.y}" r="5" style="pointer-events:none"/>`; });
@@ -1575,6 +1617,7 @@ function redraw(){
   const F=sim.flags, floating=F.float||comps.some(c=>!SRC.includes(c.type)&&c.type!=='NODE'&&!MEM.includes(c.type)&&!isE(c)&&V[c.id]===null); // a lone node is not an error
   const badB=F.bad[0], badC=badB?byId(badB.id):null;
   if(Date.now()<flashUntil){ /* keep the explanation that was just shown */ }
+  else if(comps.some(c=>c.type==='AM'&&sim.E&&sim.E.R&&Math.abs(sim.E.R.I[c.id]||0)>1)) showMsg('bad','Βραχυκύκλωμα μέσα από το αμπερόμετρο: έχει σχεδόν μηδενική αντίσταση. Το αμπερόμετρο συνδέεται σε σειρά με το στοιχείο (π.χ. με την αντίσταση και το LED), ποτέ απευθείας στην τροφοδοσία.');
   else if(F.short) showMsg('bad','Βραχυκύκλωμα: τα +5 V ενώνονται με τη γείωση χωρίς αντίσταση (π.χ. μέσα από κλειστό διακόπτη). Στο πραγματικό κύκλωμα το τροφοδοτικό θα υπερφορτωνόταν.');
   else if(F.burnt&&F.burnt.length) showMsg('bad',`Το LED ${F.burnt.map(c=>c.label).join(', ')} κάηκε: πέρασε πολύ ρεύμα (πάνω από 60 mA). Βάλτε αντίσταση σε σειρά (π.χ. 220 Ω), επιλέξτε το LED και πατήστε «Νέο LED».`);
   else if(F.over&&F.over.length){ const o=F.over[0], g=byId(o.id); showMsg('bad',`Υπερφόρτωση: η έξοδος ${g?(g.type==='IN'?'του διακόπτη '+g.label:'της πύλης '+(ALLGATES.includes(g.type)?g.type:MEMNAME[g.type]||'')):''} δίνει ή δέχεται ${o.mA} mA (το όριο είναι περίπου 25 mA). Μήπως συνδέθηκε απευθείας στη γείωση, στα +5 V, σε άλλη έξοδο ή σε LED χωρίς αντίσταση;`); }
@@ -1585,6 +1628,7 @@ function redraw(){
   else if(F.emid) showMsg('warn','Η τάση σε μια είσοδο πύλης είναι ενδιάμεση (μεταξύ 0,8 V και 2 V): δεν είναι ούτε 0 ούτε 1. Ελέγξτε τις αντιστάσεις.');
   else if(floating && (wires.length || comps.some(c=>ALLGATES.includes(c.type)||MEM.includes(c.type)))) showMsg('warn','Κάποια είσοδος πύλης, στοιχείου μνήμης ή LED δεν έχει συνδεθεί: η τιμή του είναι απροσδιόριστη (διακεκομμένο καλώδιο).');
   else showMsg(null);
+  $('rotBtn').disabled=!(sel&&sel.type==='comp'&&canRot(byId(sel.id)));
   $('delBtn').disabled=msel.size?[...msel].every(id=>byId(id)?.fixed):(!sel || (sel.type==='comp' && byId(sel.id)?.fixed));
   const sc=sel&&sel.type==='comp'?byId(sel.id):null;
   $('hintTip').textContent = sc&&FFS.includes(sc.type)
@@ -1652,6 +1696,10 @@ function eShape(c,lit){ // local coordinates, horizontal; the group is rotated b
   if(c.type==='VCC') return '<line class="lead" x1="0" y1="20" x2="0" y2="-2"/><path class="gline" d="M-8,4 L0,-6 L8,4" style="stroke-width:2.4;fill:none"/>';
   if(c.type==='GND') return '<line class="lead" x1="0" y1="-20" x2="0" y2="0"/><line class="lead" x1="-15" y1="0" x2="15" y2="0" style="stroke-width:2.6"/><line class="lead" x1="-9" y1="6" x2="9" y2="6" style="stroke-width:2.4"/><line class="lead" x1="-4" y1="12" x2="4" y2="12" style="stroke-width:2.2"/>';
   if(c.type==='RES') return `<path class="zig" d="${ZIG}"/>`;
+  if(c.type==='VM'||c.type==='AM'){ const r=-90*(c.r||0); // meter: circle with V or A, + on the first terminal (texts stay upright)
+    return `<line class="lead" x1="-40" y1="0" x2="-17" y2="0"/><line class="lead" x1="17" y1="0" x2="40" y2="0"/><circle class="gbody" cx="0" cy="0" r="17"/>
+      <text class="etxt" x="0" y="1" style="font-size:19px" transform="rotate(${r})">${c.type==='VM'?'V':'A'}</text>
+      <text class="etxt" x="-28" y="-11" style="fill:#d23;font-size:15px" transform="rotate(${r} -28 -11)">+</text><text class="etxt" x="28" y="-11" style="font-size:15px" transform="rotate(${r} 28 -11)">−</text>`; }
   if(c.type==='CAP') return `<line class="lead" x1="-40" y1="0" x2="-5" y2="0"/><line class="lead" x1="5" y1="0" x2="40" y2="0"/>
       <line class="lead" x1="-5" y1="-15" x2="-5" y2="15" style="stroke-width:3.4"/><line class="lead" x1="5" y1="-15" x2="5" y2="15" style="stroke-width:3.4"/>
       ${(c.f||1e-5)>=1e-6?'<text class="etxt" x="-14" y="-12" style="font-size:13px">+</text>':''}`;
@@ -1690,7 +1738,12 @@ function eBoxBody(c,sim){ const N=sim.E.N, ER=sim.E.R, id=c.id, names=ETN[c.type
   h+=`<text class="glabel" x="0" y="${H+15}" style="font-size:12.5px">${read}</text>`;
   h+=`<rect class="selbox" x="-62" y="${c.type==='T555'?-66:-H-8}" width="124" height="${c.type==='T555'?H+66+30:2*H+32}" rx="6"/>`;
   return h; }
-function eBody(c,sim){ if(EBOX.includes(c.type)) return eBoxBody(c,sim);
+// texts inside a rotated part stay readable: names and values turn back upright; pin names turn back only at 180°
+function unrotT(h,r){ return h.replace(/<text\b([^>]*)>/g,(m,a)=>{ const pin=/class="pin(lbl|num)/.test(a); if(pin&&r!==2) return m;
+  const x=+((a.match(/\bx="([-\d.]+)"/)||[])[1]||0), y=+((a.match(/\by="([-\d.]+)"/)||[])[1]||0);
+  if(r===2&&pin){ if(/text-anchor:end/.test(a)) a=a.replace('text-anchor:end','text-anchor:start'); else if(!/text-anchor/.test(a)) a=/style="/.test(a)?a.replace('style="','style="text-anchor:end;'):a+' style="text-anchor:end"'; else if(/text-anchor:start/.test(a)) a=a.replace('text-anchor:start','text-anchor:end'); }
+  return `<text${a} transform="rotate(${-90*r} ${x} ${y})">`; }); }
+function eBody(c,sim){ if(EBOX.includes(c.type)){ const b=eBoxBody(c,sim), r=(c.r||0)%4; return r?`<g transform="rotate(${90*r})">${unrotT(b,r)}</g>`:b; }
   const r=c.r||0, vert=r%2===1, ER=sim.E.R;
   const b=c.type==='ELED'&&ER?Math.max(0,Math.min(1,(ER.I[c.id]||0)/0.02)):0;
   const hb=c.type==='VCC'||c.type==='GND'?'x="-18" y="-22" width="36" height="44"':'x="-40" y="-26" width="80" height="40"';
@@ -1708,10 +1761,13 @@ function eBody(c,sim){ if(EBOX.includes(c.type)) return eBoxBody(c,sim);
     h+=vert?`<text class="etxt" x="${22*side}" y="-9" style="text-anchor:${side>0?'start':'end'}">${eng(c.ohm,'Ω')}</text><text class="evolt" x="${22*side}" y="9" style="text-anchor:${side>0?'start':'end'}">${pc}</text>`
       :`<text class="etxt" x="0" y="${r===2?24:-20}">${eng(c.ohm,'Ω')} · ${pc}</text>`; }
   if(c.type==='SW') h+=txt(c.label,'elbl',32,false);
+  if(c.type==='VM'||c.type==='AM'){ const N=sim.E.N, v=ER?vTerm(N,ER,c,0)-vTerm(N,ER,c,1):0; h+=txt(c.type==='VM'?fmtV(v):fmtA(ER?ER.I[c.id]||0:0),'evolt mtr',30,true); }
   if(c.type==='ELED') h+=txt(c.label,'elbl',36,false);
   const sb=vert?'x="-30" y="-50" width="60" height="100"':c.type==='VCC'||c.type==='GND'?'x="-26" y="-34" width="52" height="64"':'x="-50" y="-48" width="100" height="84"';
   return h+`<rect class="selbox" ${sb} rx="6"/>`; }
 function eHint(c,sim){ const ER=sim.E.R;
+  if(c.type==='VM') return 'Βολτόμετρο: μετρά την τάση ανάμεσα στους ακροδέκτες του (+ αριστερά). Συνδέεται παράλληλα στο στοιχείο· έχει πολύ μεγάλη αντίσταση (10 MΩ). Αρνητική ένδειξη = ανάποδη σύνδεση. R = περιστροφή.';
+  if(c.type==='AM') return 'Αμπερόμετρο: μετρά το ρεύμα που περνά από μέσα του, από το + προς το −. Συνδέεται σε σειρά· έχει σχεδόν μηδενική αντίσταση, γι’ αυτό ποτέ παράλληλα στην τροφοδοσία. Αρνητική ένδειξη = ανάποδη σύνδεση. R = περιστροφή.';
   if(c.type==='VCC') return 'Πηγή +5 V (τροφοδοσία). Μαζί με τη γείωση τροφοδοτεί διακόπτες, αντιστάσεις και LED. R = περιστροφή.';
   if(c.type==='GND') return 'Γείωση (0 V). Όλες οι γειώσεις είναι ενωμένες μεταξύ τους. R = περιστροφή.';
   if(c.type==='SW') return `Διακόπτης ${c.label}: κλικ στον μοχλό = ${c.val?'άνοιγμα':'κλείσιμο'}. Ανοιχτός = δεν περνά ρεύμα. Συνήθως με αντίσταση pull-down 10 kΩ. R = περιστροφή.`;
@@ -1833,7 +1889,7 @@ function renderProps(){
   propsKey=''; P.className=''; P.innerHTML='';
 }
 function syncHint(){}
-function rotateSel(){ const c=sel&&sel.type==='comp'?byId(sel.id):null; if(!isE(c)||EBOX.includes(c.type)) return;
+function rotateSel(){ const c=sel&&sel.type==='comp'?byId(sel.id):null; if(!canRot(c)) return;
   c.r=((c.r||0)+1)%4; wires.forEach(w=>{ if(w.from===c.id||w.to===c.id) delete w.via; }); redraw(); }
 function setPC(c,on){ // PRE is added as the first input and CLR as the last: the other wires keep their meaning
   if(!!c.pc===on) return; const n=boxIns(c).length;
@@ -2232,7 +2288,8 @@ function buildPalette(){
     if(palTab==='gates') ALLGATES.forEach(t=>h+=`<div class="pi" data-type="${t}">${iconSVG(t)}<span>${t}</span></div>`);
     else if(palTab==='elec'){ h+=`<div class="pirow"><div class="pi" data-type="VCC" title="Τροφοδοσία +5 V">${iconSVG('VCC')}<span>+5 V</span></div><div class="pi" data-type="GND" title="Γείωση (0 V)">${iconSVG('GND')}<span>Γείωση</span></div></div>`;
       [['SW','Διακόπτης','Διακόπτης ή μπουτόν δύο ακροδεκτών (ανοιχτός / κλειστός)'],['RES','Αντίσταση','Αντίσταση (220 Ω, 10 kΩ κ.ά.)'],['ELED','LED','LED σε 5 χρώματα (άνοδος αριστερά)']].forEach(([t,n,ti])=>h+=`<div class="pi" data-type="${t}" title="${ti}">${iconSVG(t)}<span>${n}</span></div>`);
-      h+=`<div class="pirow"><div class="pi" data-type="CAP" title="Πυκνωτής (1 µF – 470 µF κ.ά.)">${iconSVG('CAP')}<span>Πυκν.</span></div><div class="pi" data-type="POT" title="Ποτενσιόμετρο: ρυθμιζόμενη αντίσταση με μεσαία λήψη">${iconSVG('POT')}<span>Ποτ.</span></div></div>`; }
+      h+=`<div class="pirow"><div class="pi" data-type="CAP" title="Πυκνωτής (1 µF – 470 µF κ.ά.)">${iconSVG('CAP')}<span>Πυκν.</span></div><div class="pi" data-type="POT" title="Ποτενσιόμετρο: ρυθμιζόμενη αντίσταση με μεσαία λήψη">${iconSVG('POT')}<span>Ποτ.</span></div></div>`;
+      h+=`<div class="pirow"><div class="pi" data-type="VM" title="Βολτόμετρο: μετρά τάση, συνδέεται παράλληλα">${iconSVG('VM')}<span>Βολτόμ.</span></div><div class="pi" data-type="AM" title="Αμπερόμετρο: μετρά ρεύμα, συνδέεται σε σειρά">${iconSVG('AM')}<span>Αμπερόμ.</span></div></div>`; }
     else if(palTab==='ic'){ const pi=(t,n,ti)=>`<div class="pi" data-type="${t}" title="${ti}">${iconSVG(t)}<span>${n}</span></div>`;
       h+=`<div class="pirow">${pi('MUX4','MUX','Πολυπλέκτης (2, 4 ή 8 είσοδοι· το μέγεθος αλλάζει στη γραμμή ιδιοτήτων)')}${pi('DMX4','DEMUX','Αποπολυπλέκτης (2, 4 ή 8 έξοδοι)')}</div>`;
       h+=`<div class="pirow">${pi('DEC2','Αποκωδ.','Αποκωδικοποιητής 2 σε 4 ή 3 σε 8')}${pi('ENC4','Κωδικ.','Κωδικοποιητής 4 σε 2 ή 8 σε 3')}</div>`;
@@ -2528,7 +2585,7 @@ $('scSp').innerHTML=[0.01,0.1,1,10].map(v=>`<button data-sp="${v}" title="Ταχ
 $('scSp').querySelectorAll('button').forEach(b=>b.onclick=()=>{ const sp=+b.dataset.sp; if(sp===TR.sp) return; TR.sp=sp; TR.data=[]; TR.lastS=-1; renderScope(); });
 $('scRun').onclick=()=>{ TR.run=!TR.run; TR.last=0; renderScope(); };
 $('scReset').onclick=()=>{ comps.forEach(c=>{ if(c.type==='CAP') c.vc=0; if(c.type==='T555') c.q=0; }); TR.t=0; TR.data=[]; TR.lastS=-1; TR.h=1e-4; redraw(); };
-$('delBtn').onclick=deleteSel;
+$('delBtn').onclick=deleteSel; $('rotBtn').onclick=rotateSel;
 $('wireBtn').onclick=()=>{ wireStyle=wireStyle==='orth'?'curve':'orth'; store.set('gateBuilderWires',wireStyle); updWireBtn(); redraw(); };
 updWireBtn();
 // confirm() is often blocked inside an iframe (e.g. Google Sites), so we ask for a second click instead
@@ -3063,6 +3120,79 @@ if(!EMB) fetch('missions.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).t
 if(ADMIN&&!EMB) refreshLists();
 (()=>{ if(EMB) return; const m=location.hash.match(/[#&]m=([\w-]+)/); if(!m) return; let d=null; try{ d=JSON.parse(b64d(m[1])); }catch(e){}
   if(!d||!openMission(d)) flash('Ο σύνδεσμος της αποστολής δεν είναι σωστός (ίσως κόπηκε στην αντιγραφή).'); })();
+const TCFG={key:'gateTour',
+  toFree(){ if(mode!=='free'){ mode='free'; enterMode(); } },
+  cleared(){ msel.clear(); propsKey=''; redraw(); autosave(); resetHistory(); },
+  watch(S){ const outs=comps.filter(c=>c.type==='OUT'); outs.forEach(o=>{ const v=lastV&&lastV[o.id]; if(v===1) S.lit=1; if(v===0&&S.lit) S.off=1; });
+    S[wireStyle]=1; if(palTab!=='gates') S.tab=1; if(comps.some(c=>c.r)) S.rot=1; }};
+const nT=t=>comps.filter(c=>c.type===t).length;
+const TSTEPS=[
+ {t:'Καλώς ήρθατε!',x:`<p>Σε αυτή τη σύντομη ξενάγηση θα φτιάξετε το πρώτο σας λογικό κύκλωμα. Η οθόνη έχει τέσσερα μέρη:</p>
+  <ul><li><b>Παλέτα</b> (αριστερά): οι πύλες, οι διακόπτες και τα LED.</li><li><b>Χώρος σχεδίασης</b> (κέντρο): εδώ στήνετε το κύκλωμα.</li>
+  <li><b>Πίνακας αληθείας</b> (δεξιά): γράφεται αυτόματα για το κύκλωμά σας.</li><li><b>Εργαλειοθήκη</b> (πάνω): αναίρεση, διαγραφή, αποθήκευση, βοήθεια.</li></ul>
+  <p>Ο χώρος σχεδίασης άδειασε· ό,τι είχατε φτιάξει θα επανέλθει στο τέλος.</p>`},
+ {t:'Δύο διακόπτες',x:`<p>Σύρετε με το ποντίκι δύο <b>Διακόπτες</b> (κάτω αριστερά στην παλέτα, «Διακ.») μέσα στον χώρο σχεδίασης. Θα πάρουν αυτόματα τα ονόματα A και B.</p>`,
+  can:()=>nT('IN')+nT('BTN')>=2,todo:'Χρειάζονται δύο διακόπτες.'},
+ {t:'Μια πύλη AND',x:`<p>Σύρετε μια πύλη <b>AND</b> δεξιά από τους διακόπτες.</p><p>Αν τοποθετήσετε κάτι λάθος, επιλέξτε το με κλικ και πατήστε <kbd>Delete</kbd> ή 🗑.</p>`,
+  can:()=>nT('AND')>=1,todo:'Σύρετε μια πύλη AND.'},
+ {t:'Ένα LED',x:`<p>Σύρετε ένα <b>LED</b> δεξιά από την πύλη. Το LED δείχνει την τιμή της εξόδου: <b>ανάβει στο 1</b> και σβήνει στο 0.</p>`,
+  can:()=>nT('OUT')>=1,todo:'Σύρετε ένα LED.'},
+ {t:'Αγωγοί',x:`<p>Ενώστε τα εξαρτήματα: <b>σύρετε από την τελεία</b> στην έξοδο του διακόπτη A <b>ως την τελεία</b> μιας εισόδου της πύλης. Κάντε το ίδιο για τον B και, τέλος, από την έξοδο της πύλης στο LED.</p>
+  <p>Ένα ασύνδετο καλώδιο φαίνεται διακεκομμένο.</p>`,
+  can:()=>{ const g=comps.find(c=>c.type==='AND'); return !!g&&wires.filter(w=>w.to===g.id).length>=2&&wires.some(w=>w.from===g.id&&byId(w.to)&&byId(w.to).type==='OUT'); },todo:'Χρειάζονται τρεις αγωγοί: A → πύλη, B → πύλη, πύλη → LED.'},
+ {t:'Δοκιμή',x:`<p>Κάντε <b>κλικ μέσα στους διακόπτες</b> για να αλλάξετε την τιμή τους (0 ↔ 1).</p><p>Πότε ανάβει το LED; Οι αγωγοί που έχουν 1 γίνονται <b style="color:#e8452c">κόκκινοι</b>, ενώ στο 0 είναι γκρι.</p>`,
+  can:()=>!!(tour.seen.lit&&tour.seen.off),todo:'Ανάψτε το LED και μετά σβήστε το.',okT:'Η AND δίνει 1 μόνο όταν A = 1 και B = 1.'},
+ {t:'Πίνακας αληθείας',x:`<p>Δεξιά βλέπετε τον <b>πίνακα αληθείας</b> του κυκλώματος. Η γραμμή που αντιστοιχεί στις τωρινές τιμές των διακοπτών είναι χρωματισμένη.</p>
+  <p>Αν πάνω από τον πίνακα είναι επιλεγμένο το «✎ Άσκηση», ο πίνακας είναι κενός για να τον συμπληρώσετε εσείς. Επιλέξτε <b>«Αυτόματα»</b> για να γραφτεί μόνος του.</p>`,
+  can:()=>!XM,todo:'Επιλέξτε «Αυτόματα» πάνω από τον πίνακα.'},
+ {t:'Περιστροφή',x:`<p>Κάθε εξάρτημα στρίβει κατά 90°. Κάντε κλικ σε ένα εξάρτημα (π.χ. στο LED) και πατήστε <kbd>R</kbd> ή το κουμπί <b>↻</b> στην εργαλειοθήκη.</p><p>Οι αγωγοί ξαναχαράζονται μόνοι τους.</p>`,
+  can:()=>!!tour.seen.rot,todo:'Περιστρέψτε ένα εξάρτημα.'},
+ {t:'Αγωγοί: ορθογώνιοι ή καμπύλοι',x:`<p>Το κουμπί <b>┐</b> στην εργαλειοθήκη αλλάζει τη μορφή των αγωγών: <b>ορθογώνιοι</b> (όπως στο βιβλίο) ή <b>καμπύλοι</b>. Δοκιμάστε και τις δύο.</p>
+  <p>Στους ορθογώνιους μπορείτε να <b>σύρετε ένα τμήμα</b> του αγωγού για να το μετακινήσετε.</p>`,
+  can:()=>!!(tour.seen.orth&&tour.seen.curve),todo:'Πατήστε ┐ για να δείτε και τη δεύτερη μορφή.'},
+ {t:'Μετακίνηση, διαγραφή, αναίρεση',x:`<ul><li><b>Μετακίνηση:</b> σύρετε ένα εξάρτημα από το σώμα του.</li><li><b>Διαγραφή:</b> κλικ σε εξάρτημα ή αγωγό και <kbd>Delete</kbd> ή 🗑.</li>
+  <li><b>Αναίρεση:</b> ↶ (ή <kbd>Ctrl</kbd>+<kbd>Z</kbd>) φέρνει πίσω την τελευταία αλλαγή.</li><li><b>Πολλά μαζί:</b> σύρετε ένα ορθογώνιο γύρω τους και αντιγράψτε με <kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>Ctrl</kbd>+<kbd>V</kbd>.</li></ul><p>Δοκιμάστε τα ελεύθερα.</p>`},
+ {t:'Περισσότερα εξαρτήματα',x:`<p>Πάνω στην παλέτα υπάρχουν καρτέλες:</p><ul><li><b>Πύλες:</b> NOT, AND, OR, NAND, NOR, XOR, XNOR, κόμβος.</li><li><b>Μνήμη:</b> flip-flop, ρολόι, μπουτόν.</li>
+  <li><b>ΟΚ:</b> ολοκληρωμένα (αποκωδικοποιητές, πολυπλέκτες, απαριθμητές, ενδείκτης 7 τμημάτων).</li><li><b>⚡:</b> τροφοδοσία, αντιστάσεις, LED, βολτόμετρο και αμπερόμετρο.</li></ul><p>Ανοίξτε μια άλλη καρτέλα. Επιλέγοντας μια πύλη, στη γραμμή κάτω αριστερά αλλάζετε τον αριθμό των εισόδων της.</p>`,
+  can:()=>!!tour.seen.tab,todo:'Ανοίξτε την καρτέλα «Μνήμη», «ΟΚ» ή «⚡».'},
+ {t:'Αποθήκευση και εικόνα',x:`<ul><li>💾 <b>Αποθήκευση:</b> κατεβάζει το κύκλωμα σε αρχείο.</li><li>📂 <b>Άνοιγμα:</b> φορτώνει ένα αποθηκευμένο αρχείο.</li>
+  <li>🖼 <b>Εικόνα:</b> αποθηκεύει το κύκλωμα ως εικόνα για το φύλλο εργασίας.</li><li>🌙 <b>Θέμα:</b> φωτεινό ή σκούρο.</li><li>❓ <b>Βοήθεια:</b> όλες οι λειτουργίες αναλυτικά.</li></ul>
+  <p>Η σελίδα κρατά <b>προσωρινά</b> το κύκλωμα σε αυτόν τον φυλλομετρητή, αλλά μπορεί να χαθεί (π.χ. αν καθαριστούν τα δεδομένα του φυλλομετρητή ή αν δουλέψετε σε άλλον υπολογιστή). Για να το κρατήσετε σίγουρα, <b>αποθηκεύστε το με το 💾</b>.</p>`},
+ {t:'Αποστολές',x:`<p>Είστε έτοιμοι! Πάνω αριστερά, στις <b>🎯 Αποστολές Β΄</b> και <b>Γ΄</b>, υπάρχουν προβλήματα να λύσετε: σας δίνεται τι πρέπει να κάνει το κύκλωμα και το εργαλείο ελέγχει τη λύση σας με «✔ Έλεγχος».</p>
+  <p>Πατήστε <b>✔ Τέλος</b> για να κλείσει η ξενάγηση. Θα επανέλθει το κύκλωμα που είχατε πριν (αν υπήρχε).</p>`}];
+// ---------------- guided tour «Γνωριμία με το εργαλείο» ----------------
+// a small card over the drawing area; each step has a task that is checked automatically (can) and turns green.
+// The tour starts on an empty drawing area; the student's previous circuit is kept and comes back at the end.
+let tour=null; // {k, seen:{}, min}
+function tourSave(){ store.set(TCFG.key,tour?JSON.stringify(tour):''); }
+function tourStart(){ if(tour){ tour.min=false; tourUpd(); return; }
+  TCFG.toFree(); const had=comps.length>0; store.set(TCFG.key+'Bk',had?snapshot():'');
+  comps=[]; wires=[]; sel=null; title=''; $('titleIn').value=''; TCFG.cleared();
+  tour={k:0,seen:{},min:false}; tourSave(); tourUpd(); }
+function tourEnd(){ const bk=store.get(TCFG.key+'Bk'); tour=null; tourSave(); store.set(TCFG.key+'Bk','');
+  if(bk&&load(bk)) TCFG.cleared(); $('tourBox').style.display='none'; }
+function tourDone(k){ const st=TSTEPS[k]; return !st.can||!!tour.seen['ok'+k]||st.can(); }
+function tourUpd(){ const B=$('tourBox'); if(!tour){ B.style.display='none'; return; }
+  const N=TSTEPS.length, k=tour.k, st=TSTEPS[k], ok=tourDone(k); if(ok&&st.can) tour.seen['ok'+k]=1;
+  B.style.display='block'; B.classList.toggle('min',!!tour.min);
+  const sig=[k,ok,tour.min].join('|'); if(B.dataset.sig===sig) { tourPos(); return; } B.dataset.sig=sig;
+  B.innerHTML=`<div class="th"><b>🧭 Γνωριμία</b><span class="ts">Βήμα ${k+1} από ${N}</span><button id="tMin" title="${tour.min?'Άνοιγμα':'Σμίκρυνση'}">${tour.min?'▢':'—'}</button><button id="tX" title="Τέλος της γνωριμίας">✕</button></div>
+    <div class="tb"><div class="tt">${st.t}${st.can&&ok?' <span class="tok">✔</span>':''}</div><div class="tx">${st.x}</div>
+    ${st.can?`<div class="tstat ${ok?'ok':''}">${ok?'✔ '+(st.okT||'Μπράβο! Συνεχίστε στο επόμενο βήμα.'):'👉 '+(st.todo||'Κάντε την ενέργεια που περιγράφεται.')}</div>`:''}
+    <div class="tbtn">${k>0?'<button id="tPrev">◀ Πίσω</button>':''}<span style="flex:1"></span>${!ok?'<button id="tSkip" class="lnk">παράλειψη</button>':''}${k<N-1?`<button id="tNext" class="pri" ${ok?'':'disabled'}>Επόμενο ▶</button>`:'<button id="tFin" class="pri">✔ Τέλος</button>'}</div></div>`;
+  const on=(id,f)=>{ const e=B.querySelector('#'+id); if(e) e.onclick=f; };
+  on('tMin',()=>{ tour.min=!tour.min; tourSave(); tourUpd(); });
+  on('tX',()=>tourEnd()); on('tFin',()=>tourEnd());
+  on('tPrev',()=>{ tour.k--; tourSave(); tourUpd(); }); on('tNext',()=>{ tour.k++; tourSave(); tourUpd(); });
+  on('tSkip',()=>{ tour.k=Math.min(N-1,k+1); tourSave(); tourUpd(); });
+  tourPos(); }
+function tourPos(){ const B=$('tourBox'), r=$('cv').getBoundingClientRect(); B.style.top=(r.top+10)+'px'; B.style.left=(r.right-B.offsetWidth-10)+'px'; B.style.maxHeight=(r.height-20)+'px'; }
+function tourTick(){ if(!tour) return; try{ TCFG.watch(tour.seen); }catch(e){} tourUpd(); }
+setInterval(tourTick,350); window.addEventListener('resize',()=>{ if(tour) tourPos(); });
+$('tourBtn').onclick=tourStart;
+(()=>{ try{ const t=JSON.parse(store.get(TCFG.key)||'null'); if(t&&typeof t.k==='number'&&t.k>=0&&t.k<TSTEPS.length){ tour={k:t.k,seen:t.seen||{},min:!!t.min}; TCFG.toFree(); setTimeout(tourUpd,300); } }catch(e){}
+  const q=new URLSearchParams(location.search); if(!tour&&(q.has('tour')||q.has('γνωριμία'))) setTimeout(tourStart,300); })();
 </script>
+<div id="tourBox"></div>
 </body>
 </html>
