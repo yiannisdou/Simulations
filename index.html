@@ -57,6 +57,21 @@
     <a class="card" href="bcd_converter.html"><div class="n">Κώδικας BCD</div><div class="eq">253 → 0010 0101 0011</div><div class="c">Κώδικας με βάρη 8421</div></a>
     <a class="card" href="arithmetic_tool.html"><div class="n">Αριθμητικές πράξεις</div><div class="eq">(1011)<sub>2</sub> + (0110)<sub>2</sub> = (10001)<sub>2</sub></div><div class="c">Πρόσθεση · Αφαίρεση · βήμα βήμα</div></a>
   </div>
+  <h2>Πολυπλέκτες – Αποπολυπλέκτες</h2>
+  <p>Επιλογή και διανομή δεδομένων με πύλες, υλοποίηση συνάρτησης με πολυπλέκτη 8x1.</p>
+  <div class="grid">
+    <a class="card" href="mux_demux.html?m=mux4"><div class="n">Πολυπλέκτης</div><div class="eq">MUX 2x1 · 4x1 · 8x1</div><div class="c">Y = I<sub>k</sub> · 74151</div></a>
+    <a class="card" href="mux_demux.html?m=demux4"><div class="n">Αποπολυπλέκτης</div><div class="eq">DEMUX 1x2 · 1x4</div><div class="c">E → D<sub>k</sub> · 74138</div></a>
+  </div>
+
+  <h2>Αποκωδικοποιητές – Κωδικοποιητές</h2>
+  <p>Αποκωδικοποιητής 3x8 με πύλες, οδήγηση ενδείκτη 7 τμημάτων, κωδικοποιητής 8x3 και προτεραιότητας.</p>
+  <div class="grid">
+    <a class="card" href="decoder_encoder.html?m=dec38"><div class="n">Αποκωδικοποιητής 3x8</div><div class="eq">011 → D3</div><div class="c">Πύλες NOT και AND · 74138</div></a>
+    <a class="card" href="decoder_encoder.html?m=bcd7"><div class="n">BCD σε 7 τμήματα</div><div class="eq">0101 → 5</div><div class="c">7447 · κοινή άνοδος</div></a>
+    <a class="card" href="decoder_encoder.html?m=enc83"><div class="n">Κωδικοποιητής 8x3</div><div class="eq">I5 → 101</div><div class="c">Πύλες OR</div></a>
+    <a class="card" href="decoder_encoder.html?m=prio"><div class="n">Κωδικοποιητής προτεραιότητας</div><div class="eq">I2 + I5 → 101</div><div class="c">74148 · 74147</div></a>
+  </div>
 </div>
 <script>
 (function(){
