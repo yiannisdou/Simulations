@@ -2258,18 +2258,18 @@ function buildPalette(){
   p.querySelectorAll('.pi').forEach(el=>el.addEventListener('pointerdown',ev=>startNew(ev,el.dataset.type)));
   p.querySelectorAll('.ptabs button').forEach(b=>b.onclick=()=>{ palTab=b.dataset.tab; store.set('gateBuilderTab',palTab); buildPalette(); });
 }
-function nextLabel(type){ // switches and push buttons share the letters A–D
-  const IN_T=['IN','BTN','SW'], OUT_T=['OUT','ELED'], isIn=IN_T.includes(type), pool=isIn?['A','B','C','D']:['Y','Z','X','W'], same=c=>(isIn?IN_T:OUT_T).includes(c.type);
+function nextLabel(type){ // switches and push buttons share the letters A–H
+  const IN_T=['IN','BTN','SW'], OUT_T=['OUT','ELED'], isIn=IN_T.includes(type), pool=isIn?['A','B','C','D','E','F','G','H']:['Y','Z','X','W','V','U','T','S'], same=c=>(isIn?IN_T:OUT_T).includes(c.type);
   const used=new Set(comps.filter(same).map(c=>c.key||c.label));
   const labels=new Set(comps.map(c=>c.label));
-  return pool.find(l=>!used.has(l)&&!labels.has(l)) || (comps.filter(same).length<4 ? pool.find(l=>!labels.has(l)) : undefined);
+  return pool.find(l=>!used.has(l)&&!labels.has(l)) || (comps.filter(same).length<8 ? pool.find(l=>!labels.has(l)) : undefined);
 }
 function clkLabel(){ const L=new Set(comps.map(c=>c.label)); return ['CLK','CLK2'].find(l=>!L.has(l)); }
 function canAdd(type){
-  if((type==='IN'||type==='BTN'||type==='SW')&&!nextLabel(type)){ flash('Το πολύ 4 είσοδοι (διακόπτες ή μπουτόν: A, B, C, D).'); return false; }
-  if(type==='ELED'&&!nextLabel(type)){ flash('Το πολύ 4 LED (Y, Z, X, W).'); return false; }
+  if((type==='IN'||type==='BTN'||type==='SW')&&!nextLabel(type)){ flash('Το πολύ 8 είσοδοι (διακόπτες ή μπουτόν: A έως H).'); return false; }
+  if(type==='ELED'&&!nextLabel(type)){ flash('Το πολύ 8 LED.'); return false; }
   if(type==='CLK'&&(comps.filter(c=>c.type==='CLK').length>=2||!clkLabel())){ flash('Το πολύ 2 ρολόγια.'); return false; }
-  if(type==='OUT'&&!nextLabel('OUT')){ flash('Το πολύ 4 LED εξόδου.'); return false; }
+  if(type==='OUT'&&!nextLabel('OUT')){ flash('Το πολύ 8 LED εξόδου.'); return false; }
   if(mode==='ch'&&CH[chIdx].max&&comps.filter(c=>ALLGATES.includes(c.type)).length>=CH[chIdx].max){ flash(`Σε αυτή την αποστολή επιτρέπονται το πολύ ${CH[chIdx].max} πύλες.`); return false; }
   if(comps.length>=60){ flash('Πάρα πολλά εξαρτήματα.'); return false; }
   return true;
@@ -2505,7 +2505,7 @@ function pasteClip(){ let C=clip; if(!C){ try{ C=JSON.parse(store.get('gateBuild
   C.w.forEach(w0=>{ if(!(w0.from in map)||!(w0.to in map)) return; const nw=JSON.parse(JSON.stringify(w0)); nw.id=nextId++; nw.from=map[w0.from]; nw.to=map[w0.to];
     if(Array.isArray(nw.via)) nw.via.forEach(v=>{ v.x+=dx; v.y+=dy; }); wires.push(nw); });
   if(msel.size===1){ sel={type:'comp',id:[...msel][0]}; msel.clear(); }
-  if(skipped.length) flash('Κάποιοι διακόπτες, LED ή ρολόγια δεν επικολλήθηκαν: έχει φτάσει το όριο (4 είσοδοι, 4 LED, 2 ρολόγια).');
+  if(skipped.length) flash('Κάποιοι διακόπτες, LED ή ρολόγια δεν επικολλήθηκαν: έχει φτάσει το όριο (8 είσοδοι, 8 LED, 2 ρολόγια).');
   redraw(); }
 document.addEventListener('keydown',ev=>{
   if(ev.target.tagName==='INPUT'||ev.target.tagName==='SELECT'||ev.target.tagName==='TEXTAREA'||ev.target.isContentEditable) return;
