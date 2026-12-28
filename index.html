@@ -8,21 +8,28 @@
   :root{--bg:#f4f6f9;--card:#ffffff;--ink:#1d2433;--muted:#5b6475;--line:#d5dbe5;--hov:#f7fbfa;--acc:#0f7b6c}
   body.dark{--bg:#0d1219;--card:#161e2b;--ink:#e6ebf2;--muted:#9aa6b8;--line:#2c3a4f;--hov:#1c2a3b;--acc:#3d9bff}
   body{margin:0;font-family:Calibri,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
-  .wrap{max-width:900px;margin:0 auto;padding:24px 16px 40px}
-  .head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
-  h1{font-size:1.7rem;margin:0 0 6px}
-  p{color:var(--muted);margin:0 0 20px;line-height:1.45}
-  button{font:inherit;font-size:1rem;padding:7px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+  *{box-sizing:border-box}
+  .wrap{max-width:1200px;margin:0 auto;padding:12px 16px 14px}
+  .head{display:flex;justify-content:space-between;align-items:flex-start;gap:6px 12px;flex-wrap:wrap}
+  h1{font-size:23px;line-height:1.15;margin:0 0 2px}
+  p{color:var(--muted);font-size:15px;margin:0 0 10px;line-height:1.3}
+  button{font:inherit;font-size:15px;padding:5px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
   button:hover{background:var(--hov)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
-  a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-decoration:none;color:inherit}
-  a.card:hover{border-color:var(--acc);background:var(--hov)}
-  .n{font-size:1.3rem;font-weight:700}
-  .eq{font-size:1.05rem;margin:6px 0 4px}
-  .c{font-size:.92rem;color:var(--muted)}
+  .secs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 12px;align-items:start}
+  section{display:grid;grid-template-rows:auto auto;grid-template-rows:subgrid;grid-row:span 2;min-width:0;margin-bottom:14px}
+  section{grid-column:span var(--k)}.k1{--k:1}.k2{--k:2}.k3{--k:3}.k4{--k:4}.k5{--k:5}.k6{--k:6}
+  .grid{display:grid;grid-template-columns:repeat(var(--k),minmax(0,1fr));gap:10px 12px;grid-row:2}
+  section>h2{grid-row:1;align-self:end}
+  @media (max-width:999px){.secs{grid-template-columns:repeat(4,minmax(0,1fr))}.k5,.k6{--k:4}}
+  @media (max-width:719px){.secs{grid-template-columns:repeat(2,minmax(0,1fr))}.k3,.k4,.k5,.k6{--k:2}}
+  a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px 9px;text-decoration:none;color:inherit}
+  a.card:hover,a.card:focus-visible{border-color:var(--acc);background:var(--hov);outline:none}
+  .n{font-size:18px;line-height:1.2;font-weight:700}
+  .eq{font-size:15px;line-height:1.3;margin:2px 0}
+  .c{font-size:14px;line-height:1.25;color:var(--muted)}
   .ov{text-decoration:overline}
-  h2{font-size:1.3rem;margin:32px 0 6px}
-  sub{font-size:.7em}
+  h2.sec{font-size:17px;line-height:1.2;margin:0 0 5px}
+  sub{font-size:.7em;line-height:0}
 </style>
 </head>
 <body>
@@ -32,45 +39,50 @@
     <button type="button" id="btnTheme" aria-pressed="false">🌙 Σκούρο θέμα</button>
   </div>
   <p>Διαδραστικές προσομοιώσεις με διακόπτες εισόδου, LED στην έξοδο, ροή ρεύματος, χρονοδιάγραμμα και επιλογή τεχνολογίας CMOS (74HC) ή TTL (74LS).</p>
-  <div class="grid">
-    <a class="card" href="buffer_gate.html"><div class="n">BUFFER</div><div class="eq">Y = A</div><div class="c">74HC125 / 74LS125</div></a>
-    <a class="card" href="not_gate.html"><div class="n">NOT</div><div class="eq">Y = <span class="ov">A</span></div><div class="c">74HC04 / 74LS04</div></a>
-    <a class="card" href="and_gate.html"><div class="n">AND</div><div class="eq">Y = A · B</div><div class="c">74HC08 / 74LS08</div></a>
-    <a class="card" href="or_gate.html"><div class="n">OR</div><div class="eq">Y = A + B</div><div class="c">74HC32 / 74LS32</div></a>
-    <a class="card" href="nand_gate.html"><div class="n">NAND</div><div class="eq">Y = <span class="ov">A · B</span></div><div class="c">74HC00 / 74LS00</div></a>
-    <a class="card" href="nor_gate.html"><div class="n">NOR</div><div class="eq">Y = <span class="ov">A + B</span></div><div class="c">74HC02 / 74LS02</div></a>
-    <a class="card" href="xor_gate.html"><div class="n">XOR</div><div class="eq">Y = A ⊕ B</div><div class="c">74HC86 / 74LS86</div></a>
-    <a class="card" href="xnor_gate.html"><div class="n">XNOR</div><div class="eq">Y = <span class="ov">A ⊕ B</span></div><div class="c">74HC7266 / 74LS86 + 74LS04</div></a>
-    <a class="card" href="gate_builder.html"><div class="n">🛠 Εργαστήριο</div><div class="eq">Φτιάξε το δικό σου κύκλωμα</div><div class="c">Πίνακας αληθείας · 10 αποστολές</div></a>
-  </div>
-
-  <h2>Απλοποίηση λογικών συναρτήσεων</h2>
-  <p>Χάρτες Karnaugh δύο, τριών και τεσσάρων μεταβλητών: βήμα βήμα και εξάσκηση.</p>
-  <div class="grid">
-    <a class="card" href="karnaugh.html"><div class="n">Χάρτες Karnaugh</div><div class="eq">Y = Σm(3, 5, 6, 7) = A·B + A·C + B·C</div><div class="c">2, 3 και 4 μεταβλητές · ομάδες · αναδίπλωση</div></a>
-  </div>
-
-  <h2>Αριθμητικά συστήματα και κώδικες</h2>
-  <p>Διαδραστικές μετατροπές με βήματα λύσης και «Πρόκληση» για εξάσκηση σε γύρους των 10 ασκήσεων.</p>
-  <div class="grid">
-    <a class="card" href="number_converter.html"><div class="n">Μετατροπέας</div><div class="eq">(B2)<sub>16</sub> = (178)<sub>10</sub></div><div class="c">Βάσεις 10 · 2 · 16</div></a>
-    <a class="card" href="bcd_converter.html"><div class="n">Κώδικας BCD</div><div class="eq">253 → 0010 0101 0011</div><div class="c">Κώδικας με βάρη 8421</div></a>
-    <a class="card" href="arithmetic_tool.html"><div class="n">Αριθμητικές πράξεις</div><div class="eq">(1011)<sub>2</sub> + (0110)<sub>2</sub> = (10001)<sub>2</sub></div><div class="c">Πρόσθεση · Αφαίρεση · βήμα βήμα</div></a>
-  </div>
-  <h2>Πολυπλέκτες – Αποπολυπλέκτες</h2>
-  <p>Επιλογή και διανομή δεδομένων με πύλες, υλοποίηση συνάρτησης με πολυπλέκτη 8x1.</p>
-  <div class="grid">
-    <a class="card" href="mux_demux.html?m=mux4"><div class="n">Πολυπλέκτης</div><div class="eq">MUX 2x1 · 4x1 · 8x1</div><div class="c">Y = I<sub>k</sub> · 74151</div></a>
-    <a class="card" href="mux_demux.html?m=demux4"><div class="n">Αποπολυπλέκτης</div><div class="eq">DEMUX 1x2 · 1x4</div><div class="c">E → D<sub>k</sub> · 74138</div></a>
-  </div>
-
-  <h2>Αποκωδικοποιητές – Κωδικοποιητές</h2>
-  <p>Αποκωδικοποιητής 3x8 με πύλες, οδήγηση ενδείκτη 7 τμημάτων, κωδικοποιητής 8x3 και προτεραιότητας.</p>
-  <div class="grid">
-    <a class="card" href="decoder_encoder.html?m=dec38"><div class="n">Αποκωδικοποιητής 3x8</div><div class="eq">011 → D3</div><div class="c">Πύλες NOT και AND · 74138</div></a>
-    <a class="card" href="decoder_encoder.html?m=bcd7"><div class="n">BCD σε 7 τμήματα</div><div class="eq">0101 → 5</div><div class="c">7447 · κοινή άνοδος</div></a>
-    <a class="card" href="decoder_encoder.html?m=enc83"><div class="n">Κωδικοποιητής 8x3</div><div class="eq">I5 → 101</div><div class="c">Πύλες OR</div></a>
-    <a class="card" href="decoder_encoder.html?m=prio"><div class="n">Κωδικοποιητής προτεραιότητας</div><div class="eq">I2 + I5 → 101</div><div class="c">74148 · 74147</div></a>
+  <div class="secs">
+  <section class="k6">
+    <div class="grid">
+      <a class="card" href="buffer_gate.html"><div class="n">BUFFER</div><div class="eq">Y = A</div><div class="c">74HC125 / 74LS125</div></a>
+      <a class="card" href="not_gate.html"><div class="n">NOT</div><div class="eq">Y = <span class="ov">A</span></div><div class="c">74HC04 / 74LS04</div></a>
+      <a class="card" href="and_gate.html"><div class="n">AND</div><div class="eq">Y = A · B</div><div class="c">74HC08 / 74LS08</div></a>
+      <a class="card" href="or_gate.html"><div class="n">OR</div><div class="eq">Y = A + B</div><div class="c">74HC32 / 74LS32</div></a>
+      <a class="card" href="nand_gate.html"><div class="n">NAND</div><div class="eq">Y = <span class="ov">A · B</span></div><div class="c">74HC00 / 74LS00</div></a>
+      <a class="card" href="nor_gate.html"><div class="n">NOR</div><div class="eq">Y = <span class="ov">A + B</span></div><div class="c">74HC02 / 74LS02</div></a>
+      <a class="card" href="xor_gate.html"><div class="n">XOR</div><div class="eq">Y = A ⊕ B</div><div class="c">74HC86 / 74LS86</div></a>
+      <a class="card" href="xnor_gate.html"><div class="n">XNOR</div><div class="eq">Y = <span class="ov">A ⊕ B</span></div><div class="c">74HC7266 / 74LS86 + 74LS04</div></a>
+      <a class="card" href="gate_builder.html"><div class="n">🛠 Εργαστήριο</div><div class="eq">Φτιάξε το δικό σου κύκλωμα</div><div class="c">Πίνακας αληθείας · 10 αποστολές</div></a>
+    </div>
+  </section>
+  <section class="k1">
+    <h2 class="sec" title="Χάρτες Karnaugh δύο, τριών και τεσσάρων μεταβλητών: βήμα βήμα και εξάσκηση.">Απλοποίηση λογικών συναρτήσεων</h2>
+    <div class="grid">
+      <a class="card" href="karnaugh.html"><div class="n">Χάρτες Karnaugh</div><div class="eq">Y = Σm(3, 5, 6, 7) = A·B + A·C + B·C</div><div class="c">2, 3 και 4 μεταβλητές · ομάδες · αναδίπλωση</div></a>
+    </div>
+  </section>
+  <section class="k3">
+    <h2 class="sec" title="Διαδραστικές μετατροπές με βήματα λύσης και «Πρόκληση» για εξάσκηση σε γύρους των 10 ασκήσεων.">Αριθμητικά συστήματα και κώδικες</h2>
+    <div class="grid">
+      <a class="card" href="number_converter.html"><div class="n">Μετατροπέας</div><div class="eq">(B2)<sub>16</sub> = (178)<sub>10</sub></div><div class="c">Βάσεις 10 · 2 · 16</div></a>
+      <a class="card" href="bcd_converter.html"><div class="n">Κώδικας BCD</div><div class="eq">253 → 0010 0101 0011</div><div class="c">Κώδικας με βάρη 8421</div></a>
+      <a class="card" href="arithmetic_tool.html"><div class="n">Αριθμητικές πράξεις</div><div class="eq">(1011)<sub>2</sub> + (0110)<sub>2</sub> = (10001)<sub>2</sub></div><div class="c">Πρόσθεση · Αφαίρεση · βήμα βήμα</div></a>
+    </div>
+  </section>
+  <section class="k2">
+    <h2 class="sec" title="Επιλογή και διανομή δεδομένων με πύλες, υλοποίηση συνάρτησης με πολυπλέκτη 8x1.">Πολυπλέκτες – Αποπολυπλέκτες</h2>
+    <div class="grid">
+      <a class="card" href="mux_demux.html?m=mux4"><div class="n">Πολυπλέκτης</div><div class="eq">MUX 2x1 · 4x1 · 8x1</div><div class="c">Y = I<sub>k</sub> · 74151</div></a>
+      <a class="card" href="mux_demux.html?m=demux4"><div class="n">Αποπολυπλέκτης</div><div class="eq">DEMUX 1x2 · 1x4</div><div class="c">E → D<sub>k</sub> · 74138</div></a>
+    </div>
+  </section>
+  <section class="k4">
+    <h2 class="sec" title="Αποκωδικοποιητής 3x8 με πύλες, οδήγηση ενδείκτη 7 τμημάτων, κωδικοποιητής 8x3 και προτεραιότητας.">Αποκωδικοποιητές – Κωδικοποιητές</h2>
+    <div class="grid">
+      <a class="card" href="decoder_encoder.html?m=dec38"><div class="n">Αποκωδικοποιητής 3x8</div><div class="eq">011 → D3</div><div class="c">Πύλες NOT και AND · 74138</div></a>
+      <a class="card" href="decoder_encoder.html?m=bcd7"><div class="n">BCD σε 7 τμήματα</div><div class="eq">0101 → 5</div><div class="c">7447 · κοινή άνοδος</div></a>
+      <a class="card" href="decoder_encoder.html?m=enc83"><div class="n">Κωδικοποιητής 8x3</div><div class="eq">I5 → 101</div><div class="c">Πύλες OR</div></a>
+      <a class="card" href="decoder_encoder.html?m=prio"><div class="n">Κωδικοποιητής προτεραιότητας</div><div class="eq">I2 + I5 → 101</div><div class="c">74148 · 74147</div></a>
+    </div>
+  </section>
   </div>
 </div>
 <script>
