@@ -284,6 +284,23 @@ body.embed header,body.embed .toolbar,body.embed details,body.embed:not(.emissio
 body.embed.emission #embTitle{display:none}
 /* embedded exercise: the task on top, full width; drawing area and table below */
 #embTop{display:none}
+/* the mission on top of the drawing area (as in the analog lab): statement, buttons, result */
+#chTop{display:none;flex:0 0 auto;gap:10px;align-items:flex-start;padding:8px 10px;border-bottom:1px solid var(--line);max-height:34vh;overflow:auto}
+#chTop.on{display:flex}
+#chTop #chArea{flex:1;display:flex!important;gap:10px;align-items:flex-start;min-width:0}
+#chTop #chCard{flex:1;max-height:none;min-width:0}
+#chTop #chBtns{flex-direction:column;margin-top:0!important;min-width:120px}
+#chTop #result{flex:0 0 34%;overflow:auto;margin:0;max-height:30vh}
+/* truth tables: a bold line between inputs and outputs and under the names of the variables */
+.tt .sep{border-left:3px solid var(--text)!important}
+.tt .sep2{border-left:2px solid var(--muted)!important}
+.tt input.pbits{width:100%;box-sizing:border-box;border:0;background:transparent;font:inherit;font-family:Consolas,monospace;letter-spacing:2px;text-align:center;color:inherit;padding:0}
+.stbar{display:flex;flex-wrap:wrap;gap:3px;align-items:center;font-size:13px;margin:0 0 5px}
+.stbar span{padding:1px 6px;border-radius:10px;border:1px solid var(--line);color:var(--muted)}
+.stbar span.now{border-color:var(--accent);color:var(--accent);font-weight:bold}
+.stbar span.done{border-color:#2e9d4a;color:#2e9d4a}
+.stbar span.arr{border:0;padding:0}
+.tt tr.hdr th{border-bottom:2.5px solid var(--text)!important}
 body.emission #embTop{display:flex;gap:10px;align-items:stretch;padding:8px 10px;margin-bottom:8px;max-height:36vh;overflow:auto;flex:0 0 auto}
 body.emission #embTop #chArea{flex:1;display:flex!important;gap:10px;align-items:flex-start;min-width:0}
 body.emission #embTop #chCard{flex:1;max-height:none;min-width:0}
@@ -318,6 +335,13 @@ body.embed.nott #ttH,body.embed.nott #ttBox,body.embed.nott #tdArea{display:none
 #mkDlg .warnb{background:var(--bad-soft,#fdecea);color:var(--bad);border-radius:8px;padding:6px 9px;margin:8px 0}
 #mkDlg .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 #mkDlg .small{font-size:13px;color:var(--muted)}
+#mkDlg .qbox{border:1px solid var(--line);border-radius:8px;padding:6px 9px;margin:8px 0} #mkDlg .qbox label{display:inline;font-weight:normal;margin:0}
+#mkDlg .qrow{display:flex;align-items:center;gap:6px;padding:3px 2px;border-bottom:1px solid var(--line);font-size:14.5px} #mkDlg .qrow .t{flex:1} #mkDlg .qrow button{padding:0 7px;font-size:13px}
+#mkDlg input.sm{width:80px!important;display:inline-block}
+.cqs{margin-top:6px;border-top:1px dashed var(--line);padding-top:4px}
+.cq{margin:4px 0;line-height:1.45} .cq .cqin{width:90px;font:inherit;font-size:14px;padding:1px 5px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--text);margin:0 3px 0 4px}
+.cq .qopt{font:inherit;font-size:13.5px;padding:1px 9px;margin:2px 4px 0 0;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);cursor:pointer}
+.cq .qopt.on{background:var(--accent);border-color:var(--accent);color:#fff} .cq .qm{font-weight:bold;margin-left:4px} .cq .qm.ok{color:var(--ok)} .cq .qm.no{color:var(--bad)}
 #recBar{display:none;position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:90;background:var(--bad);color:#fff;border-radius:10px;padding:6px 10px;font-weight:bold;align-items:center;gap:10px;box-shadow:0 4px 18px rgba(0,0,0,.25)}
 body.rec #recBar{display:flex}
 details[open] #helpBody{display:block;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(920px,92vw);max-height:84vh;overflow:auto;z-index:100;
@@ -391,6 +415,7 @@ body.embed #helpBtn,body.embed #fsBtn{display:none!important}
   <main>
     <div class="panel" id="palette"></div>
     <div class="panel" id="canvasBox">
+     <div id="chTop"></div>
      <div id="drawArea"><button id="embTheme" title="Φωτεινό / σκούρο θέμα">🌙</button>
       <svg id="cv" xmlns="http://www.w3.org/2000/svg">
         <defs><pattern id="gridp" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1.2" style="fill:var(--grid)"/></pattern></defs>
@@ -449,7 +474,7 @@ body.embed #helpBtn,body.embed #fsBtn{display:none!important}
     <p><b>Λογικές καταστάσεις.</b> Κλικ σε έναν διακόπτη αλλάζει την είσοδο από 0 σε 1. Τα καλώδια με λογικό 1 φαίνονται κόκκινα και με 0 γκρι· τα διακεκομμένα καλώδια σημαίνουν ότι η τιμή είναι απροσδιόριστη, επειδή κάποια είσοδος πύλης έμεινε ασύνδετη. Το LED ανάβει όταν η έξοδος είναι 1.</p>
     <p><b>Πίνακας αληθείας και έκφραση.</b> Ο πίνακας υπολογίζεται για όλους τους συνδυασμούς των εισόδων και η τρέχουσα γραμμή φωτίζεται. Κάτω από τον πίνακα φαίνεται η λογική έκφραση κάθε εξόδου, γραμμένη όπως στο βιβλίο (· για AND, + για OR, γραμμή από πάνω για NOT, ⊕ για XOR, ⊙ για XNOR).</p>
     <p><b>Άσκηση στην ελεύθερη σχεδίαση (✎).</b> Πάνω από τον πίνακα αληθείας διαλέγετε «Αυτόματα» ή «✎ Άσκηση». Στην άσκηση ο πίνακας δεν συμπληρώνεται μόνος του. ① Ο μαθητής δοκιμάζει τους συνδυασμούς με τους διακόπτες, συμπληρώνει τις εξόδους (κλικ: 0 → 1 → κενό) και πατά «Έλεγχος πίνακα»· τα λάθος κελιά γίνονται κόκκινα. ② Γράφει τη συνάρτηση εξόδου (· = AND, + = OR, ⊕ = XOR, ¬ ή ' = NOT) και τη βλέπει με τους συμβολισμούς του βιβλίου· κάθε ισοδύναμη μορφή δεκτή. ③ Μεταφέρει τους άσσους του πίνακα στον χάρτη Karnaugh (2–4 εισόδων· στις γραμμές και τις στήλες γράφονται οι μεταβλητές, π.χ. <span class="ov">A</span>·B, και τα κενά κελιά λογαριάζονται 0), τον ελέγχει και απαντά αν γίνεται απλοποίηση. Αν δεν γίνεται (κανένας άσσος δεν έχει γειτονικό), η συνάρτηση μένει ως άθροισμα ελάχιστων όρων και προχωρά στο κύκλωμα· αν γίνεται, κάνει ομάδες με τους άσσους (κλικ στα κελιά και «➕ Ομάδα»). Από τις ομάδες γράφεται αυτόματα η απλοποιημένη συνάρτηση, και η σελίδα λέει αν είναι η απλούστερη ή ποια ομάδα μπορεί να μεγαλώσει ή περισσεύει. Το «💡 Λύση» δείχνει την απλούστερη ομαδοποίηση.</p>
-    <p><b>Αποστολές.</b> Υπάρχουν δύο ομάδες αποστολών. Οι <b>Αποστολές Β΄</b> είναι για τη Β΄ τάξη: λογικές πύλες και συνδυαστικά κυκλώματα (αθροιστές, συγκριτής, πολυπλέκτης, αποπολυπλέκτης, κωδικοποιητής, αποκωδικοποιητής). Οι <b>Αποστολές Γ΄</b> είναι για τη Γ΄ τάξη: μανταλωτές, flip-flop, καταχωρητές και απαριθμητές, με πρώτη την αντλία της δεξαμενής. Κάθε αποστολή δίνει τις εισόδους, τις εξόδους και τα εξαρτήματα που επιτρέπονται. Στη Β΄ ο πίνακας δείχνει τον στόχο και το δικό σας κύκλωμα δίπλα δίπλα. Στη Γ΄, επειδή τα κυκλώματα έχουν μνήμη, ο πίνακας γίνεται «δοκιμή βήμα-βήμα»: ξεκινά με όλα στο 0, αλλάζει τις εισόδους με τη σειρά (↑ = θετικό μέτωπο του CLK) και συγκρίνει τις εξόδους σε κάθε βήμα· με κλικ σε μια γραμμή το κύκλωμα εκτελεί τα βήματα ως εκεί. Στην αποστολή της δεξαμενής η δεξαμενή φαίνεται δεξιά στον χώρο σχεδίασης: η έξοδος Y οδηγεί την αντλία και τα καλώδια των αισθητήρων SA, SB φτάνουν στους διακόπτες A, B. Με το ▶ η στάθμη ανεβαίνει και κατεβαίνει και οι αισθητήρες αλλάζουν μόνοι τους τους διακόπτες. Όταν ταιριάζουν όλα, πατήστε «Έλεγχος». Με το 💾 αποθηκεύετε το κύκλωμα σε αρχείο, για να το συνεχίσετε ή να το παραδώσετε.</p>
+    <p><b>Αποστολές.</b> Υπάρχουν δύο ομάδες αποστολών. Οι <b>Αποστολές Β΄</b> είναι για τη Β΄ τάξη: λογικές πύλες και συνδυαστικά κυκλώματα (αθροιστές, συγκριτής, πολυπλέκτης, αποπολυπλέκτης, κωδικοποιητής, αποκωδικοποιητής). Η εκφώνηση φαίνεται πάνω από τον χώρο σχεδίασης. Τα βήματα είναι τέσσερα: <b>①</b> ο μαθητής συμπληρώνει στον πίνακα τη στήλη «Πρόβλεψη» με βάση την εκφώνηση· <b>②</b> γράφει τη συνάρτηση εξόδου· <b>③</b> μόλις είναι σωστή, εμφανίζονται οι πύλες και σχεδιάζει το κύκλωμα· <b>④</b> δοκιμάζει όλους τους συνδυασμούς με τους διακόπτες (ή κλικ στις γραμμές): η στήλη «Κύκλωμα» συμπληρώνεται μόνη της και το ✓ δείχνει αν συμφωνεί με την πρόβλεψη. Στις αποστολές «μόνο με NAND» πηγαίνει κατευθείαν στο κύκλωμα. Οι <b>Αποστολές Γ΄</b> είναι για τη Γ΄ τάξη: μανταλωτές, flip-flop, καταχωρητές και απαριθμητές, με πρώτη την αντλία της δεξαμενής. Κάθε αποστολή δίνει τις εισόδους, τις εξόδους και τα εξαρτήματα που επιτρέπονται. Στη Β΄ ο πίνακας δείχνει τον στόχο και το δικό σας κύκλωμα δίπλα δίπλα. Στη Γ΄, επειδή τα κυκλώματα έχουν μνήμη, ο πίνακας γίνεται «δοκιμή βήμα-βήμα»: ξεκινά με όλα στο 0, αλλάζει τις εισόδους με τη σειρά (↑ = θετικό μέτωπο του CLK) και συγκρίνει τις εξόδους σε κάθε βήμα· με κλικ σε μια γραμμή το κύκλωμα εκτελεί τα βήματα ως εκεί. Στην αποστολή της δεξαμενής η δεξαμενή φαίνεται δεξιά στον χώρο σχεδίασης: η έξοδος Y οδηγεί την αντλία και τα καλώδια των αισθητήρων SA, SB φτάνουν στους διακόπτες A, B. Με το ▶ η στάθμη ανεβαίνει και κατεβαίνει και οι αισθητήρες αλλάζουν μόνοι τους τους διακόπτες. Όταν ταιριάζουν όλα, πατήστε «Έλεγχος». Με το 💾 αποθηκεύετε το κύκλωμα σε αρχείο, για να το συνεχίσετε ή να το παραδώσετε.</p>
     <p class="adminonly"><b>Για τον εκπαιδευτικό.</b> Ανοίξτε τη σελίδα με <b>?διαχείριση</b> στο τέλος της διεύθυνσης (π.χ. …/idou-circuits.html?διαχείριση). Τότε εμφανίζονται τρία κουμπιά που οι μαθητές δεν βλέπουν: <b>🎓 Νέα αποστολή</b>, <b>🔗 Ενσωμάτωση</b> (κώδικας iframe για να μπει το κύκλωμα στην ιστοσελίδα, είτε μέσα στον σύνδεσμο είτε ως αρχείο στον φάκελο circuits του GitHub) και <b>⚙ Αποστολές</b> (απόκρυψη, σειρά και προσθήκη αποστολών στις λίστες Β΄ και Γ΄· οι αλλαγές ισχύουν για όλους όταν ανεβάσετε το missions.json στο GitHub, δίπλα στο idou-circuits.html).</p>
     <p class="adminonly"><b>Αποστολές του εκπαιδευτικού (🎓).</b> Στην ελεύθερη σχεδίαση (με ?διαχείριση) φτιάξτε τη λύση, με διακόπτες και LED με τα ονόματα που θέλετε, και πατήστε «🎓 Νέα αποστολή». Γράψτε τίτλο, εκφώνηση και, αν θέλετε, υπόδειξη. Σε συνδυαστικό κύκλωμα ο στόχος είναι ο πίνακας αληθείας της λύσης σας. Σε κύκλωμα με μνήμη πατήστε «⏺ Καταγραφή δοκιμής» και αλλάξτε τους διακόπτες με τη σειρά που θέλετε· κάθε αλλαγή γίνεται ένα βήμα της δοκιμής. Στα συνδυαστικά διαλέγετε τι δίνετε (συνάρτηση, πίνακα ή μόνο εκφώνηση) και τι ζητάτε (πίνακα αληθείας, συνάρτηση ή άθροισμα ελάχιστων όρων, απλοποίηση με Karnaugh, κύκλωμα σε επίπεδα πυλών). Μετά πάρτε <b>σύνδεσμο</b> (για το e-class ή την ιστοσελίδα) ή <b>αρχείο αποστολής</b> (ανοίγει με το 📂). Με το «🔗 Ενσωμάτωση ως άσκηση» η αποστολή μπαίνει σε iframe στη σελίδα δραστηριοτήτων (σύνδεσμος ή αρχείο στον φάκελο missions του GitHub), χωρίς να μπει στις λίστες. Ο μαθητής βλέπει μόνο τους διακόπτες και τα LED, και η αποστολή μένει στη λίστα «🎓 Εκπαιδευτικού» του υπολογιστή του.</p>
   </div>
@@ -639,11 +664,11 @@ const CHB=[
  {id:'nor', title:'NOR από OR και NOT', text:'Φτιάξτε κύκλωμα με έξοδο Y = <span class="ov">A + B</span>, χρησιμοποιώντας μόνο πύλες OR και NOT.',
   ins:['A','B'], outs:['Y'], gates:['OR','NOT'], f:(A,B)=>[!(A||B)], hint:'Συνδέστε την έξοδο της OR στην είσοδο μιας NOT.'},
  {id:'notnand', title:'NOT μόνο με NAND', text:'Φτιάξτε έναν αντιστροφέα (Y = <span class="ov">A</span>) με <b>μία</b> πύλη NAND.',
-  ins:['A'], outs:['Y'], gates:['NAND'], max:1, f:A=>[!A], hint:'Συνδέστε το A και στις δύο εισόδους της NAND: <span class="ov">A·A</span> = <span class="ov">A</span>.'},
+  ins:['A'], outs:['Y'], gates:['NAND'], max:1, f:A=>[!A], hint:'Συνάρτηση: Y = <span class="ov">A·A</span>, γράφεται <code>(A·A)\'</code>. Κύκλωμα: συνδέστε το A και στις δύο εισόδους της NAND, αφού <span class="ov">A·A</span> = <span class="ov">A</span>.'},
  {id:'andnand', title:'AND μόνο με NAND', text:'Φτιάξτε μια AND (Y = A·B) χρησιμοποιώντας μόνο πύλες NAND (το πολύ 2).',
-  ins:['A','B'], outs:['Y'], gates:['NAND'], max:2, f:(A,B)=>[A&&B], hint:'Μια NAND δίνει <span class="ov">A·B</span>. Αντιστρέψτε την με μια δεύτερη NAND που λειτουργεί σαν NOT.'},
+  ins:['A','B'], outs:['Y'], gates:['NAND'], max:2, f:(A,B)=>[A&&B], hint:'Μια NAND δίνει <span class="ov">A·B</span>. Αντιστρέψτε την με μια δεύτερη NAND που λειτουργεί σαν NOT. Συνάρτηση: Y = <span class="ov"><span class="ov">A·B</span></span>, γράφεται <code>((A·B)\')\'</code>.'},
  {id:'ornand', title:'OR μόνο με NAND', text:'Φτιάξτε μια OR (Y = A + B) χρησιμοποιώντας μόνο πύλες NAND (το πολύ 3).',
-  ins:['A','B'], outs:['Y'], gates:['NAND'], max:3, f:(A,B)=>[A||B], hint:'Αντιστρέψτε πρώτα το A και το B (μία NAND για το καθένα) και μετά βάλτε τα σε μια τρίτη NAND: <span class="ov"><span class="ov">A</span>·<span class="ov">B</span></span> = A + B.'},
+  ins:['A','B'], outs:['Y'], gates:['NAND'], max:3, f:(A,B)=>[A||B], hint:'Αντιστρέψτε πρώτα το A και το B (μία NAND για το καθένα, με τις δύο εισόδους της ενωμένες) και μετά βάλτε τα σε μια τρίτη NAND. Συνάρτηση: Y = <span class="ov"><span class="ov">A·A</span>·<span class="ov">B·B</span></span> = A + B, γράφεται <code>((A·A)\'·(B·B)\')\'</code>.'},
  {id:'xor', title:'XOR με AND, OR, NOT', text:'Φτιάξτε την πύλη XOR (Y = A ⊕ B) χωρίς να χρησιμοποιήσετε έτοιμη XOR.',
   ins:['A','B'], outs:['Y'], gates:['AND','OR','NOT'], f:(A,B)=>[A!==B], hint:'A ⊕ B = A·<span class="ov">B</span> + <span class="ov">A</span>·B: δύο NOT, δύο AND και μία OR.'},
  {id:'alarm', title:'Συναγερμός', text:'Ο συναγερμός Y χτυπά όταν είναι ενεργοποιημένος (A = 1) <b>και</b> ανοίξει η πόρτα (B = 1), <b>ή</b> όταν πατηθεί το κουμπί πανικού (C = 1).',
@@ -738,6 +763,8 @@ const CHC=[
   hint:'Δύο flip-flop T με κοινό CLK. Το Q0 αλλάζει σε κάθε μέτωπο: T0 = E. Το Q1 αλλάζει μόνο όταν Q0 = 1: T1 = E·Q0 (μία AND).'}
 ];
 CHB.forEach((c,i)=>c.n=i+1); CHC.forEach((c,i)=>c.n=i+1);
+// Β΄ missions: first the output function (written from the target truth table), then the circuit
+CHB.forEach(c=>{ if(c.seq) return; const g=(c.gates||[]).join(); if(g==='NAND'||g==='NOR') return; c.fxFirst=true; }); // NAND/NOR-only missions: straight to the circuit
 const rowOK=(ch,r)=>!ch||!ch.onehot||ch.ins.filter(l=>r.iv[l]===1).length<=1; // encoders: only one input at 1
 // ---- the mission lists everybody sees come from missions.json next to the page (uploaded by the teacher to GitHub):
 // {t:'idou-missions',v:1,B:[id or mission,…],C:[…],hidden:[ids]}. Built-in missions not mentioned (e.g. new ones) are added at the end.
@@ -780,7 +807,27 @@ function normMission(m){ try{
       return [o, Array.isArray(ex)&&ex.length===outs.length?ex.map(v=>v===0||v===1?v:null):null]; });
     c.parts=[...ALLGATES,...MEM]; }
   else return null;
+  c.qs=normQs(m.qs);
   return c; }catch(e){ return null; } }
+// questions of a teacher's mission: numeric (the teacher gives the value and an absolute tolerance) or multiple choice
+function normQs(a){ return (Array.isArray(a)?a:[]).filter(q=>q&&typeof q.q==='string'&&q.q.trim()&&(q.t==='num'?isFinite(q.val):q.t==='mc'?Array.isArray(q.opts)&&q.opts.length>=2&&Number.isInteger(q.a)&&q.a>=0&&q.a<Math.min(q.opts.length,6):false)).slice(0,20)
+  .map(q=>q.t==='num'?{t:'num',q:q.q.slice(0,400),val:+q.val,tol:Math.min(Math.max(+q.tol||0,0),1e6),unit:String(q.unit||'').slice(0,12)}:{t:'mc',q:q.q.slice(0,400),opts:q.opts.slice(0,6).map(o=>String(o).slice(0,200)),a:q.a}); }
+// ---- questions of a teacher's mission: shown on the card, checked with «Έλεγχος» together with the circuit
+let QCHK=null; const QRES={};
+const numIn=v=>{ const t=String(v??'').trim().replace(/\s/g,'').replace(',','.'); return t&&/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t)?parseFloat(t):NaN; };
+const fmtN=v=>String(+(+v).toPrecision(6)).replace('.',',');
+function qEval(c){ const res=c.qs.map((q,i)=>{ const a=ANS.q[i]; if(q.t==='mc') return a===q.a; const v=numIn(a); return isFinite(v)&&Math.abs(v-q.val)<=q.tol+1e-9*Math.max(1,Math.abs(q.val)); });
+  const empty=c.qs.filter((q,i)=>q.t==='mc'?ANS.q[i]===undefined:!String(ANS.q[i]??'').trim()).length, wrong=res.filter(x=>!x).length-empty;
+  const errs=[]; if(empty) errs.push(`✘ ${empty===1?'Μία ερώτηση δεν έχει':empty+' ερωτήσεις δεν έχουν'} απάντηση.`); if(wrong>0) errs.push(`✘ ${wrong===1?'Μία απάντηση είναι λάθος':wrong+' απαντήσεις είναι λάθος'} (σημειώνονται με ✘ στην εκφώνηση).`);
+  return {res,bad:res.some(x=>!x),errs}; }
+function qRender(c){ if(!c.qs||!c.qs.length) return; const R=QRES[c.id]||[], d=document.createElement('div'); d.className='cqs';
+  const mk=i=>R[i]===undefined?'':`<span class="qm ${R[i]?'ok':'no'}">${R[i]?'✔':'✘'}</span>`;
+  d.innerHTML='<b>Ερωτήσεις</b>'+c.qs.map((q,i)=>q.t==='num'?`<div class="cq"><b>${i+1}.</b> ${escH(q.q)}<input class="cqin" data-q="${i}" inputmode="decimal" autocomplete="off" value="${escH(ANS.q[i]??'')}">${escH(q.unit)}${mk(i)}</div>`
+    :`<div class="cq"><b>${i+1}.</b> ${escH(q.q)}${mk(i)}<br>${q.opts.map((o,j)=>`<button class="qopt${ANS.q[i]===j?' on':''}" data-mc="${i}:${j}">${escH(o)}</button>`).join('')}</div>`).join('');
+  $('chCard').appendChild(d);
+  d.querySelectorAll('.cqin').forEach(I=>{ I.oninput=()=>{ ANS.q[+I.dataset.q]=I.value; if(QRES[c.id]) delete QRES[c.id][+I.dataset.q]; saveAns(); }; I.onkeydown=ev=>{ if(ev.key==='Enter'){ ev.preventDefault(); $('checkBtn').click(); } }; });
+  d.querySelectorAll('[data-mc]').forEach(b=>b.onclick=()=>{ const [i,j]=b.dataset.mc.split(':').map(Number); ANS.q[i]=j; if(QRES[c.id]) delete QRES[c.id][i]; saveAns();
+    d.querySelectorAll(`[data-mc^="${i}:"]`).forEach(x=>x.classList.toggle('on',x===b)); const m=b.parentNode.querySelector('.qm'); if(m) m.remove(); }); }
 function saveCustom(){ store.set('gateBuilderCustom',JSON.stringify(CHU.map(c=>c.raw))); CHU.forEach((c,i)=>c.n=i+1); $('mChU').style.display=CHU.length?'':'none'; }
 function addCustom(raw){ const c=normMission(raw); if(!c) return -1; let k=CHU.findIndex(x=>x.id===c.id); if(k>=0) CHU[k]=c; else { CHU.push(c); k=CHU.length-1; } saveCustom(); return k; }
 
@@ -790,7 +837,7 @@ let comps=[], wires=[], nextId=1, sel=null; // sel: {type:'comp'|'wire', id}
 let msel=new Set(), clip=null, pasteN=0; // several selected parts (ids); the copied parts
 const byId=id=>comps.find(c=>c.id===id);
 function doneSet(){ try{ return new Set(JSON.parse(store.get('gateBuilderDone')||'[]')); }catch(e){ return new Set(); } }
-function markDone(id){ const s=doneSet(); s.add(id); store.set('gateBuilderDone',JSON.stringify([...s])); }
+function markDone(id){ if(QCHK&&QCHK.bad) return; const s=doneSet(); s.add(id); store.set('gateBuilderDone',JSON.stringify([...s])); }
 function storageKey(){ return mode==='free'?'gateBuilderFree':'gateBuilderCh_'+CH[chIdx].id; }
 let title='';
 // ---- time (transient) solution for capacitors and the 555: real time × speed, shown on a time-based scope
@@ -877,6 +924,9 @@ function enterMode(){
     if(!c.ins.concat(c.outs).every(l=>L.has(l))) defaultLayout();
     comps.forEach(x=>{ if(!x.fixed) return; const k=x.type==='IN'?c.ins.indexOf(x.label):c.outs.indexOf(x.label); if(k>=0) x.key='k'+k; }); // table order = mission order, also for older saved circuits
   }
+  { const top=$('chTop'), on=mode==='ch'&&!document.body.classList.contains('emission'); // the mission above the drawing area
+    if(on){ top.append($('chArea'),$('result')); } else if(top.contains($('chArea'))){ $('side').prepend($('chArea'),$('result')); }
+    top.classList.toggle('on',on); }
   tdSamples=[]; prevV={}; loadAns(); loadEX();
   tankInit();
   msel.clear(); if(typeof applySideW==='function') applySideW();
@@ -2016,7 +2066,13 @@ function renderTiming(){
     if(d) h+=`<path class="tdw" d="${d}"/>`; });
   h+='</svg>'; $('tdBox').innerHTML=h;
 }
-function renderTable(){
+function ttDecor(tb,nin){ // bold vertical line after the inputs, bold line under the row with the names
+  if(!tb||!(nin>0)) return; const R=[...tb.rows], c0=R[0]&&R[0].cells[0]; if(c0&&c0.classList.contains('grp')&&!c0.textContent.trim()) nin+=1; /* a step column first */ let last=-1; R.forEach((r,i)=>{ if([...r.cells].every(c=>c.tagName==='TH')) last=i; });
+  R.forEach((r,i)=>{ let col=0; r.classList.toggle('hdr',i===last); for(const c of r.cells){ c.classList.toggle('sep',col===nin&&nin>0); col+=c.colSpan||1; } }); }
+function decorAll(){ const t=$('tt'); ttDecor(t,+t.dataset.nin);
+  $('exBox').querySelectorAll('table.tt').forEach(tb=>{ const g=tb.querySelector('th.grp'); ttDecor(tb,g?g.colSpan:+t.dataset.nin); }); }
+function renderTable(){ renderTable0(); decorAll(); }
+function renderTable0(){
   const seq=mode==='free'&&isSeq();
   $('exBox').style.display='none'; // shown again below only for an exercise
   $('tdArea').style.display=seq?'':'none'; $('ttH').style.display=seq?'none':''; $('ttBox').style.display=seq?'none':''; $('exprs').style.display=seq?'none':'';
@@ -2030,7 +2086,7 @@ function renderTable(){
   if(mode==='free') $('ttH').innerHTML=`${exOn?'Άσκηση':'Πίνακας αληθείας'}<span class="exsw"><button data-x="auto" class="${exOn?'':'on'}" title="Ο πίνακας και η συνάρτηση γράφονται αυτόματα">Αυτόματα</button><button data-x="ex" class="${exOn?'on':''}" title="Ο μαθητής συμπληρώνει τον πίνακα, γράφει τη συνάρτηση και απλοποιεί με χάρτη Karnaugh">✎ Άσκηση</button></span>`;
   $('ttH').querySelectorAll('.exsw button').forEach(b=>b.onclick=()=>{ XM=b.dataset.x==='ex'; store.set('gateBuilderEx',XM?'ex':'auto'); exSig=''; renderTable(); });
   $('ttBox').style.display=exOn?'none':''; $('exprs').style.display=exOn?'none':''; $('exBox').style.display=exOn?'':'none';
-  const T=truthTable(), ch=ch0;
+  const T=truthTable(), ch=ch0; $('tt').dataset.nin=T.ins.length;
   if(exOn){ renderExercise(T); return; }
   const cur=T.ins.map(c=>c.val).join('');
   if(ch&&ch.exer){ $('ttBox').style.display='none'; $('exprs').style.display='none'; $('exBox').style.display=''; $('ttH').style.display='none'; renderExercise(T,ch); return; }
@@ -2038,26 +2094,29 @@ function renderTable(){
   const cell=v=>v===null||v===undefined?'<td class="o">?</td>':`<td class="o v${v}">${v}</td>`;
   let h='';
   if(!T.ins.length){ $('tt').innerHTML='<tr><td>Προσθέστε τουλάχιστον έναν διακόπτη.</td></tr>'; $('exprs').innerHTML=''; return; }
+  if(ch&&ch.fxFirst){ renderStepsTable(ch,T,cur); renderMFx(ch); return; }
   if(ch&&(ch.outs.length>4||ch.ins.length+2*ch.outs.length>12)){ // many outputs: the target and the circuit as one string each (D0 … D7)
     const bits=(a,t)=>a.map((v,k)=>{ const x=v===null||v===undefined?'?':v; return t&&t[k]!==v?`<span style="color:var(--bad);text-decoration:underline">${x}</span>`:x; }).join('');
-    h=`<tr><th class="grp" colspan="${T.ins.length}">Είσοδοι</th><th class="grp">Στόχος</th><th class="grp">Κύκλωμα</th><th class="grp"></th></tr>`;
-    h+=`<tr>${T.ins.map(c=>`<th>${c.label}</th>`).join('')}<th>${ch.outs[0]} … ${ch.outs[ch.outs.length-1]}</th><th>${ch.outs[0]} … ${ch.outs[ch.outs.length-1]}</th><th>✓</th></tr>`;
+    h=`<tr><th class="grp" colspan="${T.ins.length}">Είσοδοι</th><th class="grp">Έξοδοι</th><th class="grp"></th></tr>`;
+    h+=`<tr>${T.ins.map(c=>`<th>${c.label}</th>`).join('')}<th>${ch.outs[0]} … ${ch.outs[ch.outs.length-1]}</th><th>✓</th></tr>`;
     T.rows.forEach((r,ri)=>{ if(!rowOK(ch,r)) return; const tgt=ch.f(...ch.ins.map(l=>r.iv[l]===1)).map(x=>x?1:0);
       const mine=ch.outs.map(l=>{ const k=T.outs.findIndex(o=>o.label===l); return k<0?null:r.ov[k]; }), ok=tgt.every((t,k)=>t===mine[k]);
-      h+=`<tr data-row="${ri}" class="${T.ins.map(c=>r.iv[c.label]).join('')===cur?'cur':''}">${T.ins.map(c=>`<td>${r.iv[c.label]}</td>`).join('')}<td class="o" style="font-family:Consolas,monospace;letter-spacing:2px">${bits(tgt)}</td><td class="o" style="font-family:Consolas,monospace;letter-spacing:2px">${bits(mine,tgt)}</td><td class="${ok?'okc':'badc'}">${ok?'✓':'✗'}</td></tr>`; });
+      h+=`<tr data-row="${ri}" class="${T.ins.map(c=>r.iv[c.label]).join('')===cur?'cur':''}">${T.ins.map(c=>`<td>${r.iv[c.label]}</td>`).join('')}<td class="o" style="font-family:Consolas,monospace;letter-spacing:2px">${bits(mine)}</td><td class="${ok?'okc':'badc'}">${ok?'✓':'✗'}</td></tr>`; });
   } else if(ch){
-    h=`<tr><th class="grp" colspan="${T.ins.length}">Είσοδοι</th><th class="grp" colspan="${ch.outs.length}">Στόχος</th><th class="grp" colspan="${T.outs.length}">Κύκλωμα</th><th class="grp"></th></tr>`;
-    h+=`<tr>${T.ins.map(c=>`<th>${c.label}</th>`).join('')}${ch.outs.map(l=>`<th>${l}</th>`).join('')}${T.outs.map(c=>`<th>${c.label}</th>`).join('')}<th>✓</th></tr>`;
+    h=`<tr><th class="grp" colspan="${T.ins.length}">Είσοδοι</th><th class="grp" colspan="${ch.outs.length}">Έξοδοι</th><th class="grp"></th></tr>`;
+    h+=`<tr>${T.ins.map(c=>`<th>${c.label}</th>`).join('')}${ch.outs.map(l=>`<th>${l}</th>`).join('')}<th>✓</th></tr>`;
     T.rows.forEach((r,ri)=>{ if(!rowOK(ch,r)) return; const tgt=ch.f(...ch.ins.map(l=>r.iv[l]===1)).map(x=>x?1:0);
       const mine=ch.outs.map(l=>{ const k=T.outs.findIndex(o=>o.label===l); return k<0?null:r.ov[k]; });
       const ok=tgt.every((t,k)=>t===mine[k]);
-      h+=`<tr data-row="${ri}" class="${T.ins.map(c=>r.iv[c.label]).join('')===cur?'cur':''}">${T.ins.map(c=>`<td>${r.iv[c.label]}</td>`).join('')}${tgt.map(cell).join('')}${mine.map(cell).join('')}<td class="${ok?'okc':'badc'}">${ok?'✓':'✗'}</td></tr>`; });
+      h+=`<tr data-row="${ri}" class="${T.ins.map(c=>r.iv[c.label]).join('')===cur?'cur':''}">${T.ins.map(c=>`<td>${r.iv[c.label]}</td>`).join('')}${mine.map(cell).join('')}<td class="${ok?'okc':'badc'}">${ok?'✓':'✗'}</td></tr>`; });
   } else {
     h=`<tr>${T.ins.map(c=>`<th>${c.label}</th>`).join('')}${T.outs.map(c=>`<th style="color:var(--accent)">${c.label}</th>`).join('')}</tr>`;
     T.rows.forEach((r,ri)=>{ h+=`<tr data-row="${ri}" class="${T.ins.map(c=>r.iv[c.label]).join('')===cur?'cur':''}">${T.ins.map(c=>`<td>${r.iv[c.label]}</td>`).join('')}${r.ov.map(cell).join('')}</tr>`; });
   }
   $('tt').innerHTML=h; $('tt').classList.remove('wide');
   $('tt').querySelectorAll('tr[data-row]').forEach(tr=>tr.onclick=()=>{ const r=T.rows[+tr.dataset.row]; T.ins.forEach(c=>c.val=r.iv[c.label]); redraw(); });
+  if(ch&&ch.fxFirst){ renderMFx(ch); return; }
+  $('exprs').dataset.sig='';
   // expressions
   const src=srcMap(); let e='';
   if(EMB&&EMB.fxT&&!T.cycle&&T.outs.some(o=>EMB.fxT[o.label])){ const ins=T.ins.map(c=>c.label); // the expression written by the teacher
@@ -2079,10 +2138,85 @@ function renderTable(){
 let XM=store.get('gateBuilderEx')!=='auto', exSig='';
 let EX={tt:{},ex:{},km:{},tab:'tt',kout:null}, EXT={sel:[],msg:{}};
 try{ const e=JSON.parse(store.get('gateBuilderExAns')||'null'); if(e&&typeof e==='object') EX={tt:e.tt||{},ex:e.ex||{},km:e.km||{},tab:e.tab||'tt',kout:e.kout||null}; }catch(e){}
-const exKey=()=>mode==='ch'&&CH[chIdx]&&CH[chIdx].exer?'gateBuilderAns_'+CH[chIdx].id:'gateBuilderExAns';
+const exKey=()=>mode==='ch'&&CH[chIdx]&&(CH[chIdx].exer||CH[chIdx].fxFirst)?'gateBuilderAns_'+CH[chIdx].id:'gateBuilderExAns';
 const saveEX=()=>store.set(exKey(),JSON.stringify(EX));
+// written only with NAND: every NOT stands over a product (a NAND) or over another NAND used as NOT; no bare A'
+const nandForm=x=>x.o==='v'||(x.o==='not'&&(x.a.o==='and'&&x.a.a.every(nandForm)||x.a.o==='not'&&nandForm(x.a)));
+const norForm=x=>x.o==='v'||(x.o==='not'&&(x.a.o==='or'&&x.a.a.every(norForm)||x.a.o==='not'&&norForm(x.a)));
+// ① the output function of a mission, before the circuit: inputs, keypad, check; the gates appear when it is right
+// Β΄ missions in four steps: ① the truth table predicted from the statement, ② the output function, ③ the circuit,
+// ④ verification: every combination tried on the circuit must agree with the prediction
+const circSig=()=>JSON.stringify([comps.filter(c=>!c.fixed).map(c=>[c.id,c.type,c.n||0]),wires.map(w=>[w.from,w.fp||0,w.to,w.pin])]);
+function stRows(ch){ const n=ch.ins.length, R=[]; for(let m=0;m<(1<<n);m++){ const iv={}; ch.ins.forEach((l,j)=>iv[l]=(m>>(n-1-j))&1); if(rowOK(ch,{iv})) R.push({m,iv,t:ch.f(...ch.ins.map(l=>iv[l]===1)).map(x=>x?1:0)}); } return R; }
+function stState(ch){ const R=stRows(ch), seen=EX.seen||{}; const tested=R.filter(r=>seen[r.m]!==undefined).length;
+  const agree=R.every(r=>seen[r.m]===undefined||seen[r.m]===(EX.tt[r.m]||'')); return {R,tested,agree,all:tested===R.length}; }
+function renderStepsTable(ch,T,cur){
+  const outs=ch.outs, rowIdx=r=>ch.ins.reduce((a,l)=>a*2+(r.iv[l]?1:0),0), no=outs.length;
+  const sg=circSig(); if(EX.csig!==sg){ EX.csig=sg; EX.seen={}; saveEX(); } EX.seen=EX.seen||{};
+  const rc=T.rows.find(r=>T.ins.map(c=>r.iv[c.label]).join('')===cur); // ④ the combination set now on the switches is recorded
+  if(rc&&EX.fxok&&rowOK(ch,rc)){ const mine=outs.map(l=>{ const k=T.outs.findIndex(o=>o.label===l); return k<0?null:rc.ov[k]; });
+    if(mine.every(v=>v===0||v===1)){ const m=rowIdx(rc), x=mine.join(''); if(EX.seen[m]!==x){ EX.seen[m]=x; saveEX(); } } }
+  const compact=no>1&&ch.ins.length+2*no+1>9, wr=EXT.msg.ttw||[];
+  let h=`<tr><th class="grp" colspan="${ch.ins.length}">Είσοδοι</th><th class="grp" colspan="${compact?1:no}" title="Συμπληρώστε με βάση την εκφώνηση">① Πρόβλεψη ✎</th><th class="grp sep2" colspan="${compact?1:no}" title="Γράφεται όταν δοκιμάζετε το κύκλωμα">④ Κύκλωμα</th><th class="grp"></th></tr>`;
+  h+=`<tr>${ch.ins.map(l=>`<th>${escH(l)}</th>`).join('')}${compact?`<th>${escH(outs.join(' '))}</th><th class="sep2">${escH(outs.join(' '))}</th>`:outs.map(l=>`<th>${escH(l)}</th>`).join('')+outs.map((l,k)=>`<th${k?'':' class="sep2"'}>${escH(l)}</th>`).join('')}<th>✓</th></tr>`;
+  T.rows.forEach((r,ri)=>{ if(!rowOK(ch,r)) return; const m=rowIdx(r), p=EX.tt[m]||'', sv=EX.seen[m];
+    const ok=sv!==undefined&&p.length===no&&!p.includes(' ')?(sv===p?'okc':'badc'):'';
+    h+=`<tr data-row="${ri}" class="${T.ins.map(c=>r.iv[c.label]).join('')===cur?'cur':''}">${ch.ins.map(l=>`<td>${r.iv[l]}</td>`).join('')}`;
+    if(compact) h+=`<td class="o ans${wr.some(x=>x.startsWith(m+':'))?' wrongc':''}"><input class="pbits" data-pm="${m}" maxlength="${no}" value="${escH(p.trim())}" placeholder="${'·'.repeat(no)}" spellcheck="false" autocomplete="off"></td><td class="o sep2" style="font-family:Consolas,monospace;letter-spacing:2px">${sv??''}</td>`;
+    else h+=outs.map((l,k)=>{ const v=p[k]; return `<td class="o ans${v==='0'||v==='1'?' v'+v:''}${wr.includes(m+':'+k)?' wrongc':''}" data-ans="${m}:${k}" title="Κλικ: 0 → 1 → κενό">${v==='0'||v==='1'?v:'&nbsp;'}</td>`; }).join('')
+      +outs.map((l,k)=>{ const v=sv===undefined?'':sv[k]; return `<td class="o${k?'':' sep2'}${v?' v'+v:''}">${v}</td>`; }).join('');
+    h+=`<td class="${ok}">${ok==='okc'?'✓':ok==='badc'?'✗':''}</td></tr>`; });
+  $('tt').innerHTML=h; $('tt').classList.remove('wide');
+  $('tt').querySelectorAll('tr[data-row]').forEach(tr=>tr.onclick=()=>{ const r=T.rows[+tr.dataset.row]; T.ins.forEach(c=>c.val=r.iv[c.label]); redraw(); });
+  const edited=()=>{ EX.ttok=false; delete EXT.msg.stt; delete EXT.msg.ttw; saveEX(); };
+  $('tt').querySelectorAll('td[data-ans]').forEach(td=>td.onclick=ev=>{ ev.stopPropagation(); const [m,k]=td.dataset.ans.split(':').map(Number);
+    const a=(EX.tt[m]||' '.repeat(no)).padEnd(no,' ').split(''); a[k]=a[k]==='0'?'1':a[k]==='1'?' ':'0'; EX.tt[m]=a.join(''); edited(); renderTable(); });
+  $('tt').querySelectorAll('input.pbits').forEach(inp=>{ inp.onclick=ev=>ev.stopPropagation();
+    inp.oninput=()=>{ const v=inp.value.replace(/[^01]/g,'').slice(0,no); if(v!==inp.value) inp.value=v; EX.tt[+inp.dataset.pm]=v.padEnd(no,' '); edited(); }; inp.onchange=()=>renderTable(); });
+}
+function renderMFx(ch){ const E=$('exprs'), S=stState(ch), M1=EXT.msg.stt, M=EXT.msg.mfx;
+  const sig=[ch.id,EX.ttok,EX.fxok,S.tested,S.agree,M1?M1.join('|'):'',M?M.join('|'):''].join('#');
+  if(E.dataset.sig===sig&&E.querySelector('.mfx')) return; E.dataset.sig=sig;
+  const st=[!!EX.ttok,!!EX.fxok,!!EX.fxok&&S.tested>0,S.all&&S.agree&&!!EX.fxok], cur=st.indexOf(false), nm=['Πίνακας','Συνάρτηση','Κύκλωμα','Επαλήθευση'];
+  let h='<div class="mfx">';
+  if(!EX.ttok){ h+=`<div class="note" style="line-height:1.3;margin:2px 0 3px"><b>① Πίνακας:</b> με βάση την εκφώνηση συμπληρώστε τη στήλη «Πρόβλεψη» (κλικ στο κελί: 0 → 1 → κενό${ch.outs.length>1&&ch.ins.length+2*ch.outs.length+1>9?'· εδώ γράψτε τα bit των εξόδων με τη σειρά '+escH(ch.outs.join(' ')):''}).</div>
+      <div class="exbar"><button class="primary" data-act="sttcheck">✔ Έλεγχος πίνακα</button></div>${M1?`<div class="exmsg ${M1[0]}">${M1[1]}</div>`:''}</div>`;
+    E.innerHTML=h; bindSt(ch,E); return; }
+  const ex=ch.nand?' <b>μόνο με NAND</b>':ch.nor?' <b>μόνο με NOR</b>':'';
+  h+=`<div class="mfxh">② Συνάρτηση εξόδου ${EX.fxok?'<span style="color:var(--ok,#2e9d4a)">✔</span>':''}</div>`;
+  if(!EX.fxok) h+=`<div class="note" style="line-height:1.3;margin:0 0 3px">Από τον πίνακα που συμπληρώσατε γράψτε τη συνάρτηση ${ch.outs.length>1?'κάθε εξόδου':'εξόδου'}${ex} (π.χ. άθροισμα των γραμμών με 1, ή απλούστερη μορφή). Όταν είναι σωστή, εμφανίζονται οι πύλες για το κύκλωμα.</div>`;
+  ch.outs.forEach(o=>{ h+=`<div class="fxrow"><b>${escH(o)}</b> = <input type="text" class="fxin" data-out="${escH(o)}" spellcheck="false" autocomplete="off"><div class="fxprev"></div></div>`; });
+  if(!EX.fxok) h+=keysHTML(ch.ins)+`<div class="exbar"><button class="primary" data-act="mfxcheck">✔ Έλεγχος συνάρτησης</button></div>`;
+  if(M) h+=`<div class="exmsg ${M[0]}">${M[1]}</div>`;
+  if(EX.fxok){ h+=`<div class="mfxh" style="margin-top:6px">③ Κύκλωμα → ④ Επαλήθευση</div>`;
+    h+=S.all&&S.agree?'<div class="exmsg ok">✔ Δοκιμάσατε όλους τους συνδυασμούς και το κύκλωμα συμφωνεί με την πρόβλεψή σας. Πατήστε «✔ Έλεγχος».</div>'
+      :!S.agree?'<div class="exmsg bad">✗ Σε κάποια γραμμή το κύκλωμα δίνει άλλο αποτέλεσμα από την πρόβλεψη: ελέγξτε το κύκλωμα.</div>'
+      :`<div class="note" style="line-height:1.3">Σχεδιάστε το κύκλωμα με τις πύλες της παλέτας. Μετά δοκιμάστε <b>όλους τους συνδυασμούς</b> με τους διακόπτες (ή κλικ σε κάθε γραμμή του πίνακα): η στήλη «Κύκλωμα» συμπληρώνεται μόνη της. Δοκιμάστηκαν ${S.tested} από ${S.R.length}.</div>`; }
+  E.innerHTML=h+'</div>'; bindSt(ch,E);
+  if(EX.fxok) E.querySelectorAll('.fxin').forEach(x=>x.readOnly=true);
+}
+function bindSt(ch,E){
+  const b1=E.querySelector('[data-act="sttcheck"]'); if(b1) b1.onclick=()=>{ const R=stRows(ch), no=ch.outs.length, w=[]; let empty=0;
+    R.forEach(r=>{ const p=(EX.tt[r.m]||'').padEnd(no,' '); r.t.forEach((t,k)=>{ if(p[k]===' ') empty++; else if(p[k]!==String(t)) w.push(r.m+':'+k); }); });
+    if(empty){ EXT.msg.stt=['bad',`✘ Συμπληρώστε όλα τα κελιά της πρόβλεψης (λείπουν ${empty}).`]; EXT.msg.ttw=[]; }
+    else if(w.length){ EXT.msg.stt=['bad',`✘ ${w.length} ${w.length===1?'κελί δεν συμφωνεί':'κελιά δεν συμφωνούν'} με την εκφώνηση (σημειώνονται). Ξαναδιαβάστε την εκφώνηση.`]; EXT.msg.ttw=w; }
+    else { EX.ttok=true; delete EXT.msg.ttw; EXT.msg.stt=null; EXT.msg.mfx=['ok','🎉 Σωστός πίνακας! ② Γράψτε τώρα τη συνάρτηση εξόδου.']; }
+    saveEX(); renderTable(); };
+  if(!E.querySelector('.fxin')) return;
+  fxBind(E,ch.ins,o=>EX.ex[o],(o,v)=>{ EX.ex[o]=v; saveEX(); });
+  const b2=E.querySelector('[data-act="mfxcheck"]'); if(b2) b2.onclick=()=>{ const n=ch.ins.length, errs=[];
+    ch.outs.forEach((o,k)=>{ const v=EX.ex[o]||''; if(!v.trim()){ errs.push(`Γράψτε τη συνάρτηση ${ch.outs.length>1?'του '+escH(o):'εξόδου'}.`); return; }
+      const p=parseExpr(v,ch.ins); if(p.err){ errs.push(`${escH(o)}: ${escH(p.err)}`); return; }
+      const bad=stRows(ch).filter(r=>evalAst(p.ast,r.iv)!==r.t[k]).length;
+      if(bad) errs.push(`Η συνάρτηση ${ch.outs.length>1?'του '+escH(o)+' ':''}δεν συμφωνεί με τον πίνακα σε ${bad} ${bad===1?'συνδυασμό':'συνδυασμούς'} των εισόδων.`);
+      else if(ch.nand&&!nandForm(p.ast)) errs.push(NANDMSG(o)); });
+    if(!errs.length){ EX.fxok=true; saveEX(); buildPalette(); }
+    EXT.msg.mfx=errs.length?['bad','✘ '+errs.join('<br>✘ ')]:['ok','🎉 Σωστή συνάρτηση! ③ Σχεδιάστε τώρα το κύκλωμα: οι πύλες εμφανίστηκαν στην παλέτα.']; renderTable(); };
+}
+const NANDMSG=o=>`Η συνάρτηση του ${escH(o)} δίνει σωστό πίνακα, αλλά πρέπει να γράφεται <b>μόνο με NAND</b>: κάθε άρνηση πάνω από γινόμενο, π.χ. <span class="ov">A</span> = <code>(A·A)'</code>, <span class="ov">A·B</span> = <code>(A·B)'</code>.`;
 function loadEX(){ EX={tt:{},ex:{},km:{},tab:null,kout:null}; EXT={sel:[],msg:{}}; exSig='';
-  try{ const e=JSON.parse(store.get(exKey())||'null'); if(e&&typeof e==='object') EX={tt:e.tt||{},ex:e.ex||{},km:e.km||{},tab:e.tab||null,kout:e.kout||null}; }catch(e){} }
+  try{ const e=JSON.parse(store.get(exKey())||'null'); if(e&&typeof e==='object') EX={tt:e.tt||{},ex:e.ex||{},km:e.km||{},tab:e.tab||null,kout:e.kout||null,fxok:!!e.fxok,ttok:!!e.ttok,seen:e.seen&&typeof e.seen==='object'?e.seen:{},csig:e.csig||''}; }catch(e){}
+  if(mode==='ch'&&CH[chIdx]&&CH[chIdx].fxFirst&&!EX.tab) EX.tab='fx'; }
 const GRAY=[0,1,3,2];
 function kLayout(n){ // rows/cols of the map: minterm index of cell (r,c); variables in the order of the inputs (first = most significant)
   if(n===2) return {R:2,C:2,m:(r,c)=>r*2+c,rv:[0],cv:[1],rl:['0','1'],cl:['0','1']};
@@ -2226,8 +2360,10 @@ function renderExercise(T,ms){
     outs.forEach((o,k)=>{ const v=EX.ex[o]||''; if(!v.trim()){ errs.push(`Γράψτε τη συνάρτηση του ${escH(o)}.`); return; } const p=parseExpr(v,ins); if(p.err){ errs.push(`${escH(o)}: ${escH(p.err)}`); return; }
       const bad=T.rows.filter(r=>{ const iv={}; ins.forEach(l=>iv[l]=r.iv[l]); return evalAst(p.ast,iv)!==truth(rowIdx(r),k); }).length;
       if(!bad&&ms&&ms.canon&&!isCanonSOP(p.ast,ins)) errs.push(`Η συνάρτηση του ${escH(o)} είναι σωστή, αλλά πρέπει να γραφτεί ως <b>άθροισμα ελάχιστων όρων</b>: κάθε όρος περιέχει όλες τις μεταβλητές (${ins.join(', ')}), π.χ. ${ins.map((l,j)=>j%2?l:'¬'+l).join('·')}.`);
+      if(!bad&&ms&&ms.nand&&!nandForm(p.ast)) errs.push(NANDMSG(o));
       if(bad) errs.push(`Η συνάρτηση του ${escH(o)} διαφέρει ${ms?'από τον πίνακα αληθείας':'από το κύκλωμα'} σε ${bad} ${bad===1?'συνδυασμό':'συνδυασμούς'} των εισόδων.`); });
-    EXT.msg.fx=errs.length?['bad','✘ '+errs.join('<br>✘ ')]:['ok',`🎉 Σωστή συνάρτηση εξόδου!${aK?` Συνεχίστε στο ${kN} Karnaugh για να την απλοποιήσετε.`:''}`]; exSig=''; renderTable(); });
+    const first=ms&&ms.fxFirst&&!errs.length&&!EX.fxok; if(ms&&ms.fxFirst&&!errs.length){ EX.fxok=true; saveEX(); buildPalette(); }
+    EXT.msg.fx=errs.length?['bad','✘ '+errs.join('<br>✘ ')]:['ok',`🎉 Σωστή συνάρτηση εξόδου!${ms&&ms.fxFirst?' Τώρα σχεδιάστε το κύκλωμα που αντιστοιχεί σε αυτήν'+(first?': οι πύλες εμφανίστηκαν στην παλέτα.':'.'):''}${aK?` Συνεχίστε στο ${kN} Karnaugh για να την απλοποιήσετε.`:''}`]; exSig=''; renderTable(); });
   if(EX.tab==='km'&&n>=2){ const o=outs.includes(EX.kout)?EX.kout:outs[0], k=outs.indexOf(o), K=EX.km[o];
     B.querySelectorAll('[data-kout]').forEach(b=>b.onclick=()=>{ EX.kout=b.dataset.kout; EXT.sel=[]; delete EXT.msg.km; delete EXT.msg.kmw; delete EXT.msg.kg; saveEX(); renderTable(); });
     B.querySelectorAll('td[data-km]').forEach(td=>td.onclick=()=>{ const m=+td.dataset.km;
@@ -2305,9 +2441,10 @@ function buildPalette(){
     h+=`<div class="pi" data-type="NODE" title="Σημείο σύνδεσης έως 4 αγωγών">${iconSVG('NODE')}<span>Κόμβος</span></div>`;
     h+='<div class="ph">Είσοδος / έξοδος</div>'+`<div class="pirow"><div class="pi" data-type="IN">${iconSVG('IN')}<span>Διακ.</span></div><div class="pi" data-type="OUT">${iconSVG('OUT')}<span>LED</span></div></div>`;
   } else {
-    const allowed=CH[chIdx].parts||CH[chIdx].gates, gs=ALLGATES.filter(t=>allowed.includes(t)), ms=MEM.filter(t=>allowed.includes(t));
+    const allowed=CH[chIdx].fxFirst&&!EX.fxok?[]:CH[chIdx].parts||CH[chIdx].gates, gs=ALLGATES.filter(t=>allowed.includes(t)), ms=MEM.filter(t=>allowed.includes(t));
     h=gs.length?'<div class="ph">Πύλες</div>':''; gs.forEach(t=>h+=`<div class="pi" data-type="${t}">${iconSVG(t)}<span>${t}</span></div>`);
     if(ms.length){ h+='<div class="ph">Μνήμη</div>'; ms.forEach(t=>h+=`<div class="pi mem" data-type="${t}" title="${MEMTITLE[t]}">${iconSVG(t)}<span>${MEMNAME[t]}</span></div>`); }
+    if(CH[chIdx].fxFirst&&!EX.fxok){ p.innerHTML='<div class="ph">Πύλες</div><div class="note" style="line-height:1.35;padding:4px 2px">✎ <b>Πρώτα πίνακας και συνάρτηση.</b> Πρώτα ① συμπληρώστε δεξιά τον πίνακα (πρόβλεψη) και ② γράψτε τη συνάρτηση εξόδου. Μόλις είναι σωστή, εδώ εμφανίζονται οι πύλες.</div>'; return; }
     h+=`<div class="pi" data-type="NODE" title="Σημείο σύνδεσης έως 4 αγωγών">${iconSVG('NODE')}<span>Κόμβος</span></div>`;
     h+=`<div class="ph" style="font-weight:normal;margin-top:6px">Μόνο ${CH[chIdx].parts?'τα εξαρτήματα':'οι πύλες'} της αποστολής${CH[chIdx].max?`<br>(το πολύ ${CH[chIdx].max} πύλες)`:''}</div>`;
   }
@@ -2685,7 +2822,7 @@ $('fileIn').onchange=()=>{ const f=$('fileIn').files[0]; if(!f) return; const r=
     if(d.mode==='ch'&&d.ch){ const g=CHB.some(c=>c.id===d.ch)?'B':CHC.some(c=>c.id===d.ch)?'C':CHU.some(c=>c.id===d.ch)?'U':null;
       if(g){ setGrade(g); mode='ch'; chIdx=CH.findIndex(c=>c.id===d.ch); } else mode='free'; } else mode='free';
     enterMode(); if(!load(r.result)) flash('Το αρχείο δεν είναι κύκλωμα αυτής της εφαρμογής.');
-    if(d.ans&&mode==='ch'&&CH[chIdx].custom){ ANS={tt:d.ans.tt||{},ex:d.ans.ex||{}}; saveAns(); } fitZoom(); redraw(); };
+    if(d.ans&&mode==='ch'&&CH[chIdx].custom){ ANS={tt:d.ans.tt||{},ex:d.ans.ex||{},q:d.ans.q&&typeof d.ans.q==='object'?d.ans.q:{}}; saveAns(); renderChCard(); } fitZoom(); redraw(); };
   r.readAsText(f); $('fileIn').value=''; };
 
 // ---------------- sequential missions: step-by-step test ----------------
@@ -2728,7 +2865,7 @@ function checkExer(){ // what the mission asks: truth table, function, Karnaugh,
   if(c.askE) c.outs.forEach((o,k)=>{ const v=EX.ex[o]||'', p=v.trim()?parseExpr(v,ins):null, what=c.canon?'ως άθροισμα ελάχιστων όρων':'';
     if(!p){ res.push(`✘ Δεν γράψατε τη συνάρτηση${nm(o)}${what?' '+what:''}.`); return; } if(p.err){ res.push(`✘ Συνάρτηση${nm(o)}: ${escH(p.err)}`); return; }
     const eq=[...Array(N).keys()].every(m=>{ const iv={}; ins.forEach((l,j)=>iv[l]=(m>>(n-1-j))&1); return evalAst(p.ast,iv)===tgt(m,k); });
-    if(!eq) res.push(`✘ Η συνάρτηση${nm(o)} δεν δίνει τον σωστό πίνακα αληθείας.`); else if(c.canon&&!isCanonSOP(p.ast,ins)) res.push(`✘ Η συνάρτηση${nm(o)} είναι σωστή, αλλά δεν είναι γραμμένη ως άθροισμα ελάχιστων όρων.`);
+    if(!eq) res.push(`✘ Η συνάρτηση${nm(o)} δεν δίνει τον σωστό πίνακα αληθείας.`); else if(c.nand&&!nandForm(p.ast)) res.push(`✘ Η συνάρτηση${nm(o)} είναι σωστή, αλλά δεν είναι γραμμένη μόνο με NAND.`); else if(c.canon&&!isCanonSOP(p.ast,ins)) res.push(`✘ Η συνάρτηση${nm(o)} είναι σωστή, αλλά δεν είναι γραμμένη ως άθροισμα ελάχιστων όρων.`);
     else res.push(`✔ Συνάρτηση εξόδου${nm(o)}${c.canon?' (άθροισμα ελάχιστων όρων)':''}`); });
   if(c.askK) c.outs.forEach((o,k)=>{ const K=EX.km[o], on=[...Array(N).keys()].filter(m=>tgt(m,k));
     if(!K||!K.ok){ res.push(`✘ Ο χάρτης Karnaugh${nm(o)} δεν έχει ελεγχθεί ακόμα (Χάρτης Karnaugh → «Έλεγχος χάρτη»).`); return; }
@@ -2770,10 +2907,23 @@ function checkSeq(){
 // ---------------- teacher: a new mission from the circuit on the canvas ----------------
 // The teacher's circuit is the solution: the truth table (combinational) or a recorded step-by-step test
 // (sequential: every change of the switches is one step) becomes the target. Shared as a link or a file.
-let REC=null, MK={title:'',text:'',hint:'',give:'tt',ask:{fx:1},fx:{}};
-let ANS={tt:{},ex:{}};
+let REC=null, MK={title:'',text:'',hint:'',give:'tt',ask:{fx:1},fx:{},qs:[]};
+try{ const q=JSON.parse(store.get('gateBuilderMKqs')||'null'); if(Array.isArray(q)) MK.qs=normQs(q); }catch(e){}
+let MKF={q:'',val:'',tol:'0',unit:'',mq:'',mo:''};
+const mkSaveQ=()=>store.set('gateBuilderMKqs',JSON.stringify(MK.qs));
+// ready questions from the teacher's circuit (the value comes from its truth table)
+function qTemplates(){ if(isSeq()) return []; const T=truthTable(), ins=inputsSorted().map(c=>c.label), L=[];
+  if(T.rows.some(r=>r.ov.some(v=>v!==0&&v!==1))) return L;
+  T.outs.forEach((o,k)=>{ const n1=T.rows.filter(r=>r.ov[k]===1).length;
+    L.push({q:`Για πόσους συνδυασμούς των εισόδων ανάβει το LED ${o.label};`,val:n1});
+    L.push({q:`Για πόσους συνδυασμούς των εισόδων είναι σβηστό το LED ${o.label};`,val:T.rows.length-n1}); });
+  L.push({q:'Πόσες γραμμές έχει ο πίνακας αληθείας του κυκλώματος;',val:T.rows.length});
+  if(T.outs.length>=2&&T.outs.length<=8) L.push({q:`Όταν όλες οι είσοδοι (${ins.join(', ')}) είναι 1, ποιον δεκαδικό αριθμό σχηματίζουν οι έξοδοι ${T.outs.map(o=>o.label).join('')} (${T.outs[0].label} το MSB);`,
+    val:parseInt(T.rows.find(r=>ins.every(l=>r.iv[l]===1)).ov.join(''),2)});
+  return L; }
+let ANS={tt:{},ex:{},q:{}};
 const ansKey=()=>'gateBuilderAns_'+CH[chIdx].id;
-function loadAns(){ ANS={tt:{},ex:{}}; if(mode!=='ch'||!CH[chIdx].custom) return; try{ const a=JSON.parse(store.get(ansKey())||'null'); if(a&&typeof a==='object'){ ANS.tt=a.tt||{}; ANS.ex=a.ex||{}; } }catch(e){} }
+function loadAns(){ ANS={tt:{},ex:{},q:{}}; if(mode!=='ch'||!CH[chIdx].custom) return; try{ const a=JSON.parse(store.get(ansKey())||'null'); if(a&&typeof a==='object'){ ANS.tt=a.tt||{}; ANS.ex=a.ex||{}; ANS.q=a.q&&typeof a.q==='object'?a.q:{}; } }catch(e){} }
 function saveAns(){ if(mode==='ch'&&CH[chIdx].custom) store.set(ansKey(),JSON.stringify(ANS)); }
 // the student's own truth table and functions (custom missions α, β, γ)
 function renderCustomTable(ch,T,cur){
@@ -2831,6 +2981,7 @@ function mkProblems(){ const P=[], ins=comps.filter(c=>c.type==='IN'), outs=comp
 function mkBuild(){ // returns the mission object (raw) or null
   const ins=inputsSorted().map(c=>c.label), outs=outputsSorted().map(c=>c.label);
   const base={t:'idou-mission',v:1,id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:MK.title.trim()||title||'Αποστολή',text:MK.text.trim(),hint:MK.hint.trim(),ins,outs};
+  if(MK.qs.length) base.qs=JSON.parse(JSON.stringify(MK.qs));
   if(comps.some(c=>MULTI.includes(c.type)&&(c.n||2)>2)) base.multi=true;
   if(!isSeq()){ const T=truthTable(); if(T.rows.some(r=>r.ov.some(v=>v!==0&&v!==1))) return {err:'Ο πίνακας αληθείας έχει «?»: συνδέστε όλες τις εισόδους των πυλών και όλα τα LED.'};
     // rows in binary order of the inputs as listed
@@ -2869,12 +3020,40 @@ function mkRender(msg){ const B=$('mkBody'), P=mkProblems(), seq=isSeq(), ins=in
         outputsSorted().map(o=>`<div class="fxrow"><b>${escH(o.label)}</b> = <input type="text" class="fxin mkfx" data-out="${escH(o.label)}" spellcheck="false" value="${escH(MK.fx[o.label]||'')}"><div class="fxprev"></div></div>`).join(''); } }
   else h+=`Το κύκλωμα έχει μνήμη, άρα ο στόχος είναι μια <b>δοκιμή βήμα-βήμα</b>. Πατήστε «Καταγραφή», αλλάξτε τους διακόπτες με τη σειρά που θέλετε (κάθε αλλαγή = ένα βήμα) και πατήστε «Τέλος». Η δοκιμή ξεκινά με όλους τους διακόπτες και τα flip-flop στο 0.<br>
       <b>${REC&&REC.steps.length>1?`Καταγράφηκαν ${REC.steps.length} βήματα.`:'Δεν έχει καταγραφεί δοκιμή.'}</b> <button id="mkRec">⏺ ${REC&&REC.steps.length>1?'Νέα καταγραφή':'Καταγραφή δοκιμής'}</button></div>`;
+  // questions (numeric and multiple choice)
+  h+=`<label>Ερωτήσεις (${MK.qs.length}) <span class="small" style="font-weight:normal">— προαιρετικά· ο μαθητής απαντά στην κάρτα της αποστολής και ελέγχονται μαζί με το κύκλωμα</span></label>`+(MK.qs.length?MK.qs.map((q,i)=>`<div class="qrow"><span class="t"><b>${i+1}.</b> ${escH(q.q)} <span class="small">→ ${q.t==='num'?`${fmtN(q.val)}${q.unit?' '+escH(q.unit):''}${q.tol?` (±${fmtN(q.tol)})`:''}`:q.opts.map((o,j)=>j===q.a?`<b>${escH(o)}</b>`:escH(o)).join(' · ')}</span></span>
+    <button data-qup="${i}" title="Πάνω"${i?'':' disabled'}>↑</button><button data-qdel="${i}" title="Διαγραφή">✕</button></div>`).join(''):'<div class="small">Καμία ερώτηση.</div>');
+  const TPL=qTemplates();
+  h+=`<div class="qbox"><b>➕ Αριθμητική ερώτηση</b>${TPL.length?` <select id="qTpl" style="font:inherit;font-size:13.5px;max-width:100%"><option value="">— έτοιμη ερώτηση από το κύκλωμά σας —</option>${TPL.map((t,i)=>`<option value="${i}">${escH(t.q)} (${t.val})</option>`).join('')}</select>`:''}
+    <input type="text" id="qQ" value="${escH(MKF.q)}" placeholder="π.χ. Πόσες πύλες NAND χρειάζονται;" style="margin-top:4px">
+    <div class="row" style="align-items:center;margin-top:4px"><label>Σωστή τιμή <input type="text" id="qV" class="sm" value="${escH(MKF.val)}" inputmode="decimal"></label>
+      <label>ανοχή ± <input type="text" id="qT" class="sm" value="${escH(MKF.tol)}" inputmode="decimal"></label><label>μονάδα <input type="text" id="qU" class="sm" value="${escH(MKF.unit)}" maxlength="12" placeholder="(καμία)"></label>
+      <button id="qAdd">➕ Προσθήκη</button></div></div>
+    <div class="qbox"><b>➕ Ερώτηση πολλαπλής επιλογής</b>
+    <input type="text" id="mQ" value="${escH(MKF.mq)}" placeholder="π.χ. Ποια πύλη υλοποιεί το κύκλωμα;" style="margin-top:4px">
+    <textarea id="mO" rows="3" placeholder="Μία επιλογή σε κάθε γραμμή· βάλτε * μπροστά από τη σωστή, π.χ.\nAND\n*XOR\nOR" style="margin-top:4px">${escH(MKF.mo).replace(/<br>/g,'\n')}</textarea>
+    <div class="row" style="margin-top:4px"><button id="mAdd">➕ Προσθήκη</button></div></div>`;
   if(msg) h+=msg;
   h+=`<div class="row"><button class="primary" id="mkLink">🔗 Σύνδεσμος για τους μαθητές</button><button id="mkFile">💾 Αρχείο αποστολής</button><button id="mkTry">▶ Δοκιμή ως μαθητής</button><button id="mkEmb" title="Η άσκηση σε iframe για τη σελίδα δραστηριοτήτων· δεν μπαίνει στις λίστες αποστολών">🔗 Ενσωμάτωση ως άσκηση</button><button id="mkLB" title="Μόνιμα στη λίστα της Β΄ (μετά «Λήψη missions.json» στη διαχείριση)">➕ Στη λίστα Β΄</button><button id="mkLC" title="Μόνιμα στη λίστα της Γ΄ (μετά «Λήψη missions.json» στη διαχείριση)">➕ Στη λίστα Γ΄</button></div>
     <div class="small" style="margin-top:8px">Ο σύνδεσμος ανοίγει τη σελίδα με την αποστολή έτοιμη (βάλτε τον στο e-class ή στην ιστοσελίδα). Το αρχείο ανοίγει με το 📂 Άνοιγμα. Η αποστολή μένει στη λίστα «🎓 Εκπαιδευτικού» στον υπολογιστή του μαθητή.</div>`;
   B.innerHTML=h;
   const sync=()=>{ MK.title=$('mkTitle').value; MK.text=$('mkText').value; MK.hint=$('mkHint').value; };
   ['mkTitle','mkText','mkHint'].forEach(id=>$(id).oninput=sync);
+  const syncQ=()=>{ MKF.q=$('qQ').value; MKF.val=$('qV').value; MKF.tol=$('qT').value; MKF.unit=$('qU').value; MKF.mq=$('mQ').value; MKF.mo=$('mO').value; };
+  ['qQ','qV','qT','qU','mQ','mO'].forEach(id=>$(id).addEventListener('input',syncQ));
+  if($('qTpl')) $('qTpl').onchange=()=>{ const t=TPL[+$('qTpl').value]; if(!t) return; sync(); MKF.q=t.q; MKF.val=String(t.val); MKF.tol='0'; MKF.unit=''; mkRender(); };
+  B.querySelectorAll('[data-qdel]').forEach(b=>b.onclick=()=>{ sync(); MK.qs.splice(+b.dataset.qdel,1); mkSaveQ(); mkRender(); });
+  B.querySelectorAll('[data-qup]').forEach(b=>b.onclick=()=>{ sync(); const i=+b.dataset.qup; [MK.qs[i-1],MK.qs[i]]=[MK.qs[i],MK.qs[i-1]]; mkSaveQ(); mkRender(); });
+  $('qAdd').onclick=()=>{ sync(); const v=numIn(MKF.val), t=MKF.tol.trim()?numIn(MKF.tol):0;
+    if(!MKF.q.trim()||!isFinite(v)){ mkRender('<div class="warnb">Γράψτε την ερώτηση και τη σωστή τιμή (αριθμό).</div>'); return; }
+    if(!isFinite(t)||t<0){ mkRender('<div class="warnb">Η ανοχή πρέπει να είναι αριθμός ≥ 0 (0 = ακριβώς η σωστή τιμή).</div>'); return; }
+    if(MK.qs.length>=20){ mkRender('<div class="warnb">Το πολύ 20 ερωτήσεις.</div>'); return; }
+    MK.qs.push({t:'num',q:MKF.q.trim(),val:v,tol:t,unit:MKF.unit.trim()}); MKF.q=''; MKF.val=''; MKF.tol='0'; MKF.unit=''; mkSaveQ(); mkRender(); };
+  $('mAdd').onclick=()=>{ sync(); const L=MKF.mo.split('\n').map(x=>x.trim()).filter(Boolean), a=L.findIndex(x=>x.startsWith('*'));
+    if(!MKF.mq.trim()||L.length<2||a<0||a>5){ mkRender('<div class="warnb">Γράψτε την ερώτηση και 2–6 επιλογές (μία σε κάθε γραμμή), με * μπροστά από τη σωστή.</div>'); return; }
+    if(MK.qs.length>=20){ mkRender('<div class="warnb">Το πολύ 20 ερωτήσεις.</div>'); return; }
+    MK.qs.push({t:'mc',q:MKF.mq.trim(),opts:L.slice(0,6).map(x=>x.replace(/^\*\s*/,'')),a}); MKF.mq=''; MKF.mo=''; mkSaveQ(); mkRender(); };
+
   B.querySelectorAll('input[name=mkGive]').forEach(r=>r.onchange=()=>{ sync(); MK.give=r.value; mkRender(); });
   B.querySelectorAll('input[data-ask]').forEach(r=>r.onchange=()=>{ sync(); if(r.checked) MK.ask[r.dataset.ask]=1; else delete MK.ask[r.dataset.ask]; mkRender(); });
   B.querySelectorAll('.mkfx').forEach(inp=>{ const pv=()=>{ const p=parseExpr(inp.value,ins), P=inp.parentNode.querySelector('.fxprev');
@@ -2920,20 +3099,29 @@ $('mkBtn').onclick=mkOpen; $('mkClose').onclick=mkClose; $('mkShade').onclick=mk
 function fillChSel(){ const d=doneSet(); $('chSel').innerHTML=CH.map((c,i)=>`<option value="${i}">${grade==="C"?"Γ΄":grade==="U"?"🎓":"Β΄"} ${d.has(c.id)?'✓ ':''}${c.n}. ${c.title}</option>`).join(''); $('chSel').value=chIdx; }
 function renderChCard(){ if(mode!=='ch') return; const c=CH[chIdx];
   const fxH=c.fx?'<div style="font-size:17px;margin:4px 0 2px">'+c.outs.map(o=>`<b>${escH(o)}</b> = ${astHTML(c.fx[o]).h}`).join('<br>')+'</div>':'';
-  const tasks=c.exer?`<div style="margin-top:3px"><b>Ζητείται:</b> ${[c.askT?'πίνακας αληθείας':'',c.askE?(c.canon?'συνάρτηση ως άθροισμα ελάχιστων όρων':'συνάρτηση εξόδου'):'',c.askK?'απλοποίηση με χάρτη Karnaugh':'',c.levels?'κύκλωμα σε επίπεδα πυλών':'κύκλωμα'].filter(Boolean).join(', ')}</div>`:'';
+  const tasks=c.fxFirst?`<div style="margin-top:3px"><b>Βήματα:</b> ① πίνακας αληθείας (πρόβλεψη) → ② συνάρτηση εξόδου → ③ κύκλωμα → ④ επαλήθευση</div>`:c.exer?`<div style="margin-top:3px"><b>Ζητείται:</b> ${[c.askT?'πίνακας αληθείας':'',c.askE?(c.canon?'συνάρτηση ως άθροισμα ελάχιστων όρων':'συνάρτηση εξόδου'):'',c.askK?'απλοποίηση με χάρτη Karnaugh':'',c.levels?'κύκλωμα σε επίπεδα πυλών':'κύκλωμα'].filter(Boolean).join(', ')}</div>`:'';
   $('chCard').innerHTML=`<div class="ct">${c.embedded?'Άσκηση':'Αποστολή '+c.n}: ${c.title}${doneSet().has(c.id)?' ✓':''}</div><div class="ctext">${c.text}${fxH}${tasks}</div>
     <div class="cr">${c.embedded?'':c.custom?'Αποστολή εκπαιδευτικού':c.parts?'Εξαρτήματα: '+c.parts.map(partName).join(', '):'Πύλες: '+c.gates.join(', ')}${c.max?` · το πολύ ${c.max} πύλες`:''}${c.full?' · <a href="#" id="fullLink">📄 Πλήρης εκφώνηση</a>':''}${c.custom&&!c.listed?' · <a href="#" id="rmLink" title="Η αποστολή φεύγει μόνο από αυτόν τον υπολογιστή">🗑 Αφαίρεση από τη λίστα</a>':''}</div>`;
+  qRender(c);
   const rl=$('rmLink'); if(rl) rl.onclick=ev=>{ ev.preventDefault(); if(rl.dataset.sure){ CHU.splice(chIdx,1); saveCustom(); if(!CHU.length){ grade='B'; CH=CHB; chIdx=0; mode='free'; } else { chIdx=Math.min(chIdx,CHU.length-1); } enterMode(); }
     else { rl.dataset.sure=1; rl.textContent='Σίγουρα; Κλικ ξανά για αφαίρεση'; setTimeout(()=>{ if(rl.isConnected){ delete rl.dataset.sure; rl.textContent='🗑 Αφαίρεση από τη λίστα'; } },3000); } };
   const fl=$('fullLink'); if(fl) fl.onclick=ev=>{ ev.preventDefault(); showResult('info',c.full); };
   const ct=$('chCard').querySelector('.ctext'); if(ct.scrollHeight>ct.clientHeight+2){ const m=document.createElement('span'); m.className='more'; m.textContent='▾ όλο το κείμενο';
     ct.after(m); const tg=()=>{ const o=ct.classList.toggle('open'); m.textContent=o?'▴ λιγότερα':'▾ όλο το κείμενο'; }; m.onclick=tg; ct.onclick=()=>{ if(!ct.classList.contains('open')) tg(); }; }
   }
-function showResult(cls,html){ const r=$('result'); if(!cls){ r.className=''; r.innerHTML=''; return; } r.className='show '+cls; r.innerHTML=html; }
-$('checkBtn').onclick=()=>{
+function showResult(cls,html){ if(QCHK){ if(cls==='ok'&&QCHK.bad){ cls='bad'; html='✔ Το κύκλωμα'+((c=>c.exer&&(c.askT||c.askE||c.askK))(CH[chIdx])?' και τα υπόλοιπα ζητούμενα είναι σωστά.':' είναι σωστό.')+'<br>'+QCHK.errs.join('<br>'); }
+    else if(cls==='ok') html+='<br>✔ Σωστές όλες οι απαντήσεις στις ερωτήσεις.';
+    else if(cls==='bad'&&QCHK.bad) html+='<br>'+QCHK.errs.join('<br>'); }
+  return showResult0(cls,html); }
+function showResult0(cls,html){ const r=$('result'); if(!cls){ r.className=''; r.innerHTML=''; return; } r.className='show '+cls; r.innerHTML=html; }
+$('checkBtn').onclick=()=>{ const c=CH[chIdx]; if(!(c&&c.qs&&c.qs.length)){ checkMain(); return; }
+  QCHK=qEval(c); QRES[c.id]=QCHK.res; try{ checkMain(); } finally{ QCHK=null; } renderChCard(); };
+function checkMain(){
   if(CH[chIdx].seq){ checkSeq(); return; }
   if(CH[chIdx].exer){ checkExer(); return; }
   const c=CH[chIdx], T=truthTable(), gates=comps.filter(x=>ALLGATES.includes(x.type));
+  if(c.fxFirst&&!EX.ttok){ showResult('bad','✘ Βήμα ①: συμπληρώστε δεξιά τη στήλη «Πρόβλεψη» με βάση την εκφώνηση και πατήστε «✔ Έλεγχος πίνακα».'); return; }
+  if(c.fxFirst&&!EX.fxok){ showResult('bad','✘ Βήμα ②: γράψτε τη συνάρτηση εξόδου και πατήστε «✔ Έλεγχος συνάρτησης». Μετά σχεδιάστε το κύκλωμα.'); return; }
   if(T.cycle){ showResult('bad','✘ Το κύκλωμα έχει βρόχο. Αφαιρέστε το καλώδιο που γυρίζει πίσω.'); return; }
   if(T.rows.some(r=>r.ov.some(v=>v===null||v===undefined))){ showResult('bad','✘ Κάποια είσοδος πύλης ή κάποιο LED δεν έχει συνδεθεί.'); return; }
   const bad=gates.find(g=>!c.gates.includes(g.type)); if(bad){ showResult('bad',`✘ Η πύλη ${bad.type} δεν επιτρέπεται σε αυτή την αποστολή.`); return; }
@@ -2943,9 +3131,10 @@ $('checkBtn').onclick=()=>{
   if(wrong&&c.custom&&c.needT){ showResult('bad',`✘ Το κύκλωμα δεν κάνει αυτό που ζητείται: διαφέρει σε ${wrong} ${wrong===1?'συνδυασμό':'συνδυασμούς'} των εισόδων. Δοκιμάστε τους διακόπτες και συγκρίνετε με ${c.fx?'τη συνάρτηση':'την εκφώνηση'}.`); return; }
   if(wrong){ showResult('bad',`✘ ${wrong} ${wrong===1?'γραμμή του πίνακα δεν ταιριάζει':'γραμμές του πίνακα δεν ταιριάζουν'} με τον στόχο (σημειώνονται με ✗). Κάντε κλικ σε μια τέτοια γραμμή για να δείτε τι συμβαίνει στο κύκλωμα.`); return; }
   if(c.custom&&c.tt){ const E=checkCustomComb(c,T); if(E.length){ showResult('bad','✔ Το κύκλωμα είναι σωστό.<br>✘ '+E.join('<br>✘ ')); return; } }
+  if(c.fxFirst){ const S=stState(c); if(!S.all){ showResult('bad',`✘ Βήμα ④ Επαλήθευση: το κύκλωμα είναι σωστό, αλλά δοκιμάστε <b>όλους</b> τους συνδυασμούς με τους διακόπτες (ή κλικ σε κάθε γραμμή του πίνακα) για να συγκρίνετε με την πρόβλεψή σας. Λείπουν ${S.R.length-S.tested}.`); return; } }
   markDone(c.id); fillChSel(); renderChCard();
   if(c.custom&&c.tt){ showResult('ok',`🎉 Μπράβο! Σωστά ${[c.needT?'ο πίνακας αληθείας':'','το κύκλωμα',c.needE?'η συνάρτηση εξόδου':''].filter(Boolean).join(', ')}.`); return; }
-  showResult('ok',`🎉 Μπράβο! Το κύκλωμα ταιριάζει με τον πίνακα αληθείας του στόχου με ${gates.length} ${gates.length===1?'πύλη':'πύλες'}.`);
+  showResult('ok',c.fxFirst?`🎉 Μπράβο! Σωστός πίνακας, σωστή συνάρτηση, και το κύκλωμα (${gates.length} ${gates.length===1?'πύλη':'πύλες'}) επαληθεύτηκε σε όλους τους συνδυασμούς.`:`🎉 Μπράβο! Το κύκλωμα ταιριάζει με τον πίνακα αληθείας του στόχου με ${gates.length} ${gates.length===1?'πύλη':'πύλες'}.`);
 };
 $('hintBtn').onclick=()=>showResult('info','💡 '+CH[chIdx].hint);
 $('chSel').onchange=()=>{ chIdx=+$('chSel').value; enterMode(); };
